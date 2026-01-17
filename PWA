@@ -1,0 +1,66 @@
+{
+  "background_color": "#ffffff",
+  "description": "A clear, original analysis of global news, science, technology, and \r\nhistory— what’s confirmed, what’s disputed, and what to watch next. Plus \r\nbook and film summaries.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Taylor Tailored",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Taylor Tailored",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "https://images.squarespace-cdn.com/content/v1/6914ae344119776708eb085a/e127de0f-e552-486e-a0ba-def6247e135a/favicon.ico?format=100w",
+      "type": "image/jpeg",
+      "sizes": "100x108",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": true,
+      "width": 100,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    },
+    {
+      "src": "https://images.squarespace-cdn.com/content/v1/6914ae344119776708eb085a/0635545d-9f83-48de-afc7-3dd0a22071b3/favicon.ico?format=100w",
+      "type": "image/jpeg",
+      "sizes": "100x108",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": true,
+      "width": 100,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    },
+    {
+      "src": "http://static1.squarespace.com/static/6914ae344119776708eb085a/t/6937077e5fe63b5a43d84011/1765214078084/ChatGPT+Image+Nov+18%2C+2025%2C+02_22_42+PM.png?format=1500w",
+      "type": "image/png",
+      "sizes": "1024x1024",
+      "isSquare": true,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 1024,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    },
+    {
+      "src": "https://taylortailored.co.uk/favicon.ico",
+      "type": "image/x-icon",
+      "sizes": "100x108",
+      "isSquare": false,
+      "isPng": false,
+      "isWebp": false,
+      "isJpg": false,
+      "width": 100,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ]
+}

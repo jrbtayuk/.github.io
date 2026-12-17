@@ -1,0 +1,128 @@
+<script>document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector("main");if(!m)return;var d=document.createElement("div");d.id="tt-app-promo";d.innerHTML=`<div class="ttapp"><style>
+.ttapp{--navy:#06101E;--navy2:#08162A;--card:#0B1B33;--gold:#E8C170;--gold-h:#F2D08A;--off:#F6F7F9;--mut:#B9C2D0;--line:rgba(255,255,255,.1);width:100%;background:var(--navy);color:var(--off);font-family:Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.ttapp *{box-sizing:border-box}
+.ttapp .w{max-width:1120px;margin:0 auto;padding:0 20px}
+.ttapp .serif{font-family:'Source Serif 4',Georgia,'Times New Roman',serif}
+.ttapp svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* hero */
+.ttapp .hero{padding:44px 0 52px;background:radial-gradient(ellipse at 20% 0%,#0E2E5C 0%,rgba(14,46,92,0) 55%),radial-gradient(ellipse at 90% 100%,rgba(232,193,112,.12) 0%,rgba(232,193,112,0) 50%),var(--navy)}
+.ttapp .hero .w{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;text-align:center}
+.ttapp .eyebrow{display:inline-block;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 14px}
+.ttapp h1{font-size:clamp(40px,10.5vw,76px);line-height:1.02;margin:0 0 16px;color:#fff;font-weight:700;letter-spacing:-.01em}
+.ttapp h1 em{font-style:normal;color:var(--gold)}
+.ttapp .sub{font-size:clamp(17px,2.4vw,21px);color:var(--mut);max-width:560px;margin:0 auto 26px}
+.ttapp .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;white-space:nowrap;border-radius:999px;background:var(--gold);color:var(--navy)!important;font-weight:700;font-size:18px;text-decoration:none!important;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;box-shadow:0 10px 30px rgba(232,193,112,.22)}
+.ttapp .btn:hover{background:var(--gold-h);transform:translateY(-2px)}
+.ttapp .btn svg{width:22px;height:22px;fill:currentColor;stroke:none}
+.ttapp .hero .btn{width:100%;max-width:380px}
+.ttapp a:focus-visible,.ttapp summary:focus-visible,.ttapp video:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ttapp .trust{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;list-style:none;margin:20px 0 0;padding:0;font-size:14px;color:var(--mut)}
+.ttapp .trust li{display:inline-flex;align-items:center;gap:7px}
+.ttapp .trust svg{width:16px;height:16px;color:var(--gold);stroke-width:2.4}
+.ttapp .stage{margin:0 auto;width:100%;max-width:380px;border-radius:28px;overflow:hidden;border:1px solid rgba(232,193,112,.5);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 8px rgba(255,255,255,.03);background:#000}
+.ttapp .stage video{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#000}
+/* sections */
+.ttapp section{padding:56px 0}
+.ttapp h2{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:0 0 10px;color:#fff;text-align:center;font-weight:700}
+.ttapp .lede{text-align:center;color:var(--mut);max-width:620px;margin:0 auto 34px;font-size:18px}
+.ttapp .alt{background:var(--navy2);border-block:1px solid var(--line)}
+.ttapp .grid{display:grid;grid-template-columns:1fr;gap:14px}
+.ttapp .card{background:linear-gradient(180deg,var(--card),var(--navy2));border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start}
+.ttapp .ico{grid-row:span 2;width:46px;height:46px;border-radius:14px;background:rgba(232,193,112,.12);border:1px solid rgba(232,193,112,.3);color:var(--gold);display:flex;align-items:center;justify-content:center}
+.ttapp .card h3{margin:0;font-size:19px;color:#fff;line-height:1.3;align-self:center}
+.ttapp .card p{margin:0;color:var(--mut);font-size:16px;grid-column:2}
+/* screenshots */
+.ttapp .shots{display:grid;grid-template-columns:1fr;gap:22px;max-width:900px;margin:0 auto}
+.ttapp .shot{margin:0}
+.ttapp .shot img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.ttapp .shot figcaption{margin-top:12px;text-align:center;font-size:15px;color:var(--mut)}
+/* section chips */
+.ttapp .pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0;padding:0;list-style:none}
+.ttapp .pills a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:16px;color:#fff!important;text-decoration:none!important;transition:border-color .15s ease,background .15s ease}
+.ttapp .pills a:hover{border-color:var(--gold);background:#10264A}
+.ttapp .pills .note2{font-size:14px;color:var(--mut);text-align:center;margin:22px 0 0}
+/* get the app */
+.ttapp .panel{display:grid;grid-template-columns:1fr;gap:26px;align-items:center;text-align:center;background:linear-gradient(135deg,#0E2A52,var(--card));border:1px solid rgba(232,193,112,.35);border-radius:26px;padding:34px 22px}
+.ttapp .panel h2{text-align:inherit}
+.ttapp .panel .lede{text-align:inherit;margin:0 auto 22px}
+.ttapp .panel .btn{width:100%;max-width:380px}
+.ttapp .note{font-size:14px;color:var(--mut);margin:14px 0 0}
+.ttapp .note a{color:var(--gold)!important}
+.ttapp .qr{display:none;text-align:center}
+.ttapp .qr img{width:190px;height:190px;border-radius:16px;display:block;margin:0 auto 10px;background:#fff}
+.ttapp .qr p{font-size:14px;color:var(--mut);margin:0}
+/* faq */
+.ttapp details{border-bottom:1px solid var(--line);padding:6px 0;max-width:760px;margin:0 auto}
+.ttapp summary{cursor:pointer;font-size:18px;font-weight:600;color:#fff;list-style:none;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ttapp summary::-webkit-details-marker{display:none}
+.ttapp summary::after{content:'+';color:var(--gold);font-size:26px;line-height:1}
+.ttapp details[open] summary::after{content:'\\2212'}
+.ttapp details p{color:var(--mut);margin:0 0 14px;font-size:16px}
+.ttapp details a{color:var(--gold)!important}
+.ttapp .foot{padding:30px 0 120px;text-align:center;color:var(--mut);font-size:14px}
+/* sticky bar (mobile) */
+.ttapp .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(6,16,30,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid rgba(232,193,112,.35);display:flex;justify-content:center;transition:transform .25s ease}
+.ttapp.js .bar{transform:translateY(110%)}
+.ttapp.js .bar.on{transform:none}
+.ttapp .bar .btn{width:100%;max-width:420px;min-height:50px;font-size:17px;box-shadow:none}
+@media(min-width:600px){.ttapp .grid{grid-template-columns:repeat(2,1fr)}.ttapp .shots{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){
+.ttapp .hero{padding:76px 0 84px}
+.ttapp .hero .w{grid-template-columns:1.1fr .9fr;gap:56px;text-align:left}
+.ttapp .sub{margin-left:0}
+.ttapp .trust{justify-content:flex-start}
+.ttapp .hero .btn{width:auto}
+.ttapp .stage{margin:0 0 0 auto}
+.ttapp section{padding:84px 0}
+.ttapp .grid{grid-template-columns:repeat(4,1fr);gap:18px}
+.ttapp .card{display:block;padding:26px}
+.ttapp .ico{margin-bottom:16px}
+.ttapp .card h3{margin-bottom:8px}
+.ttapp .panel{grid-template-columns:1fr auto;text-align:left;padding:48px 56px;gap:56px}
+.ttapp .panel .lede{margin-left:0}
+.ttapp .panel .btn{width:auto}
+.ttapp .qr{display:block}
+.ttapp .bar{display:none}
+.ttapp .foot{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){.ttapp .btn,.ttapp .bar,.ttapp .pills a{transition:none}.ttapp .btn:hover{transform:none}}
+</style>
+<header class="hero"><div class="w">
+<div class="copy">
+<p class="eyebrow">Now on Android</p>
+<h1 class="serif">Our app is <em>here.</em></h1>
+<p class="sub">Independent news, analysis and daily games from Taylor Tailored, in your pocket.</p>
+<a class="btn" id="tt-app-cta" href="https://play.google.com/store/apps/details?id=uk.co.taylortailored.app" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.2v17.6c0 .5.5.8.9.5l15-8.8c.4-.2.4-.8 0-1L5.900 2.700c-.4-.3-.9 0-.9.500z"/></svg>Download on Google Play</a>
+<ul class="trust"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>Free to download</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>Available in the UK</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>Android phones and tablets</li></ul>
+</div>
+<div class="stage"><video controls playsinline preload="metadata" poster="https://static1.squarespace.com/static/6914ae344119776708eb085a/t/6b2424df91afaf53a1e73e2d/1797530847354/tt-app-promo-poster.jpg" aria-label="Taylor Tailored app promotional video"><source src="https://static1.squarespace.com/static/6914ae344119776708eb085a/t/6b2424e12e03b24d07e2986d/1797530849957/tt-app-promo.mp4" type="video/mp4">Your browser can't play this video. <a href="https://play.google.com/store/apps/details?id=uk.co.taylortailored.app">Get the app on Google Play</a>.</video></div>
+</div></header>
+<section><div class="w"><h2 class="serif">Everything Taylor Tailored, in one app</h2><p class="lede">A faster, cleaner way to read the stories you care about.</p>
+<div class="grid">
+<div class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><rect x="14" y="14" width="7" height="7" rx="1.500"/></svg></span><h3>Every section</h3><p>Jump straight to the topics you follow, from Geopolitics and Business to History and True Crime.</p></div>
+<div class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2V4z"/><path d="M18 8h1a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M8 8h7M8 12h7M8 15h4"/></svg></span><h3>Today at a glance</h3><p>Open the app and see the latest stories first, without hunting through menus.</p></div>
+<div class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3z"/></svg></span><h3>Save for later</h3><p>Bookmark articles and come back to them when you have time to read.</p></div>
+<div class="card"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="3"/><circle cx="8.500" cy="8.500" r="1"/><circle cx="15.500" cy="8.500" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="8.500" cy="15.500" r="1"/><circle cx="15.500" cy="15.500" r="1"/></svg></span><h3>Daily games</h3><p>Quick puzzles and games to play alongside the news.</p></div>
+</div></div></section>
+<section class="alt"><div class="w"><h2 class="serif">Read the news. Play the puzzles.</h2><p class="lede">Built to match the site you already know.</p>
+<div class="shots">
+<figure class="shot"><img src="https://static1.squarespace.com/static/6914ae344119776708eb085a/t/6b2424df075ea56d30049271/1797530847396/tt-app-read-play.webp" width="1080" height="1080" loading="lazy" alt="Taylor Tailored app on two phones showing the History section and the Daily Mystery puzzle"><figcaption>History coverage and the Daily Mystery puzzle</figcaption></figure>
+<figure class="shot"><img src="https://static1.squarespace.com/static/6914ae344119776708eb085a/t/6b2424df075ea56d30049270/1797530847321/tt-app-launch-square.webp" width="1080" height="1080" loading="lazy" alt="Taylor Tailored app on three phones showing Sport, History and Games"><figcaption>Sport, History and Games, one tap apart</figcaption></figure>
+</div></div></section>
+<section><div class="w"><h2 class="serif">Pick your sections</h2><p class="lede">All the coverage from the site, organised the way you read. Tap one to browse it on the website.</p>
+<ul class="pills">
+<li><a href="/uk-news">UK News</a></li><li><a href="/news-current-affairs">World News</a></li><li><a href="/geopolitics">Geopolitics</a></li><li><a href="/sport">Sport</a></li><li><a href="/business-money">Business</a></li><li><a href="/book-summary">Books</a></li><li><a href="/film-summaries">Film &amp; TV</a></li><li><a href="/science">Science</a></li><li><a href="/science-technology-1">AI &amp; Tech</a></li><li><a href="/history">History</a></li><li><a href="/true-crime">True Crime</a></li><li><a href="/games">Games</a></li>
+</ul></div></section>
+<section class="alt" id="tt-app-get"><div class="w"><div class="panel">
+<div><h2 class="serif">Get the app</h2><p class="lede">Free on Google Play for Android phones and tablets in the UK.</p>
+<a class="btn" href="https://play.google.com/store/apps/details?id=uk.co.taylortailored.app" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.2v17.6c0 .5.5.8.9.5l15-8.8c.4-.2.4-.8 0-1L5.900 2.700c-.4-.3-.9 0-.9.500z"/></svg>Download on Google Play</a>
+<p class="note">On iPhone? An iPhone app isn't available yet. You can still read everything at <a href="/">taylortailored.co.uk</a>.</p></div>
+<div class="qr"><img src="https://static1.squarespace.com/static/6914ae344119776708eb085a/t/6b24258c882da955999092e1/1797531020513/tt-app-qr.png" width="190" height="190" loading="lazy" alt="QR code that opens the Taylor Tailored app on Google Play"><p>Scan with your phone</p></div>
+</div></div></section>
+<section><div class="w"><h2 class="serif">Questions</h2><div style="height:24px"></div>
+<details><summary>Is the app free?</summary><p>Yes, it is free to download from Google Play.</p></details>
+<details><summary>Which phones does it work on?</summary><p>Android phones and tablets, through Google Play. An iPhone version is not available yet.</p></details>
+<details><summary>Which countries can download it?</summary><p>It is available in the United Kingdom for now.</p></details>
+<details><summary>Something not working?</summary><p>Email <a href="mailto:contact@taylortailored.co.uk">contact@taylortailored.co.uk</a> and tell us what you saw.</p></details>
+</div></section>
+<footer class="foot"><div class="w">&copy; Taylor Tailored. Google Play is a trademark of Google LLC.</div></footer>
+<div class="bar" aria-hidden="false"><a class="btn" href="https://play.google.com/store/apps/details?id=uk.co.taylortailored.app" rel="noopener">Download on Google Play</a></div></div>`;m.replaceChildren(d);try{var r=d.firstElementChild,b=r.querySelector(".bar"),c=r.querySelector("#tt-app-cta"),g=r.querySelector("#tt-app-get");if("IntersectionObserver"in window&&b&&c){r.classList.add("js");var s={c:true,g:false},u=function(){b.classList.toggle("on",!s.c&&!s.g)};new IntersectionObserver(function(e){e.forEach(function(x){s.c=x.isIntersecting});u()}).observe(c);if(g)new IntersectionObserver(function(e){e.forEach(function(x){s.g=x.isIntersecting});u()}).observe(g)}}catch(e){}});</script>

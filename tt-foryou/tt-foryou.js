@@ -14,8 +14,13 @@ function path(u){try{return new URL(u,location.href).pathname.replace(/\/+$/,'')
 var here=path(location.href);
 function ga(n,o){try{if(window.gtag)gtag('event',n,o)}catch(e){}}
 /* catalogue source: the live Squarespace collection JSON (published items only, canonical URLs, thumbnails); 20 newest per desk, cached 3 h per desk, last good copy kept on failure */
-function fetchSec(c){var key='tt_fy_c_'+c,ch=get(key,null);if(ch&&ch.v===CFG.ver&&Date.now()-ch.t<CFG.ttl)return Promise.resolve(ch.d);
- return fetch('/'+c+'?format=json',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var d=(j.items||[]).filter(function(i){return i.fullUrl&&i.assetUrl&&i.title}).map(function(i){return{id:i.id,c:c,u:i.fullUrl,t:i.title,x:(i.excerpt||'').replace(/<[^>]+>/g,'').slice(0,100),g:(i.tags||[]).slice(0,5),p:i.publishOn,m:i.updatedOn,i:i.assetUrl}});set(key,{t:Date.now(),v:CFG.ver,d:d});return d}).catch(function(){return ch?ch.d:[]})}
+/* catalogue source: live Squarespace collection JSON (published items, canonical URLs, thumbnails), 20 newest per desk. Cached 3 h per desk. At most 2 network fetches per page view, strictly serial; any 429 starts a 15 min cool-down in which only cached copies are used. Last good copy is kept on failure. */
+function mapItems(c,j){return (j.items||[]).filter(function(i){return i.fullUrl&&i.assetUrl&&i.title}).map(function(i){return{id:i.id,c:c,u:i.fullUrl,t:i.title,x:(i.excerpt||'').replace(/<[^>]+>/g,'').slice(0,100),g:(i.tags||[]).slice(0,5),p:i.publishOn,m:i.updatedOn,i:i.assetUrl}})}
+function loadPool(secs,cap){var out=[],n=0;
+ function one(k){if(k>=secs.length)return Promise.resolve(out);var c=secs[k],key='tt_fy_c_'+c,ch=get(key,null),fresh=ch&&ch.v===CFG.ver&&Date.now()-ch.t<CFG.ttl,cool=Date.now()<get('tt_fy_429',0);
+  if(fresh||cool||n>=cap){if(ch&&ch.d)out=out.concat(ch.d);return one(k+1)}
+  n++;return fetch('/'+c+'?format=json',{credentials:'omit'}).then(function(r){if(r.status===429){set('tt_fy_429',Date.now()+9e5);throw 0}if(!r.ok)throw 0;return r.json()}).then(function(j){var d=mapItems(c,j);set(key,{t:Date.now(),v:CFG.ver,d:d});out=out.concat(d)}).catch(function(){if(ch&&ch.d)out=out.concat(ch.d)}).then(function(){return one(k+1)})}
+ return one(0)}
 function days(ts){return Math.max(0,(Date.now()-ts)/864e5)}
 function words(s){return (s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){return w.length>3})}
 function sim(a,b){var A=words(a),B=words(b);if(!A.length||!B.length)return 0;var s={},n=0;A.forEach(function(w){s[w]=1});B.forEach(function(w){if(s[w])n++});return n/Math.min(A.length,B.length)}
@@ -49,8 +54,8 @@ function build(host,mode){
  var p=prefs();
  if(p.off){host.innerHTML='<h2>For you</h2><p class="ttfy-note">For You is off. <button type="button" data-act="on" class="ttfy-chip">Turn it back on</button></p>';wire(host,mode);return}
  var curSec=location.pathname.split('/')[1]||'',secs=(mode==='home'?CFG.home.slice():['news-current-affairs']);if(SEC[curSec])secs.unshift(curSec);p.follow.forEach(function(c){if(SEC[c])secs.push(c)});secs=secs.filter(function(c,i){return secs.indexOf(c)===i});
- Promise.all(secs.map(fetchSec)).then(function(r){
-  var seenId={},pool=[];r.forEach(function(rows){rows.forEach(function(it){if(!seenId[it.id]){seenId[it.id]=1;pool.push(it)}})});
+ loadPool(secs,2).then(function(rows){
+  var seenId={},pool=[];rows.forEach(function(it){if(!seenId[it.id]){seenId[it.id]=1;pool.push(it)}});
   var cur=null,curTags={};if(mode==='article'){pool.some(function(it){if(path(it.u)===here){cur=it;return true}});
    if(!cur){var m=document.querySelector('meta[property="article:section"]')||null;cur={c:(location.pathname.split('/')[1]||''),g:[]}}
    (cur.g||[]).forEach(function(t){curTags[t.toLowerCase()]=1});

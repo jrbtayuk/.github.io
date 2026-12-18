@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>TT Games engine preview</title>
+<style>
+:root{--navy:#06101E;--navy2:#06264A;--gold:#B8913A;--off:#F6F7F9}
+body{margin:0;font:18px/1.5 system-ui,sans-serif;background:var(--off);color:var(--navy)}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem}button,input{font:inherit;min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid var(--navy2)}
+button{background:var(--navy2);color:#fff;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.opt{display:block;width:100%;margin:8px 0;text-align:left;background:#fff;color:var(--navy)}
+.card{background:#fff;border:1px solid #ccd;border-radius:12px;padding:16px;margin:16px 0}
+.ok{color:#0a5c2e;font-weight:700}.no{color:#8a1c1c;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><main>
+<h1>Taylor Tailored Games <small>(private preview)</small></h1>
+<nav aria-label="Games"><button id="g1">The Missing Year</button> <button id="g2">Before or After</button></nav>
+<div id="stage" class="card" aria-live="polite"></div>
+<div class="card"><p id="stats"></p><button id="reset">Clear my game data</button></div>
+</main>
+<script>
+const TTG=(()=>{
+const KEY='ttg.v1';let mem={};
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return mem}},
+ set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){mem=v}}};
+function londonDate(d=new Date()){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(d)}
+function dayIndex(date){const[y,m,d]=date.split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/864e5)}
+function addDay(date,n){const[y,m,d]=date.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+n)).toISOString().slice(0,10)}
+function pick(bank,date){const e=bank.find(x=>x.date===date);return e?{item:e,archive:false}:{item:bank[((dayIndex(date)%bank.length)+bank.length)%bank.length],archive:true}}
+function complete(game,date,score,archive){const s=store.get();s.done=s.done||{};const k=game+'|'+date;
+ if(s.done[k]!==undefined)return false; s.done[k]=score;
+ if(!archive){s.streak=s.streak||{};const st=s.streak[game]||{last:null,n:0};
+  st.n=st.last===addDay(date,-1)?st.n+1:(st.last===date?st.n:1);st.last=date;s.streak[game]=st}
+ store.set(s);return true}
+function doneScore(game,date){const s=store.get();return s.done?s.done[game+'|'+date]:undefined}
+function clear(){try{localStorage.removeItem(KEY)}catch(e){}mem={}}
+return{store,londonDate,addDay,pick,complete,doneScore,clear}})();
+
+// Question bank. Each item: date, difficulty, solution, explanation, source (record checked), article (to be linked once matched), rights:'original text', review date.
+const MISSING=[
+{date:'2026-12-18',clues:['Two people spend about 21 hours on the surface.','The mission began with a Saturn V launch from Florida.','Millions watched the first steps on live television.','The lander was called Eagle.','The commander was Neil Armstrong.'],year:1969,expl:'Apollo 11 landed on 20 July 1969.',src:'NASA Apollo 11 mission records'},
+{date:'2026-12-19',clues:['A bakery fire began in Pudding Lane.','Old St Paul’s was lost.','Samuel Pepys wrote about it.','It burned for around four days.','A column later marked the spot.'],year:1666,expl:'The Great Fire of London began on 2 September 1666.',src:'Museum of London; Pepys diary'},
+{date:'2026-12-20',clues:['An ocean liner carried over 2,200 people.','It was on its maiden voyage.','The ship left Southampton.','It struck ice in the North Atlantic.','Its sister ship was Olympic.'],year:1912,expl:'Titanic sank on 15 April 1912.',src:'British Wreck Commissioner’s Inquiry 1912'},
+{date:'2026-12-21',clues:['A shared border was opened after nearly three decades.','Crowds climbed onto the concrete.','East German officials fumbled a press announcement.','It happened in November.','A reunified country followed within a year.'],year:1989,expl:'The Berlin Wall opened on 9 November 1989.',src:'Bundeszentrale für politische Bildung chronology'},
+{date:'2026-12-22',clues:['Reactor four overheated during a safety test.','The nearby town was Pripyat.','Radiation was first detected in Sweden.','The Soviet Union was still in existence.','Mikhail Gorbachev led the country.'],year:1986,expl:'Chernobyl exploded on 26 April 1986.',src:'IAEA Chernobyl report'},
+{date:'2026-12-23',clues:['It was the first SMS ever sent.','The message was “Merry Christmas”.','It was sent over the Vodafone network.','Sent by Neil Papworth.','Mobile phones were still the size of a brick.'],year:1992,expl:'The first SMS was sent on 3 December 1992.',src:'Vodafone 25th anniversary page'},
+{date:'2026-12-24',clues:['A Norman duke crossed the Channel.','The battle was fought near present-day Battle in Sussex.','King Harold was killed.','The Bayeux Tapestry depicts it.','William was crowned at Westminster Abbey that Christmas.'],year:1066,expl:'The Battle of Hastings took place on 14 October 1066.',src:'English Heritage; Domesday Book Online'}];
+const ORDER=[
+{date:'2026-12-18',a:{t:'The Great Fire of London',y:1666},b:{t:'The Battle of Trafalgar',y:1805},src:'Royal Museums Greenwich'},
+{date:'2026-12-19',a:{t:'The sinking of the Titanic',y:1912},b:{t:'The start of the Second World War',y:1939},src:'Imperial War Museums'},
+{date:'2026-12-20',a:{t:'The Magna Carta sealed',y:1215},b:{t:'The Black Death reaches England',y:1348},src:'British Library'},
+{date:'2026-12-21',a:{t:'The fall of the Berlin Wall',y:1989},b:{t:'The Chernobyl disaster',y:1986},src:'IAEA; BpB'},
+{date:'2026-12-22',a:{t:'Apollo 11 lands on the Moon',y:1969},b:{t:'Hubble Space Telescope launched',y:1990},src:'NASA'},
+{date:'2026-12-23',a:{t:'Coronation Street first broadcast',y:1960},b:{t:'The first text message',y:1992},src:'ITV; Vodafone'},
+{date:'2026-12-24',a:{t:'The Battle of Hastings',y:1066},b:{t:'The Domesday Book completed',y:1086},src:'National Archives'}];
+
+const $=s=>document.querySelector(s),stage=$('#stage');
+const today=TTG.londonDate();
+function el(h){stage.innerHTML=h}
+function banner(arch){return arch?'<p><strong>Archive challenge</strong> — today’s edition isn’t ready, so this won’t count towards your daily result or streak.</p>':''}
+function missing(){
+ const {item,archive}=TTG.pick(MISSING,today);let shown=1;const prior=TTG.doneScore('missing',today);
+ function draw(msg){
+  const finished=TTG.doneScore('missing',today)!==undefined;
+  el(`<h2>The Missing Year</h2>${banner(archive)}<ol>${item.clues.slice(0,finished?5:shown).map(c=>`<li>${c}</li>`).join('')}</ol>`+
+  (finished?`<p class="ok">Done. ${item.expl} (Source: ${item.src})</p><p><a href="https://www.taylortailored.co.uk/search?q=${encodeURIComponent(item.expl.split(' ').slice(0,3).join(' '))}">Related reading on Taylor Tailored</a></p>`:
+  `<form id="f"><label for="y">Your year (4 digits)</label><br><input id="y" inputmode="numeric" pattern="[0-9]{3,4}" autocomplete="off" required> <button>Guess</button></form><p>Clue ${shown} of 5 shown.</p>`)+
+  (msg?`<p role="status" class="no">${msg}</p>`:''));
+  const f=$('#f');if(f)f.onsubmit=e=>{e.preventDefault();if(TTG.doneScore('missing',today)!==undefined)return;
+   const v=+$('#y').value;const sc=Math.max(0,5-(shown-1));
+   if(v===item.year){TTG.complete('missing',today,sc,archive);draw();stats()}
+   else if(shown<5){shown++;draw(`Not ${v}. Here is another clue.`)}
+   else{TTG.complete('missing',today,0,archive);draw();stats()}}}
+ draw()}
+function order(){
+ const {item,archive}=TTG.pick(ORDER,today);
+ const finished=TTG.doneScore('order',today)!==undefined;
+ el(`<h2>Before or After</h2>${banner(archive)}<p>Which happened first?</p>`+
+ [item.a,item.b].map((x,i)=>`<button class="opt" data-i="${i}" ${finished?'disabled':''}>${x.t}</button>`).join('')+
+ (finished?`<p class="ok">Done. ${item.a.t}: ${item.a.y}. ${item.b.t}: ${item.b.y}. (Source: ${item.src})</p>`:''));
+ stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(TTG.doneScore('order',today)!==undefined)return;
+  const first=item.a.y<item.b.y?0:1;const right=+b.dataset.i===first;
+  TTG.complete('order',today,right?1:0,archive);order();stats();
+  stage.insertAdjacentHTML('beforeend',`<p role="status" class="${right?'ok':'no'}">${right?'Correct.':'Not quite.'}</p>`)})}
+function stats(){const s=TTG.store.get();const n=Object.keys(s.done||{}).length;
+ const st=s.streak||{};$('#stats').textContent=`Completed ${n} puzzle${n===1?'':'s'}. Streaks: Missing Year ${(st.missing||{}).n||0}, Before or After ${(st.order||{}).n||0}. Progress is stored only on this device.`}
+$('#g1').onclick=missing;$('#g2').onclick=order;
+$('#reset').onclick=()=>{if(confirm('Clear all game progress on this device?')){TTG.clear();stage.innerHTML='';stats()}};
+stats();missing();
+</script></body></html>

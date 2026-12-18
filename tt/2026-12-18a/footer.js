@@ -3243,15 +3243,23 @@ try{
     var sent = el('div', 'tte-sent', '', { 'aria-hidden': 'true' });
     var btn = el('button', 'tte-more', 'Show more stories', { type: 'button' });
     sec2.appendChild(h); sec2.appendChild(ol); sec2.appendChild(st); sec2.appendChild(sent); sec2.appendChild(btn);
-    var busy = false, done = false, n = 0, total = 0, io = null, CAP = 30;
+    var busy = false, done = false, n = 0, total = 0, io = null, CAP = 30, held = null;
+    // Layout-shift guard (18 Dec 2026): an auto-loaded batch is only appended while the end of the
+    // feed is still below the screen. If the reader has already reached it, the batch is held until
+    // they tap "Show more stories", so the blocks under the feed never jump while being read.
+    function endInView() { try { return sent.getBoundingClientRect().top < (W.innerHeight || 0); } catch (e) { return false; } }
     function finish() {
       done = true; btn.style.display = 'none'; sec2.appendChild(endNav());
       if (io) io.disconnect();
     }
     function more(auto) {
       if (busy || done) return;
-      busy = true; btn.disabled = true; btn.textContent = 'Loading\u2026';
-      Promise.resolve(o.source.more(12)).then(function (items) {
+      if (auto && endInView()) return;
+      busy = true; btn.disabled = true;
+      var got = held; held = null;
+      if (!(auto && got)) btn.textContent = 'Loading\u2026';
+      Promise.resolve(got || o.source.more(12)).then(function (items) {
+        if (auto && items.length && endInView()) { held = items; busy = false; btn.disabled = false; btn.textContent = 'Show more stories'; return; }
         var fr = D.createDocumentFragment();
         items.forEach(function (it) { fr.appendChild(card(it)); });
         ol.appendChild(fr); total += items.length; n++;

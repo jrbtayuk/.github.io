@@ -4541,7 +4541,7 @@ function mount(){var mode=(here===''||here==='/home')?'home':(document.querySele
  /* record reading history only with consent, after 20 s on the page */
  var p=prefs();if(p.hist&&mode==='article'){setTimeout(function(){var h=get('tt_fy_h',[]);h.push({p:here,t:Date.now()});set('tt_fy_h',h.slice(-50))},2e4)}
  var go=function(){build(host,mode)};
- if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();go()}},{rootMargin:'600px'}).observe(host)}else go()}
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();go()}},{rootMargin:'2000px 0px'}).observe(host)}else go()} /* 18 Dec 2026: was 600px; start ~2 screens earlier so the block is built before the reader reaches it (avoids pushing the footer, CLS) */
 window.TT_FY={build:build,mount:mount,score:score,pick:pick,version:'2026-12-18'};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();

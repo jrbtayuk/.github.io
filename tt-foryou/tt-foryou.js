@@ -75,7 +75,7 @@ function wire(host,mode){
   else if(t.dataset.act==='off'){p.off=true;save(p);build(host,mode)}
   else if(t.dataset.act==='on'){p.off=false;save(p);build(host,mode)}
   else if(t.dataset.act==='hist'){p.hist=!p.hist;if(!p.hist)set('tt_fy_h',[]);save(p);build(host,mode)}}}
-function mount(){var mode=document.querySelector('article,.blog-item-wrapper,.blog-item')?'article':((here===''||here==='/home')?'home':null);if(!mode)return;
+function mount(){var mode=(here===''||here==='/home')?'home':(document.querySelector('.blog-item-wrapper,.blog-item,article')&&here.split('/').length>2?'article':null);if(!mode)return;
  if(document.querySelector('[data-tt-foryou]'))return;
  var host=document.createElement('section');host.className='ttfy';host.setAttribute('data-tt-foryou',mode);host.setAttribute('aria-label','For You');
  var anchor=document.querySelector('.blog-item-wrapper,article');

@@ -248,7 +248,7 @@ try{
     var inn=rail.querySelector('.tt-rail__in'),sub=inn&&inn.querySelector('.tt-rail__h--sub');
     if(!inn)return;
     var mods=document.createElement('div');mods.className='tt-sk-mods';
-    if(sub)inn.insertBefore(mods,sub);else inn.appendChild(mods);
+    inn.appendChild(mods); /* 18 Dec 2026: was inserted before the sub list; appending at the end means modules that arrive late never push the rail list down (CLS) */
     var tagEls=[].map.call(document.querySelectorAll('.blog-meta-item--tags a.blog-item-tag'),function(a){return a.textContent.trim()});
     var skip={};[].forEach.call(rail.querySelectorAll('.tt-rail__chips a'),function(a){skip[lc(a.textContent)]=1});
     var ents=tagEls.filter(function(t){return t&&t.length<=40&&!/^[a-z ]{3,12}:/i.test(t)&&!INTERNAL.test(t)&&!GENERIC.test(t)&&!skip[lc(t)]});

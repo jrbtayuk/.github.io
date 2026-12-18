@@ -5,7 +5,7 @@
 .ttfy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .ttfy-card{display:flex;flex-direction:column;background:#fff;border:1px solid #dde1e7;border-radius:6px;overflow:hidden;position:relative}
 .ttfy-card a.ttfy-l{color:inherit;text-decoration:none;display:block}
-.ttfy-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#e9ecf1}
+.ttfy-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#e9ecf1}
 .ttfy-b{padding:.55rem .7rem .7rem}
 .ttfy-r{font-size:.72rem;color:#5a6472;margin:0 0 .25rem}
 .ttfy-t{font:600 1rem/1.3 "Source Serif 4",Georgia,serif;margin:0}
@@ -52,7 +52,7 @@ function score(it,ctx){var s=0,w=0,why='';
  return{s:100*s/w,why:why}}
 function pick(pool,ctx,n){var out=[],prefs_=ctx;ctx.cnt={};
  pool=pool.filter(function(it){var p=path(it.u);return p!==here&&!ctx.hide[it.id]&&!ctx.taken[p]&&!ctx.seen[p]&&it.i&&it.t});
- while(out.length<n&&pool.length){var best=null,bs=-1;for(var k=0;k<pool.length;k++){var sc=score(pool[k],ctx);if(sc.s>bs){bs=sc.s;best={it:pool[k],why:sc.why,i:k}}}
+ while(out.length<n&&pool.length){var best=null,bs=-1;var capped=pool.some(function(x){return(ctx.cnt[x.c]||0)<2});for(var k=0;k<pool.length;k++){if(capped&&(ctx.cnt[pool[k].c]||0)>=2)continue;var sc=score(pool[k],ctx);if(sc.s>bs){bs=sc.s;best={it:pool[k],why:sc.why,i:k}}}
   if(!best)break;pool.splice(best.i,1);
   if(out.some(function(o){return sim(o.it.t,best.it.t)>0.6}))continue; /* group multiple reports of one event */
   out.push(best);ctx.cnt[best.it.c]=(ctx.cnt[best.it.c]||0)+1}
@@ -96,7 +96,7 @@ function wire(host,mode){
   else if(t.dataset.act==='off'){p.off=true;save(p);build(host,mode)}
   else if(t.dataset.act==='on'){p.off=false;save(p);build(host,mode)}
   else if(t.dataset.act==='hist'){p.hist=!p.hist;if(!p.hist)set('tt_fy_h',[]);save(p);build(host,mode)}}}
-function mount(){var mode=document.querySelector('article,.blog-item-wrapper,.blog-item')?'article':((here===''||here==='/home')?'home':null);if(!mode)return;
+function mount(){var mode=(here===''||here==='/home')?'home':(document.querySelector('.blog-item-wrapper,.blog-item,article')&&here.split('/').length>2?'article':null);if(!mode)return;
  if(document.querySelector('[data-tt-foryou]'))return;
  var host=document.createElement('section');host.className='ttfy';host.setAttribute('data-tt-foryou',mode);host.setAttribute('aria-label','For You');
  var anchor=document.querySelector('.blog-item-wrapper,article');

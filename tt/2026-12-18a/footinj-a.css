@@ -53,3 +53,42 @@ article .ttr-buy a:focus-visible,article .ttr-pair a:focus-visible,article .ttr-
   .tt-x .tt-toc{position:sticky;top:89px}
 }
 
+
+/* ---- TT PREMIUM POLISH 2026-12-18 start ----
+   Sitewide finishing layer from the 18 Dec UX/UI review. Additive only: tokens, focus, touch targets,
+   typography rendering, motion. Rollback: delete this block. */
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:rgba(216,180,94,.18)}
+::selection{background:#d8b45e;color:#06131f}
+main h1,main h2,main h3,.tt-desk h1,.tt-desk h2,.tt-desk h3{text-wrap:balance}
+main p,article p,.tt-desk .tt-lead__dek{text-wrap:pretty}
+a:focus-visible,button:focus-visible,summary:focus-visible,[role=button]:focus-visible,input:focus-visible{outline:3px solid #d8b45e;outline-offset:3px;border-radius:3px}
+img{max-width:100%;height:auto}
+/* Section pages: refined cards, depth and hover states */
+.tt-desk .tt-lead{border-radius:6px;overflow:hidden;box-shadow:0 1px 2px rgba(6,19,31,.08),0 18px 48px -18px rgba(6,19,31,.35)}
+.tt-desk .tt-lead__media img,.tt-desk .tt-row__thumb img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tt-desk .tt-lead:hover .tt-lead__media img,.tt-desk .tt-row:hover .tt-row__thumb img{transform:scale(1.035)}
+.tt-desk .tt-row__thumb{overflow:hidden;border-radius:4px}
+.tt-desk .tt-row:hover .tt-row__title a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.tt-desk .tt-browse a{transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
+.tt-desk .tt-browse a:hover{box-shadow:0 2px 10px rgba(6,19,31,.1)}
+.tt-bks__btn,.tt-bks__feat,.tt-bks__mini{transition:transform .2s ease,box-shadow .2s ease}
+.tt-bks__btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px -8px rgba(6,19,31,.4)}
+/* Touch targets: 44px minimum on phones and tablets */
+@media (max-width:1024px),(pointer:coarse){
+.tt-desk .tt-browse a{min-height:44px;padding:0 16px}
+.tt-bks__btn,.tt-bks__all a,.tt-bks__al{min-height:44px;display:inline-flex;align-items:center}
+footer a,#footer-sections a,.tt-cookie-prefs a,.tt-cookie-prefs button,.tt-trust-links a{display:inline-flex;align-items:center;min-height:44px}
+main .tt-browse__all a,main a[class*="__all"]{display:inline-flex;align-items:center;min-height:44px}
+.tt-desk .tt-lead__panel{padding:20px 20px 18px}
+}
+@media (max-width:640px){
+.tt-desk .tt-lead{border-radius:0;margin-inline:calc(var(--tt-gut,20px)*-1)}
+.tt-desk .tt-lead__title{font-size:clamp(24px,7vw,30px)!important}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media print{.tte-bar,.tt-bks-wrap,#fixed_container_bottom{display:none!important}}
+/* ---- TT PREMIUM POLISH 2026-12-18 end ---- */

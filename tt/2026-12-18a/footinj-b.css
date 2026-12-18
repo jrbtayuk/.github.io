@@ -1,0 +1,82 @@
+/* Taylor Tailored footinj-b, moved from Squarespace sitewide footer code injection on 2026-12-18a. Edit here (repo jrbtayuk/.github.io), not in Squarespace. */
+/* ---- TT LISTEN 2026-12-05 START ---- */
+
+.tt-lc{--n:#06131f;--g:#b8892b;--s:#c9d3df;background:var(--n);color:#fff;border-radius:6px;padding:22px 20px 20px;margin:32px 0;font-family:Inter,system-ui,sans-serif;box-sizing:border-box;max-width:100%}
+.tt-lc *{box-sizing:border-box}
+.tt-lc__k{color:var(--g);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+.tt-lc__t{font-family:"Source Serif 4",Georgia,serif;font-size:24px;line-height:1.2;font-weight:700;margin:0 0 6px;color:#fff}
+.tt-lc__s{color:var(--s);font-size:15px;line-height:1.45;margin:0 0 16px}
+.tt-lc__b{display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0}
+.tt-lc__b a{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border-radius:6px;background:#fff;color:var(--n)!important;font-size:16px;font-weight:600;text-decoration:none!important;border:2px solid #fff;transition:background .15s,color .15s}
+.tt-lc__b a:hover{background:transparent;color:#fff!important}
+.tt-lc__b a:focus-visible,.tt-lc__all:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.tt-lc__b svg{width:22px;height:22px;flex:0 0 22px}
+.tt-lc__b small{display:block;font-size:12px;font-weight:500;opacity:.75;line-height:1.2}
+.tt-lc__all{display:inline-block;margin-top:14px;color:var(--g)!important;font-size:15px;font-weight:600;text-decoration:underline!important;text-underline-offset:3px}
+@media (min-width:640px){.tt-lc{padding:26px 28px 24px}.tt-lc__t{font-size:26px}.tt-lc__b{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.tt-lc__b a{transition:none}}
+
+/* ---- TT GAME STATS 2026-12-06 START: "How everyone did" for the Timeline game (/history, /games, /games/timeline). Reads tttl ---- */
+
+.ttgs{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid #e3dccd;min-height:96px;font-family:inherit;color:#1f2328}
+.ttgs h3{font-size:15px;margin:0 0 8px;color:#7d5f17;font-family:inherit;letter-spacing:.02em}
+.ttgs ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ttgs li{display:flex;align-items:center;gap:8px;font-size:14px;margin:0}
+.ttgs .k{width:96px;flex:none}.ttgs .b{flex:1;height:14px;background:#efe9dc;border-radius:4px;overflow:hidden}
+.ttgs .b i{display:block;height:100%;background:#8fa3bb;border-radius:4px}
+.ttgs li.me .b i{background:#d4af37}.ttgs li.me{font-weight:700;color:#06264a}
+.ttgs .p{width:72px;flex:none;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.ttgs .n{margin:8px 0 0;font-size:13px;color:#59626d}
+@media (max-width:420px){.ttgs .k{width:78px}}
+
+/* ---- Taylor Tailored daily games layout ---- */
+
+.page-section:has(.ttg-page) .content-wrapper{padding-top:clamp(12px,2vw,26px)!important;padding-bottom:32px!important}.page-section:has(.ttg-page){min-height:0!important}.ttg-page{box-sizing:border-box;width:100%;max-width:1040px!important;margin:auto!important;padding:0!important}.ttg-page h1{font-size:clamp(38px,5.5vw,68px)!important;line-height:1.03!important;letter-spacing:-.035em;margin:.12em 0!important}.ttg-page .ttg-lede{margin:6px 0 12px!important}.ttg-page .tt-next{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:#102b47;color:white;border-radius:7px;font-weight:700;text-decoration:none;margin:0 0 12px}.ttg-page a:focus-visible{outline:3px solid #138883;outline-offset:3px}.ttg-page .ttgd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ttg-page .ttgd-sum>div{border-radius:7px!important;padding:10px 4px!important}.ttg-page .ttgd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ttg-page .ttgd-card{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;border-radius:12px!important;padding:clamp(16px,2vw,24px)!important;box-shadow:0 2px 7px #11283a14}.ttg-page .ttgd-card h2{line-height:1.1!important;margin:0 0 6px!important}.ttg-page .ttgd-go{margin-top:auto;padding-top:12px}.ttg-page .ttgd-card .ttgd-k,.ttg-page .ttgd-m{display:none}.ttg-page:has(.ttgd-card:nth-child(6)) .ttg-h,.ttg-page:has(.ttgd-card:nth-child(6)) .ttg-h~*{display:none}.ttg-page details{margin-top:14px}.ttg-page summary{cursor:pointer;padding:12px 0;font-weight:bold}.ttg-page .ttgd-card:nth-child(5){background:#e3eeea;color:#163934;border-color:#26776e}.ttg-page .ttgd-card:nth-child(6){background:#f5e8da;color:#3d291b;border-color:#a26035}@media(max-width:850px){.ttg-page .ttgd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.ttg-page .ttgd-grid{grid-template-columns:minmax(0,1fr);gap:10px}.ttg-page .ttgd-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.ttg-page .ttgd-card{padding:16px!important}.ttg-page .ttgd-go{padding-top:5px}.ttg-page .tt-next{margin-bottom:8px}.ttg-page .ttgd-date{font-size:14px}}
+
+/* ---- Illustrated daily game covers ---- */
+
+.ttg-page .ttgd-grid .ttgd-card{--cover-pad:clamp(16px,2vw,24px);overflow:hidden;padding:var(--cover-pad)!important}.ttg-page .ttgd-grid .ttgd-card:before{content:'';display:block;flex:none;box-sizing:border-box;width:calc(100% + 2 * var(--cover-pad));aspect-ratio:2/1;margin:calc(-1 * var(--cover-pad)) calc(-1 * var(--cover-pad)) 16px;background-image:url('https://images.squarespace-cdn.com/content/6914ae344119776708eb085a/5ed1b4fa-be99-4235-a84a-eb9f8315dcd9/taylor-tailored-daily-game-covers.webp?content-type=image%2Fwebp');background-size:300% 200%;background-repeat:no-repeat;background-position:var(--game-cover);border-bottom:1px solid #0002}
+.ttgd-card[href="/games/daily-mystery"]{--game-cover:0% 0%}
+.ttgd-card[href="/games/timeline"]{--game-cover:50% 0%}
+.ttgd-card[href="/games/fact-or-fiction"]{--game-cover:100% 0%}
+.ttgd-card[href="/games/world-explorer"]{--game-cover:0% 100%}
+.ttgd-card[href="/games/butterfly-effect"]{--game-cover:50% 100%}
+.ttgd-card[href="/#tt-q"]{--game-cover:100% 100%}
+@media(max-width:580px){.ttg-page .ttgd-grid .ttgd-card{--cover-pad:16px}}
+
+/* ---- Illustrated daily game covers ---- */
+/* Daily game touch controls */
+@media(max-width:680px){.tttl .tttl-mvs .tttl-mv{min-width:44px!important;min-height:44px!important}.tttl .tttl-mvs{gap:4px}.ttdq button,#ttbe button{min-height:44px}.ttgd-card{touch-action:manipulation}}
+
+/* ---- TT CONSENT BANNER FIX 2026-12-10 START. Keeps the Squarespace cookie banner above Mediavine's bottom adhesion ad (z-inde ---- */
+section.gdpr-cookie-banner{z-index:2147483600 !important;}
+/* ---- TT GAME STATS V2 2026-12-10 START: "How everyone did" for Fact or Fiction, World Explorer and Daily Quiz. Reads ttff:v1  ---- */
+.ttg2{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid #e3dccd;min-height:96px;font-family:inherit;color:#1f2328}.ttg2 h3{font-size:15px;margin:0 0 8px;color:#7d5f17;font-family:inherit;letter-spacing:.02em}.ttg2 ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}.ttg2 li{display:flex;align-items:center;gap:8px;font-size:14px;margin:0;color:#1f2328}.ttg2 .k{width:96px;flex:none}.ttg2 .b{flex:1;height:14px;background:#efe9dc;border-radius:4px;overflow:hidden}.ttg2 .b i{display:block;height:100%;background:#8fa3bb;border-radius:4px}.ttg2 li.me .b i{background:#d4af37}.ttg2 li.me{font-weight:700;color:#06264a}.ttg2 .p{width:72px;flex:none;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}.ttg2 .n{margin:8px 0 0;font-size:13px;color:#59626d}@media (max-width:420px){.ttg2 .k{width:78px}}
+/* ---- TT BANNERS 2026-12-11 START. Promo banners: footer (dark X/Instagram/YouTube), article end (Weekly + Long reads), /podca ---- */
+
+.tt-bn-grid{display:grid;gap:14px;grid-template-columns:1fr;margin:0 auto;max-width:1100px}
+.tt-bn{display:block;line-height:0;border-radius:12px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.tt-bn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(10,14,26,.22)}
+.tt-bn:focus-visible{outline:3px solid #c9a24a;outline-offset:3px}
+.tt-bn img{display:block;width:100%;height:auto;aspect-ratio:3/1;border-radius:12px}
+.tt-bn-wrap{max-width:1140px;margin:0 auto;padding:28px 16px}
+.tt-bn-art{margin:36px 0 8px}.tt-bn-grid--art>:first-child{grid-column:1/-1}
+.tt-bn-foot{background:#06131f;padding:32px 16px 8px}
+@media(min-width:700px){.tt-bn-grid--2{grid-template-columns:1fr 1fr}.tt-bn-grid--3{grid-template-columns:repeat(3,1fr)}.tt-bn-foot{padding:40px 24px 12px}}
+@media(prefers-reduced-motion:reduce){.tt-bn{transition:none}.tt-bn:hover{transform:none}}
+
+/* ---- TT GP ACCESS 6 START ---- */
+
+#tt-gp-nav6{position:fixed;inset:0 auto 0 0;margin:0;width:min(420px,100%);max-width:100%;max-height:100%;height:100dvh;padding:0;border:none;background:#f9faf6;color:#123042;box-sizing:border-box;overscroll-behavior:contain;text-align:left;font:16px/1.4 Arial,sans-serif}
+#tt-gp-nav6::backdrop{background:rgba(5,30,48,.55)}
+#tt-gp-nav6>div{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#122e42;color:#fff;font:24px Georgia,serif;padding:13px 20px;z-index:1}
+#tt-gp-nav6 button{min-height:46px;border-radius:8px;border:1px solid #abc6c1;background:transparent;color:#fff;padding:8px 14px;font:700 16px Arial,sans-serif;cursor:pointer}
+#tt-gp-nav6 nav{padding:12px 20px 42px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+#tt-gp-nav6 a{min-height:48px;padding:11px 4px;box-sizing:border-box;display:flex;align-items:center;font:600 16px/1.35 Arial,sans-serif;color:#153447;text-decoration:none;border-bottom:1px solid #d5dfdd;overflow-wrap:anywhere}
+#tt-gp-nav6 a[href="/health"],#tt-gp-nav6 a[href="/gp-notes"]{color:#00655d;grid-column:1/-1}
+#tt-gp-nav6 a[href="/gp-notes"]{padding-left:20px;background:#e0efe9}
+#tt-gp-nav6 a:hover,#tt-gp-nav6 [aria-current],#tt-gp-nav6 :focus-visible{text-decoration:underline;text-underline-offset:4px}
+#tt-gp-nav6 :focus-visible,.tt-gp-jump6:focus-visible{outline:3px solid #b5791c;outline-offset:-3px}
+html:has(#tt-gp-nav6[open]){overflow:hidden}
+a.tt-gp-jump6{background:#eef6f3;color:#005f59!important;border-left:3px solid #ad823d;font:600 17px/1.5 Arial,sans-serif!important;letter-spacing:normal;text-transform:none;display:block;margin:16px 0;padding:14px 16px;text-decoration:underline!important;text-underline-offset:4px}
+

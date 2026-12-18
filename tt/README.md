@@ -6,6 +6,7 @@ in the Squarespace footer code blocks (cached copies otherwise linger for up to 
 
 - `2026-12-18a/search.css`, `search.js`: TT Search 2026.12 (footer code block 1)
 - `2026-12-18a/footer.css`, `footer.js`: TT SHARED through TT FOR YOU (footer code block 2)
+- `2026-12-18a/footinj-a.*`, `footinj-b.*`: sitewide Footer code injection, before and after the Skimlinks tag
 
 Each original inline script is wrapped in try/catch, in its original order, with its
 original `<!-- marker -->` as a comment. Originals are backed up in the project's

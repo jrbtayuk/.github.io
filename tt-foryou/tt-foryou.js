@@ -31,7 +31,7 @@ function score(it,ctx){var s=0,w=0,why='';
  return{s:100*s/w,why:why}}
 function pick(pool,ctx,n){var out=[],prefs_=ctx;ctx.cnt={};
  pool=pool.filter(function(it){var p=path(it.u);return p!==here&&!ctx.hide[it.id]&&!ctx.taken[p]&&!ctx.seen[p]&&it.i&&it.t});
- while(out.length<n&&pool.length){var best=null,bs=-1;for(var k=0;k<pool.length;k++){var sc=score(pool[k],ctx);if(sc.s>bs){bs=sc.s;best={it:pool[k],why:sc.why,i:k}}}
+ while(out.length<n&&pool.length){var best=null,bs=-1;var capped=pool.some(function(x){return(ctx.cnt[x.c]||0)<2});for(var k=0;k<pool.length;k++){if(capped&&(ctx.cnt[pool[k].c]||0)>=2)continue;var sc=score(pool[k],ctx);if(sc.s>bs){bs=sc.s;best={it:pool[k],why:sc.why,i:k}}}
   if(!best)break;pool.splice(best.i,1);
   if(out.some(function(o){return sim(o.it.t,best.it.t)>0.6}))continue; /* group multiple reports of one event */
   out.push(best);ctx.cnt[best.it.c]=(ctx.cnt[best.it.c]||0)+1}

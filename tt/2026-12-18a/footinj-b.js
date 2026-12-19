@@ -493,15 +493,29 @@ try{
    else return false;
    return true;
   }
-  if(!/^\/(health|science|science-technology-1)\/[^/]+$/.test(path))return true;
+  /* 19 Dec 2026: every health-tagged article, in any section, gets one link to My GP notes (see tt/README.md) */
+  var tagged=document.querySelector('article.tag-health');
+  if(!tagged&&!/^\/(health|science|science-technology-1)\/[^/]+$/.test(path))return true;
   var root=document.querySelector('article .sqs-html-content,article .blog-item-content');
   if(!root)return false;
   var h=Array.from(root.querySelectorAll('h2,h3')).find(function(el){return /what to ask|questions? (to ask|for)|prepar(e|ing) for (a|your) (GP|appointment)|talking to your GP|before your appointment/i.test(el.textContent)});
-  if(!h)return false;
   var end=h;
+  if(h){
   while(end.nextElementSibling&&!/^(H[1-4]|ASIDE|FOOTER)$/.test(end.nextElementSibling.tagName)&&!end.nextElementSibling.matches('.tt-sources,.tt-rn,.tt-inline'))end=end.nextElementSibling;
-  if(end===h)return false;
-  insert(end,'Prepare your questions with My GP notes');return true;
+   if(end!==h){insert(end,'Prepare your questions with My GP notes');return true}
+  }
+  if(!tagged)return false;
+  /* no "questions to ask" section: one link at the end of the article text, before its Sources or Next Reads heading if it has one */
+  var label='Got a GP appointment coming up? Prepare with My GP notes, free';
+  var boxes=Array.from(root.matches('.sqs-html-content')?[root]:root.querySelectorAll('.sqs-html-content')).filter(function(b){return b.querySelector('p')});
+  if(!boxes.length)return false;
+  var stop=null,i,k;
+  for(i=0;i<boxes.length&&!stop;i++)for(k=boxes[i].firstElementChild;k;k=k.nextElementSibling)if(/^H[2-4]$/.test(k.tagName)&&/^(sources?|references|next reads?|read next|further reading|related)\b/i.test(k.textContent.trim())){stop=k;break}
+  if(stop){insert(stop,label,true);return true}
+  var last=boxes[boxes.length-1].lastElementChild;
+  while(last&&(!/^(P|UL|OL|BLOCKQUOTE)$/.test(last.tagName)||last.matches('.tt-sources,.tt-rn,.tt-inline')))last=last.previousElementSibling;
+  if(!last)return false;
+  insert(last,label);return true;
  }
  if(path==='/search'){
   var task;

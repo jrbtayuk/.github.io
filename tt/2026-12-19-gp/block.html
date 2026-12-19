@@ -441,6 +441,11 @@ DATA.example = {
  allergyType:&quot;No known allergies&quot;,allergyItems:[],conds:[{name:&quot;High blood pressure&quot;,status:&quot;Diagnosed by a healthcare professional&quot;}],
  care:[],questions:[&quot;What could be causing this?&quot;,&quot;Would any tests be helpful?&quot;,&quot;What are my treatment options?&quot;],qMain:&quot;What could be causing this?&quot;
 };
+
+/* Condition packs: add another object here to add another optional pack. Each pack needs a unique state key. */
+DATA.packs=[{id:&quot;myeloma&quot;,name:&quot;myeloma&quot;,key:&quot;myelomaPrompts&quot;,
+ blurb:&quot;Myeloma is a rare cancer of the bone marrow. Many things cause the signs below. Having one does not mean you have it, and not having them does not mean you do not. These prompts only help you describe your concerns.&quot;,
+ prompts:DATA.myeloma,qs:DATA.myelomaQs,links:[[&quot;NHS: Myeloma&quot;,&quot;https://www.nhs.uk/conditions/myeloma/&quot;],[&quot;Myeloma UK&quot;,&quot;https://www.myeloma.org.uk/&quot;]]}];
 &lt;/script&gt;
 &lt;script&gt;/* Taylor Tailored – My GP Notes. Runs entirely in the browser. No network requests are made. */
 (function(){
@@ -743,13 +748,12 @@ function historyStep(c){
 function worryStep(c){
   c.append(multi({legend:&quot;I’m worried about a particular health condition&quot;,opts:DATA.worries,arr:S.worries,limit:10}));
   c.append(field(&quot;Or say it in your own words (optional)&quot;,S.worryText,function(v){S.worryText=v},{area:true}));
-  var d=h(&quot;details&quot;,{class:&quot;cat&quot;},h(&quot;summary&quot;,{},&quot;Optional: prompts about myeloma&quot;),h(&quot;div&quot;,{}));var b=d.lastChild;
-  b.append(h(&quot;p&quot;,{},&quot;Myeloma is a rare cancer of the bone marrow. Many things cause the signs below. Having one does not mean you have it, and not having them does not mean you do not. These prompts only help you describe your concerns.&quot;),
-    multi({legend:&quot;Anything here you have noticed?&quot;,opts:DATA.myeloma,arr:S.myelomaPrompts,limit:6}),
-    h(&quot;p&quot;,{class:&quot;lab&quot;},&quot;Questions you could ask (tap to add)&quot;));
-  DATA.myelomaQs.forEach(function(q){b.append(h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn sec full&quot;,style:&quot;margin:.3rem 0;justify-content:flex-start&quot;,onclick:function(){if(S.questions.indexOf(q)&lt;0){S.questions.push(q);toast(&quot;Added to your questions.&quot;)}}},&quot;＋ &quot;+q))});
-  b.append(h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;Learn more: &quot;,h(&quot;a&quot;,{href:&quot;https://www.nhs.uk/conditions/myeloma/&quot;,rel:&quot;noopener&quot;,target:&quot;_blank&quot;},&quot;NHS: Myeloma&quot;),&quot;, &quot;,h(&quot;a&quot;,{href:&quot;https://www.myeloma.org.uk/&quot;,rel:&quot;noopener&quot;,target:&quot;_blank&quot;},&quot;Myeloma UK&quot;),&quot;. Information, not advice.&quot;));
-  c.append(d)}
+  DATA.packs.forEach(function(pk){
+  var d=h(&quot;details&quot;,{class:&quot;cat&quot;},h(&quot;summary&quot;,{},&quot;Optional: &quot;+pk.name+&quot; prompts&quot;));var b=h(&quot;div&quot;,{});d.append(b);
+  b.append(h(&quot;p&quot;,{},pk.blurb),multi({legend:&quot;Anything here you have noticed?&quot;,opts:pk.prompts,arr:S[pk.key],limit:6}),h(&quot;p&quot;,{class:&quot;lab&quot;},&quot;Questions you could ask (tap to add)&quot;));
+  pk.qs.forEach(function(q){b.append(h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn sec full&quot;,style:&quot;margin:.3rem 0;justify-content:flex-start&quot;,onclick:function(){if(S.questions.indexOf(q)&lt;0){S.questions.push(q);toast(&quot;Added to your questions.&quot;)}}},&quot;＋ &quot;+q))});
+  b.append(h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;Learn more: &quot;,pk.links.map(function(l,n){return [n?&quot;, &quot;:&quot;&quot;,h(&quot;a&quot;,{href:l[1],rel:&quot;noopener&quot;,target:&quot;_blank&quot;},l[0])]}),&quot;. Information, not advice.&quot;));
+  c.append(d)})}
 
 /* ---------- questions ---------- */
 function questionStep(c){
@@ -1344,6 +1348,81 @@ var SYN={tummy:&quot;stomach abdominal belly&quot;,waterworks:&quot;urine bladde
 function lev1(a,b){if(a===b)return true;var la=a.length,lb=b.length;if(Math.abs(la-lb)&gt;1)return false;var i=0,j=0,e=0;while(i&lt;la&amp;&amp;j&lt;lb){if(a[i]===b[j]){i++;j++;continue}if(++e&gt;1)return false;if(la&gt;lb)i++;else if(lb&gt;la)j++;else{i++;j++}}return e+(la-i)+(lb-j)&lt;=1}
 tokMatch=function(hay,t){if(t.length&lt;=3?(&quot; &quot;+hay).indexOf(&quot; &quot;+t)&gt;-1:hay.indexOf(t)&gt;-1)return true;var s=SYN[t];if(s&amp;&amp;s.split(&quot; &quot;).some(function(x){return hay.indexOf(x)&gt;-1}))return true;
  if(t.length&gt;=4){var ws=hay.split(/[^a-z0-9’&#x27;]+/);for(var i=0;i&lt;ws.length;i++){var w=ws[i];if(w.length&gt;=3&amp;&amp;(lev1(w,t)||lev1(w.slice(0,t.length),t)))return true}}return false};
+
+/* ---------- more: top three, symptom diary, appointment history, backup, packs ---------- */
+var _blank2=blank;blank=function(){var o=_blank2();o.top3=[&quot;&quot;,&quot;&quot;,&quot;&quot;];o.diary=[];DATA.packs.forEach(function(p){if(!o[p.key])o[p.key]=[]});return o};
+S=Object.assign(blank(),S);
+function todayISO(){return new Date().toISOString().slice(0,10)}
+function fmtD(iso){try{return new Date(iso+&quot;T12:00:00&quot;).toLocaleDateString(&quot;en-GB&quot;,{day:&quot;numeric&quot;,month:&quot;short&quot;})}catch(e){return iso}}
+var _sections2=sections;
+sections=function(full){var a=_sections2(full);
+ var t3=(S.top3||[]).filter(Boolean);if(t3.length)a.unshift({k:&quot;top3&quot;,t:&quot;The three things that matter most to me&quot;,p:[&quot;Appointments are short, so please start here.&quot;],l:t3.map(function(x,i){return (i+1)+&quot;. &quot;+x})});
+ /* extra packs other than myeloma */
+ DATA.packs.forEach(function(pk){if(pk.id!==&quot;myeloma&quot;&amp;&amp;S[pk.key]&amp;&amp;S[pk.key].length)a.push({k:&quot;pk:&quot;+pk.id,t:&quot;Things I have noticed (&quot;+pk.name+&quot;)&quot;,p:[],l:S[pk.key]})});
+ if(S.diary&amp;&amp;S.diary.length){var rows=S.diary.slice().sort(function(x,y){return x.d&lt;y.d?1:-1});if(!full)rows=rows.slice(0,14);
+  a.push({k:&quot;diary&quot;,t:&quot;My symptom diary&quot;,p:[&quot;Most recent first. Scores are mine, out of 5 (5 is worst).&quot;],l:rows.map(function(r){return fmtD(r.d)+&quot;: &quot;+r.s+(r.sev?&quot;, &quot;+r.sev+&quot; out of 5&quot;:&quot;&quot;)+(r.tr?&quot;, &quot;+r.tr.toLowerCase():&quot;&quot;)+(r.n?&quot; – &quot;+r.n:&quot;&quot;)})})}
+ return a};
+/* top three card on tick screen */
+var _tv2=tickView;
+tickView=function(){_tv2();var w=$(&quot;#app .tick&quot;);if(!w)return;var anchor=$(&quot;.note&quot;,w);
+ var opts=[];TI.filter(tOn).forEach(function(it){opts.push(it.label)});S.symptoms.forEach(function(s){if(opts.indexOf(s.name)&lt;0)opts.push(s.name)});S.questions.forEach(function(q){if(opts.indexOf(q)&lt;0)opts.push(q)});
+ var card=h(&quot;section&quot;,{class:&quot;card&quot;},h(&quot;h2&quot;,{},&quot;My top three (optional)&quot;),h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;Appointments are short. Pick up to three things from your ticks and they go first on your page.&quot;));
+ [0,1,2].forEach(function(i){var id=nid(&quot;t3&quot;);var sel=h(&quot;select&quot;,{id:id});sel.append(h(&quot;option&quot;,{value:&quot;&quot;},&quot;Choose from my ticks…&quot;));opts.forEach(function(o){sel.append(h(&quot;option&quot;,{value:o},o))});sel.value=S.top3[i]||&quot;&quot;;sel.onchange=function(){S.top3[i]=sel.value};card.append(h(&quot;label&quot;,{class:&quot;f&quot;,for:id},&quot;Number &quot;+(i+1)),sel)});
+ if(!opts.length)card.append(h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;Tick something above first, then come back here.&quot;));
+ w.insertBefore(card,anchor)};
+/* generic small helpers */
+function dl(name,text){try{var b=new Blob([text],{type:&quot;application/json&quot;}),u=URL.createObjectURL(b),a=h(&quot;a&quot;,{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return true}catch(e){return false}}
+function page(title,lead,body,back){var w=h(&quot;div&quot;,{});w.append(banner(),h(&quot;h1&quot;,{},title),h(&quot;p&quot;,{class:&quot;lead&quot;},lead),body,h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;button&quot;,{class:&quot;btn sec&quot;,type:&quot;button&quot;,onclick:function(){mode=back||&quot;home&quot;;route()}},&quot;← Back&quot;)));view(w,title)}
+/* diary */
+function diaryView(){var body=h(&quot;div&quot;,{}),list=h(&quot;div&quot;),st=h(&quot;p&quot;,{role:&quot;status&quot;,class:&quot;muted&quot;},&quot;&quot;);
+ var symId=nid(&quot;ds&quot;),sevId=nid(&quot;dv&quot;),noteId=nid(&quot;dn&quot;);
+ var names=S.symptoms.map(function(s){return s.name});
+ var sel=h(&quot;select&quot;,{id:symId});sel.append(h(&quot;option&quot;,{value:&quot;&quot;},&quot;Choose a symptom…&quot;));names.forEach(function(n){sel.append(h(&quot;option&quot;,{value:n},n))});sel.append(h(&quot;option&quot;,{value:&quot;__other&quot;},&quot;Something else…&quot;));
+ var other=h(&quot;input&quot;,{type:&quot;text&quot;,id:nid(&quot;do&quot;),placeholder:&quot;Type it here&quot;,&quot;aria-label&quot;:&quot;Symptom in your own words&quot;,hidden:true});sel.onchange=function(){other.hidden=sel.value!==&quot;__other&quot;};
+ var sev=h(&quot;select&quot;,{id:sevId});sev.append(h(&quot;option&quot;,{value:&quot;&quot;},&quot;Skip&quot;));[[&quot;1&quot;,&quot;1 – barely there&quot;],[&quot;2&quot;,&quot;2 – mild&quot;],[&quot;3&quot;,&quot;3 – moderate&quot;],[&quot;4&quot;,&quot;4 – bad&quot;],[&quot;5&quot;,&quot;5 – the worst&quot;]].forEach(function(x){sev.append(h(&quot;option&quot;,{value:x[0]},x[1]))});
+ var tr=h(&quot;select&quot;,{id:nid(&quot;dt&quot;)});tr.append(h(&quot;option&quot;,{value:&quot;&quot;},&quot;Skip&quot;));[&quot;Better than before&quot;,&quot;About the same&quot;,&quot;Worse than before&quot;].forEach(function(x){tr.append(h(&quot;option&quot;,{value:x},x))});
+ var note=h(&quot;input&quot;,{type:&quot;text&quot;,id:noteId,autocomplete:&quot;off&quot;});
+ function draw(){list.innerHTML=&quot;&quot;;if(!S.diary.length){list.append(h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;No entries yet. One quick entry a day is plenty.&quot;));return}
+  list.append(h(&quot;h2&quot;,{},&quot;Your entries (&quot;+S.diary.length+&quot;)&quot;));
+  S.diary.slice().sort(function(x,y){return x.d&lt;y.d?1:-1}).forEach(function(r){list.append(h(&quot;div&quot;,{class:&quot;sumrow&quot;},h(&quot;span&quot;,{class:&quot;grow&quot;},fmtD(r.d)+&quot;: &quot;+r.s+(r.sev?&quot;, &quot;+r.sev+&quot;/5&quot;:&quot;&quot;)+(r.tr?&quot;, &quot;+r.tr.toLowerCase():&quot;&quot;)+(r.n?&quot; – &quot;+r.n:&quot;&quot;)),h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn sec sm&quot;,&quot;aria-label&quot;:&quot;Remove diary entry for &quot;+r.s+&quot; on &quot;+fmtD(r.d),onclick:function(){snap();S.diary.splice(S.diary.indexOf(r),1);draw();toast(&quot;Entry removed.&quot;,true)}},&quot;Remove&quot;)))})}
+ var add=h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn&quot;,onclick:function(){var s=sel.value===&quot;__other&quot;?other.value.trim():sel.value;if(!s){st.textContent=&quot;Please choose or type a symptom first.&quot;;return}snap();S.diary.push({d:todayISO(),s:s,sev:sev.value,tr:tr.value,n:note.value.trim()});note.value=&quot;&quot;;st.textContent=&quot;Added for today. It will appear in your notes.&quot;;draw()}},&quot;Add today’s entry&quot;);
+ body.append(h(&quot;div&quot;,{class:&quot;card&quot;},h(&quot;label&quot;,{class:&quot;f&quot;,for:symId},&quot;Which symptom?&quot;),sel,other,h(&quot;label&quot;,{class:&quot;f&quot;,for:sevId},&quot;How bad is it today?&quot;),sev,h(&quot;label&quot;,{class:&quot;f&quot;},&quot;Compared with before&quot;),tr,h(&quot;label&quot;,{class:&quot;f&quot;,for:noteId},&quot;Anything else? (optional)&quot;),note,h(&quot;div&quot;,{class:&quot;row&quot;},add),st),list);
+ draw();page(&quot;My symptom diary&quot;,&quot;A quick note each day helps you remember how things changed. The last 14 days go in your notes.&quot;,body)}
+/* history */
+function loadHist(){try{return JSON.parse(localStorage.getItem(&quot;ttgp_hist&quot;)||&quot;[]&quot;)}catch(e){return []}}
+function saveHist(a){try{localStorage.setItem(&quot;ttgp_hist&quot;,JSON.stringify(a));return true}catch(e){return false}}
+function historyView(){var body=h(&quot;div&quot;),hist=loadHist();
+ if(!hist.length)body.append(h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;Nothing saved yet. After you make your notes, choose “Save this appointment to my history”.&quot;));
+ hist.slice().reverse().forEach(function(x){var d=h(&quot;details&quot;,{class:&quot;cat&quot;},h(&quot;summary&quot;,{},new Date(x.t).toLocaleDateString(&quot;en-GB&quot;,{day:&quot;numeric&quot;,month:&quot;long&quot;,year:&quot;numeric&quot;})+(x.title?&quot; – &quot;+x.title:&quot;&quot;)),h(&quot;div&quot;,{}));var b=d.lastChild;
+  b.append(h(&quot;pre&quot;,{class:&quot;histpre&quot;},x.text),h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn sec&quot;,onclick:function(){try{navigator.clipboard.writeText(x.text);toast(&quot;Copied.&quot;)}catch(e){toast(&quot;Press and hold the text to copy it.&quot;)}}},&quot;Copy&quot;),h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn warn&quot;,onclick:function(){var h2=loadHist().filter(function(y){return y.id!==x.id});saveHist(h2);historyView();toast(&quot;Removed from your history.&quot;)}},&quot;Remove&quot;)));body.append(d)});
+ page(&quot;My past appointments&quot;,&quot;Notes you chose to keep, saved only on this device.&quot;,body)}
+var _out3=output;
+output=function(){_out3();var w=$(&quot;#app &gt; div&quot;);if(!w)return;var sheet=$(&quot;.sheet&quot;,w);if(!sheet)return;var full=!!sub.full;
+ var stat=h(&quot;p&quot;,{role:&quot;status&quot;,class:&quot;muted&quot;},&quot;&quot;);
+ w.insertBefore(h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn sec&quot;,onclick:function(){var a=loadHist(),tt=(symOf(S.mainSymptom)||{}).name||&quot;&quot;;a.push({id:String(Date.now()),t:Date.now(),title:tt,text:sheetText(full)});stat.textContent=saveHist(a)?&quot;Saved to your history on this device.&quot;:&quot;Sorry, this browser would not let us save it.&quot;}},&quot;Save this appointment to my history&quot;),h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn sec&quot;,onclick:function(){mode=&quot;history&quot;;route()}},&quot;See my past appointments&quot;)),sheet);
+ w.insertBefore(stat,sheet)};
+/* backup */
+function b64e(u){var s=&quot;&quot;;u.forEach(function(c){s+=String.fromCharCode(c)});return btoa(s)}
+function b64d(s){var r=atob(s),u=new Uint8Array(r.length);for(var i=0;i&lt;r.length;i++)u[i]=r.charCodeAt(i);return u}
+function key(pass,salt){return crypto.subtle.importKey(&quot;raw&quot;,new TextEncoder().encode(pass),&quot;PBKDF2&quot;,false,[&quot;deriveKey&quot;]).then(function(k){return crypto.subtle.deriveKey({name:&quot;PBKDF2&quot;,salt:salt,iterations:250000,hash:&quot;SHA-256&quot;},k,{name:&quot;AES-GCM&quot;,length:256},false,[&quot;encrypt&quot;,&quot;decrypt&quot;])})}
+function backupView(){var body=h(&quot;div&quot;),st=h(&quot;p&quot;,{role:&quot;status&quot;,class:&quot;muted&quot;},&quot;&quot;);var pid=nid(&quot;bp&quot;),pw=h(&quot;input&quot;,{type:&quot;password&quot;,id:pid,autocomplete:&quot;new-password&quot;}),fid=nid(&quot;bf&quot;),fi=h(&quot;input&quot;,{type:&quot;file&quot;,id:fid,accept:&quot;.json,application/json&quot;});
+ function exp(){var data=JSON.stringify({v:1,S:S,hist:loadHist()}),p=pw.value;
+  if(!p){st.textContent=dl(&quot;my-gp-notes-backup.json&quot;,data)?&quot;Saved a backup file. It is NOT encrypted. Keep it somewhere private.&quot;:&quot;Sorry, saving did not work.&quot;;return}
+  if(!window.crypto||!crypto.subtle){st.textContent=&quot;This browser cannot encrypt. Leave the passphrase empty to save an unencrypted file.&quot;;return}
+  var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  key(p,salt).then(function(k){return crypto.subtle.encrypt({name:&quot;AES-GCM&quot;,iv:iv},k,new TextEncoder().encode(data))}).then(function(ct){var o=JSON.stringify({enc:1,salt:b64e(salt),iv:b64e(iv),data:b64e(new Uint8Array(ct))});st.textContent=dl(&quot;my-gp-notes-backup-encrypted.json&quot;,o)?&quot;Saved an encrypted backup. If you forget the passphrase it cannot be opened, and we cannot recover it.&quot;:&quot;Sorry, saving did not work.&quot;}).catch(function(){st.textContent=&quot;Sorry, encrypting did not work.&quot;})}
+ function applyObj(o){if(!o||!o.S){st.textContent=&quot;That file does not look like a My GP Notes backup.&quot;;return}snap();S=Object.assign(blank(),o.S);if(o.hist)saveHist(o.hist);st.textContent=&quot;Backup restored. Your notes are back.&quot;}
+ function imp(){var f=fi.files[0];if(!f){st.textContent=&quot;Please choose a backup file first.&quot;;return}var rd=new FileReader();rd.onload=function(){var o;try{o=JSON.parse(rd.result)}catch(e){st.textContent=&quot;That file could not be read.&quot;;return}
+  if(o.enc){var p=pw.value;if(!p){st.textContent=&quot;This backup is encrypted. Type its passphrase above, then choose Restore again.&quot;;return}
+   key(p,b64d(o.salt)).then(function(k){return crypto.subtle.decrypt({name:&quot;AES-GCM&quot;,iv:b64d(o.iv)},k,b64d(o.data))}).then(function(pt){applyObj(JSON.parse(new TextDecoder().decode(pt)))}).catch(function(){st.textContent=&quot;Wrong passphrase, or the file is damaged.&quot;})}else applyObj(o)};rd.readAsText(f)}
+ body.append(h(&quot;div&quot;,{class:&quot;card&quot;},h(&quot;p&quot;,{},&quot;Save your notes to a file, or load them back. The file stays on your device. Nothing is uploaded.&quot;),h(&quot;label&quot;,{class:&quot;f&quot;,for:pid},&quot;Passphrase (optional)&quot;,h(&quot;span&quot;,{class:&quot;hint&quot;},&quot;Add one to encrypt the file. Leave it empty for a plain file.&quot;)),pw,h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn&quot;,onclick:exp},&quot;Save a backup file&quot;)),h(&quot;label&quot;,{class:&quot;f&quot;,for:fid},&quot;Restore from a backup file&quot;),fi,h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn sec&quot;,onclick:imp},&quot;Restore&quot;)),st));
+ page(&quot;Back up and restore&quot;,&quot;Keep a copy, or move your notes to another device.&quot;,body)}
+var _route3=route;route=function(){if(mode===&quot;diary&quot;)return diaryView();if(mode===&quot;history&quot;)return historyView();if(mode===&quot;backup&quot;)return backupView();return _route3()};
+/* clear history too */
+var _clr=clearDlg;clearDlg=function(){_clr();setTimeout(function(){var b=$(&quot;dialog .btn.warn&quot;);if(b&amp;&amp;!b.__w){b.__w=1;var o=b.onclick;b.onclick=function(e){try{localStorage.removeItem(&quot;ttgp_hist&quot;)}catch(x){}return o.call(this,e)}}},0)};
+$(&quot;#btnClear&quot;).onclick=clearDlg;
+/* home: extra tiles and options */
+var _home3=home;home=function(){_home3();var m=$(&quot;.tiles&quot;);if(m){[[&quot;📅&quot;,&quot;Daily diary&quot;,&quot;diary&quot;],[&quot;🗂&quot;,&quot;Past appointments&quot;,&quot;history&quot;],[&quot;💾&quot;,&quot;Back up or restore&quot;,&quot;backup&quot;]].forEach(function(x){m.append(h(&quot;button&quot;,{class:&quot;tile&quot;,type:&quot;button&quot;,onclick:function(){mode=x[2];route()}},h(&quot;span&quot;,{class:&quot;ic&quot;,&quot;aria-hidden&quot;:&quot;true&quot;},x[0]),h(&quot;span&quot;,{},x[1])))})}};
 
 /* ---------- boot ---------- */
 $(&quot;#btnUrgent&quot;).onclick=urgentDlg;$(&quot;#btnDisplay&quot;).onclick=displayDlg;$(&quot;#btnHelp&quot;).onclick=function(){helpDlg()};$(&quot;#btnHide&quot;).onclick=hideScreen;$(&quot;#btnPrivacy&quot;).onclick=privacyDlg;$(&quot;#btnSources&quot;).onclick=sourcesDlg;$(&quot;#btnHome&quot;).onclick=function(){mode=&quot;home&quot;;route()};$(&quot;#btnClear&quot;).onclick=clearDlg;

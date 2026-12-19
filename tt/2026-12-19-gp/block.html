@@ -243,7 +243,7 @@ details.tsec&gt;summary{border-left-color:var(--teal)}
 &lt;div id=&quot;printArea&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
 &lt;footer style=&quot;max-width:46rem;margin:0 auto;padding:0 .9rem 3rem&quot;&gt;
  &lt;p class=&quot;muted&quot;&gt;&lt;strong&gt;Important:&lt;/strong&gt; this tool helps you prepare for your appointment. It cannot tell you what is wrong, assess how urgent your symptoms are or contact a healthcare professional. No one monitors your answers. It has not had an independent clinical or privacy review. For UK adults. Not endorsed by the NHS.&lt;/p&gt;
- &lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;btn sec sm&quot; id=&quot;btnPrivacy&quot; type=&quot;button&quot;&gt;Privacy&lt;/button&gt;&lt;button class=&quot;btn sec sm&quot; id=&quot;btnSources&quot; type=&quot;button&quot;&gt;Sources and guidance&lt;/button&gt;&lt;button class=&quot;btn warn sm&quot; id=&quot;btnClear&quot; type=&quot;button&quot;&gt;Clear my notes&lt;/button&gt;&lt;/div&gt;
+ &lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;btn sec sm&quot; id=&quot;btnPrivacy&quot; type=&quot;button&quot;&gt;Privacy&lt;/button&gt;&lt;button class=&quot;btn sec sm&quot; id=&quot;btnSources&quot; type=&quot;button&quot;&gt;Sources and guidance&lt;/button&gt;&lt;button class=&quot;btn warn sm&quot; id=&quot;btnClear&quot; type=&quot;button&quot;&gt;Delete everything&lt;/button&gt;&lt;/div&gt;
  &lt;p class=&quot;muted&quot;&gt;Free from &lt;a href=&quot;https://www.taylortailored.co.uk&quot;&gt;Taylor Tailored&lt;/a&gt;.&lt;/p&gt;
 &lt;/footer&gt;
 &lt;script&gt;/* Taylor Tailored – My GP Notes: content data. No health data is stored here. */
@@ -971,7 +971,7 @@ function urgentDlg(){var b=h(&quot;div&quot;,{class:&quot;stack&quot;},h(&quot;p
   h(&quot;p&quot;,{},&quot;Feeling in crisis or thinking of harming yourself? Samaritans are free to call, any time, on &quot;,h(&quot;a&quot;,{href:&quot;tel:116123&quot;},&quot;116 123&quot;),&quot;.&quot;),
   h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;Contact details are for the UK. Please check nhs.uk for the latest information. This tool does not contact anyone for you.&quot;));
   dlg(&quot;Urgent help&quot;,b)}
-function helpDlg(topic){var qa=[[&quot;What does this question mean?&quot;,&quot;Each question helps you remember things to tell your GP. There are no right or wrong answers.&quot;],[&quot;Why are you asking me this?&quot;,&quot;Your GP often asks the same things. Answering now means you won’t have to remember them in the room.&quot;],[&quot;What if I can’t remember?&quot;,&quot;Choose “I’m not sure” or “I can’t remember”, or skip. You can tell your GP in person.&quot;],[&quot;Can I change my answer?&quot;,&quot;Yes. Use Back, or the Change buttons on the Review screen. Nothing is lost when you go back.&quot;],[&quot;How do I print my notes?&quot;,&quot;When your notes are ready, choose Print my notes. To save a PDF, pick “Save as PDF” as the printer.&quot;],[&quot;Where have my notes gone?&quot;,&quot;They are only on this screen. We do not keep them. If you close or refresh this page they are cleared, so print or save first.&quot;],[&quot;Will my doctor automatically receive this?&quot;,&quot;No. Nothing is sent. You show or give your notes to your GP yourself.&quot;],[&quot;Is my information saved?&quot;,&quot;Not by us, and not on a server. Only your display settings (such as text size) are remembered on this device.&quot;],[&quot;Can somebody help me complete this?&quot;,&quot;Yes. Choose “I’m helping somebody else”, or sit with them and tap the answers together.&quot;]];
+function helpDlg(topic){var qa=[[&quot;What does this question mean?&quot;,&quot;Each question helps you remember things to tell your GP. There are no right or wrong answers.&quot;],[&quot;Why are you asking me this?&quot;,&quot;Your GP often asks the same things. Answering now means you won’t have to remember them in the room.&quot;],[&quot;What if I can’t remember?&quot;,&quot;Choose “I’m not sure” or “I can’t remember”, or skip. You can tell your GP in person.&quot;],[&quot;Can I change my answer?&quot;,&quot;Yes. Use Back, or the Change buttons on the Review screen. Nothing is lost when you go back.&quot;],[&quot;How do I print my notes?&quot;,&quot;When your notes are ready, choose Print my notes. To save a PDF, pick “Save as PDF” as the printer.&quot;],[&quot;Where have my notes gone?&quot;,&quot;If saving is on they are kept on this device, in this browser, and come back when you return. Clearing your browser data or using Delete everything removes them. We never receive them.&quot;],[&quot;Will my doctor automatically receive this?&quot;,&quot;No. Nothing is sent. You show or give your notes to your GP yourself.&quot;],[&quot;Is my information saved?&quot;,&quot;Only on this device, in this browser, if saving is on. Never on a server. You can turn saving off at the bottom of the page.&quot;],[&quot;Can somebody help me complete this?&quot;,&quot;Yes. Choose “I’m helping somebody else”, or sit with them and tap the answers together.&quot;]];
   var b=h(&quot;div&quot;,{});if(topic)b.append(h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;You are on: &quot;+topic));qa.forEach(function(x){b.append(h(&quot;details&quot;,{class:&quot;cat&quot;},h(&quot;summary&quot;,{},x[0]),h(&quot;div&quot;,{},h(&quot;p&quot;,{},x[1]))))});dlg(&quot;Help&quot;,b)}
 function displayDlg(){
   var b=h(&quot;div&quot;,{});
@@ -988,10 +988,10 @@ function phoneDlg(){var url=location.href.split(&quot;#&quot;)[0];var b=h(&quot;
   h(&quot;button&quot;,{class:&quot;btn sec&quot;,type:&quot;button&quot;,onclick:function(){try{navigator.clipboard.writeText(url);toast(&quot;Address copied.&quot;)}catch(e){}}},&quot;Copy the address&quot;),
   h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;This only opens a blank planner. None of your answers are included, so they are never in the address.&quot;));dlg(&quot;Open on my phone&quot;,b)}
 function privacyDlg(){var b=h(&quot;div&quot;,{class:&quot;stack&quot;},h(&quot;h3&quot;,{},&quot;What happens to what I enter?&quot;),h(&quot;p&quot;,{},&quot;Everything you choose or type stays on this device, in this page only. We do not receive it, keep it, or use it. No one monitors it.&quot;),
-  h(&quot;p&quot;,{},&quot;If you close or refresh this page, your notes are cleared. Print, save or copy them first. If you leave by mistake, your browser may warn you.&quot;),
+  h(&quot;p&quot;,{},&quot;Your notes are saved only in this browser, on this device, so you can come back to them. They are never sent anywhere. Turn saving off, or use Delete everything, at the bottom of the page. On a shared computer, turn saving off.&quot;),
   h(&quot;p&quot;,{},&quot;This page does not use advertising, analytics or tracking, and it does not make network requests while you use it. We have checked this in testing, but the page it is shown on may add its own tracking, outside this tool’s control.&quot;),
   h(&quot;p&quot;,{},&quot;Saved or printed copies can stay on a shared device. Please delete them afterwards.&quot;),
-  h(&quot;p&quot;,{},&quot;Display settings (such as text size) are remembered on your device. Health answers are not.&quot;),
+  h(&quot;p&quot;,{},&quot;Display settings and, if saving is on, your notes are remembered on this device only.&quot;),
   h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;Please leave out your full name, address and NHS number. This tool has not had an independent clinical or privacy review.&quot;));dlg(&quot;Privacy&quot;,b)}
 function sourcesDlg(){var l=function(u,t){return h(&quot;li&quot;,{},h(&quot;a&quot;,{href:u,target:&quot;_blank&quot;,rel:&quot;noopener&quot;},t))};
   dlg(&quot;Sources and guidance&quot;,h(&quot;div&quot;,{},h(&quot;p&quot;,{},&quot;Links open other websites. Nothing you have entered is sent to them.&quot;),h(&quot;ul&quot;,{},l(&quot;https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/&quot;,&quot;NHS: when to call 999&quot;),l(&quot;https://111.nhs.uk/&quot;,&quot;NHS 111 online (England)&quot;),l(&quot;https://www.nhs.uk/conditions/myeloma/&quot;,&quot;NHS: myeloma&quot;),l(&quot;https://www.myeloma.org.uk/&quot;,&quot;Myeloma UK&quot;),l(&quot;https://www.w3.org/TR/WCAG22/&quot;,&quot;Accessibility guidelines (WCAG 2.2)&quot;)),h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;Not endorsed by the NHS. Not medical advice. Content has not had independent clinical review.&quot;)))}
@@ -1010,7 +1010,7 @@ function loadExample(){savedReal=JSON.stringify(S);var ex=JSON.parse(JSON.string
 function exitExample(){S=JSON.parse(savedReal||JSON.stringify(blank()));S=Object.assign(blank(),S);example=false;mode=&quot;home&quot;;route()}
 
 /* ---------- tick-list mode: tick anything that applies, or search and tick ---------- */
-var TI=[],TBY={};
+var tokMatch;var TI=[],TBY={};
 function tadd(type,field,label,group,sect,words){var id=type+&quot;|&quot;+(field||&quot;&quot;)+&quot;|&quot;+label;if(TBY[id])return;var it={id:id,type:type,field:field,label:label,group:group,sect:sect,words:(words||&quot;&quot;)+&quot; &quot;+group};TBY[id]=it;TI.push(it)}
 (function(){
  DATA.commonSymptoms.forEach(function(r){var p=r.split(&quot;|&quot;);tadd(&quot;sym&quot;,&quot;&quot;,&quot;Symptom: &quot;+p[0],&quot;Common symptoms&quot;,&quot;sym&quot;,p[1]||&quot;&quot;);TBY[&quot;sym||Symptom: &quot;+p[0]].key=&quot;s|&quot;+p[0];TBY[&quot;sym||Symptom: &quot;+p[0]].label=p[0]});
@@ -1167,7 +1167,7 @@ function tickView(){
  function bar(){var n=tCount();var b=$(&quot;#tbar&quot;);if(!b)return;$(&quot;.cnt&quot;,b).textContent=n?n+&quot; ticked&quot;:&quot;Nothing ticked yet&quot;;$(&quot;.go&quot;,b).disabled=false}
  function search(q){res.innerHTML=&quot;&quot;;q=q.trim().toLowerCase();lastQ=q;if(q.length&lt;2){secBox.hidden=false;return}
   secBox.hidden=true;var toks=q.split(/\s+/);
-  var hits=TI.filter(function(it){var hay=(it.label+&quot; &quot;+it.words).toLowerCase();return toks.every(function(t){return hay.indexOf(t)&gt;-1})});
+  var hits=TI.filter(function(it){var hay=(it.label+&quot; &quot;+it.words).toLowerCase();return toks.every(function(t){return tokMatch(hay,t)})});
   hits.sort(function(a,b){var an=a.label.toLowerCase().indexOf(q)===0?0:1,bn=b.label.toLowerCase().indexOf(q)===0?0:1;return an-bn});
   var card=h(&quot;section&quot;,{class:&quot;card&quot;},h(&quot;h2&quot;,{},hits.length?hits.length+&quot; result&quot;+(hits.length&gt;1?&quot;s&quot;:&quot;&quot;)+&quot; for “&quot;+q+&quot;”&quot;:&quot;No matches for “&quot;+q+&quot;”&quot;));
   if(!hits.length)card.append(h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;Try a simpler word, or add it in your own words below.&quot;));
@@ -1225,6 +1225,81 @@ symptomPicker=function(c){_sp(c);
  var se=$(&quot;input[type=search]&quot;,c);var box=se?se.parentNode:null;
  if(box){var l=$(&quot;label&quot;,box);if(l)l.firstChild.textContent=&quot;Search and tick a symptom&quot;;box.classList.add(&quot;topsearch&quot;);c.insertBefore(box,c.firstChild)}
  c.insertBefore(h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn sec full&quot;,onclick:function(){sub.openBody=true;mode=&quot;tick&quot;;route();var b=$(&quot;#bodysec&quot;);if(b){b.open=true;b.scrollIntoView()}}},&quot;🧍 Show where it hurts on a body picture&quot;)),c.children[1]||null)};
+
+/* ---------- extras: own words, email, online-form text, autosave, forgiving search ---------- */
+var _blank=blank;blank=function(){var o=_blank();o.opening=&quot;&quot;;o.ideas=&quot;&quot;;o.concern=&quot;&quot;;o.hope=&quot;&quot;;return o};
+S=Object.assign(blank(),S);
+function isBlank(){return JSON.stringify(S)===JSON.stringify(blank())}
+dirty=function(){return false};
+/* sections: add opening sentence and the three gentle prompts */
+var _sections=sections;
+function autoOpening(){var M=symOf(S.mainSymptom)||S.symptoms[0];if(!M)return &quot;&quot;;var g=G();
+ return (g.self?&quot;I’m here about my &quot;:&quot;I’m here about their &quot;)+lcf(M.name.replace(/ pain$/i,&quot; pain&quot;))+&quot;.&quot;}
+sections=function(full){var a=_sections(full),extra=[];var op=(S.opening||&quot;&quot;).trim()||autoOpening();
+ if(op)a.unshift({k:&quot;open&quot;,t:&quot;What I would like to say first&quot;,p:[op],l:[]});
+ var own=[];
+ if(S.ideas.trim())own.push(&quot;What I think might be going on: “&quot;+S.ideas.trim()+&quot;”&quot;);
+ if(S.concern.trim())own.push(&quot;What worries me most: “&quot;+S.concern.trim()+&quot;”&quot;);
+ if(S.hope.trim())own.push(&quot;What I hope to leave with: “&quot;+S.hope.trim()+&quot;”&quot;);
+ if(own.length){var at=a.map(function(x){return x.k}).indexOf(&quot;main&quot;);a.splice(at&gt;-1?at+1:a.length,0,{k:&quot;own&quot;,t:&quot;In my own words&quot;,p:own,l:[]})}
+ return a};
+/* own-words card on the tick screen */
+var _tickView=tickView;
+tickView=function(){_tickView();var w=$(&quot;#app .tick&quot;);if(!w)return;var anchor=$(&quot;.note&quot;,w);
+ function ta(label,key,hint){var id=nid(&quot;o&quot;);var t=h(&quot;textarea&quot;,{id:id,rows:&quot;2&quot;});t.value=S[key];t.oninput=function(){S[key]=t.value};return h(&quot;div&quot;,{},h(&quot;label&quot;,{class:&quot;f&quot;,for:id},label,h(&quot;span&quot;,{class:&quot;hint&quot;},hint)),t)}
+ var card=h(&quot;section&quot;,{class:&quot;card&quot;},h(&quot;h2&quot;,{},&quot;In my own words (optional)&quot;),
+  ta(&quot;What I would like to say first&quot;,&quot;opening&quot;,&quot;One short sentence. We write a starting one for you from your first symptom.&quot;),
+  ta(&quot;What I think might be going on&quot;,&quot;ideas&quot;,&quot;Your own ideas are welcome. This is not a diagnosis.&quot;),
+  ta(&quot;What worries me most&quot;,&quot;concern&quot;,&quot;Say it plainly.&quot;),
+  ta(&quot;What I hope to leave with&quot;,&quot;hope&quot;,&quot;For example: a plan, a test, or an explanation.&quot;));
+ var op=$(&quot;textarea&quot;,card);if(!op.value&amp;&amp;autoOpening())op.placeholder=autoOpening();
+ w.insertBefore(card,anchor)};
+/* output: Email myself and online-form text */
+var _output=output;
+output=function(){_output();var w=$(&quot;#app &gt; div&quot;);if(!w)return;var full=!!sub.full,sheet=$(&quot;.sheet&quot;,w);if(!sheet)return;
+ function mail(){var t=sheetText(full),pre=&quot;Here are my notes for my GP appointment.\n\n&quot;,body=pre+t,lim=1800;
+  var cut=false;while(encodeURIComponent(body).length&gt;lim&amp;&amp;t.length&gt;200){t=t.slice(0,Math.floor(t.length*.9));cut=true;body=pre+t}
+  if(cut)body+=&quot;\n\n[Shortened for email. Use Copy my notes or Save a text copy on the planner for the full notes.]&quot;;
+  outStatus(cut?&quot;Your email app should open. The notes were shortened to fit. Use Copy or Save for the full notes.&quot;:&quot;Your email app should open with your notes. You choose who to send it to.&quot;);
+  location.href=&quot;mailto:?subject=&quot;+encodeURIComponent(&quot;My GP appointment notes&quot;)+&quot;&amp;body=&quot;+encodeURIComponent(body)}
+ var lim=h(&quot;select&quot;,{id:&quot;ofLim&quot;,&quot;aria-label&quot;:&quot;Character limit&quot;});[500,1000,2000,4000].forEach(function(n){lim.append(h(&quot;option&quot;,{value:String(n)},n+&quot; characters&quot;))});lim.value=&quot;1000&quot;;
+ var ta=h(&quot;textarea&quot;,{id:&quot;ofText&quot;,rows:&quot;8&quot;,&quot;aria-describedby&quot;:&quot;ofCount&quot;}),cnt=h(&quot;p&quot;,{id:&quot;ofCount&quot;,class:&quot;muted&quot;,role:&quot;status&quot;});
+ function build(){var n=+lim.value,parts=[];sections(false).forEach(function(s){var line=s.t+&quot;: &quot;+s.p.concat(s.l).join(&quot; &quot;).replace(/\s+/g,&quot; &quot;);parts.push(line)});
+  var t=parts.join(&quot;\n&quot;),cut=false;if(t.length&gt;n){t=t.slice(0,n-1).replace(/\s+\S*$/,&quot;&quot;)+&quot;…&quot;;cut=true}
+  ta.value=t;count(cut)}
+ function count(cut){var n=+lim.value,l=ta.value.length;cnt.textContent=l+&quot; of &quot;+n+&quot; characters&quot;+(l&gt;n?&quot; – over the limit, please shorten&quot;:&quot;&quot;)+(cut?&quot;. Trimmed to fit. Edit it as you like.&quot;:&quot;.&quot;)}
+ lim.onchange=build;ta.oninput=function(){count(false)};
+ var card=h(&quot;section&quot;,{class:&quot;card&quot;},h(&quot;h2&quot;,{},&quot;Send or paste your notes&quot;),
+  h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;button&quot;,{class:&quot;btn&quot;,type:&quot;button&quot;,onclick:mail},&quot;✉ Email myself&quot;),h(&quot;button&quot;,{class:&quot;btn sec&quot;,type:&quot;button&quot;,onclick:function(){showDlg(full)}},&quot;Show my GP&quot;)),
+  h(&quot;details&quot;,{class:&quot;cat&quot;},h(&quot;summary&quot;,{},&quot;For an online GP form (short text with a counter)&quot;),h(&quot;div&quot;,{},
+   h(&quot;label&quot;,{class:&quot;f&quot;,for:&quot;ofLim&quot;},&quot;Form character limit&quot;),lim,h(&quot;label&quot;,{class:&quot;f&quot;,for:&quot;ofText&quot;},&quot;Text to paste&quot;),ta,cnt,
+   h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;button&quot;,{class:&quot;btn sec&quot;,type:&quot;button&quot;,onclick:function(){ta.select();try{document.execCommand(&quot;copy&quot;);outStatus(&quot;Copied to paste into your form.&quot;)}catch(e){outStatus(&quot;Press and hold the text to copy it.&quot;)}}},&quot;Copy this text&quot;)))));
+ build();w.insertBefore(card,sheet)};
+/* autosave on this device, off switch, delete everything */
+var SAVEKEY=&quot;ttgp_draft&quot;,ONKEY=&quot;ttgp_save&quot;,saveOn=true;
+try{saveOn=localStorage.getItem(ONKEY)!==&quot;0&quot;}catch(e){}
+function savedNote(t){var e=$(&quot;#savedNote&quot;);if(e)e.textContent=t}
+function nowT(){return new Date().toLocaleTimeString(&quot;en-GB&quot;,{hour:&quot;2-digit&quot;,minute:&quot;2-digit&quot;})}
+var lastSaved=&quot;&quot;;
+function autosave(){if(example)return;try{
+ if(!saveOn){localStorage.removeItem(SAVEKEY);savedNote(&quot;Not saved. Your notes stay on this screen only.&quot;);return}
+ if(isBlank()){localStorage.removeItem(SAVEKEY);lastSaved=&quot;&quot;;savedNote(&quot;&quot;);return}
+ var j=JSON.stringify({t:Date.now(),S:S});if(j!==lastSaved){localStorage.setItem(SAVEKEY,j);lastSaved=j;savedNote(&quot;Saved on this device at &quot;+nowT()+&quot;. Nobody else can see it.&quot;)}}catch(e){savedNote(&quot;Could not save on this device.&quot;)}}
+setInterval(autosave,2000);
+var restored=false;
+try{if(saveOn){var d0=JSON.parse(localStorage.getItem(SAVEKEY)||&quot;null&quot;);if(d0&amp;&amp;d0.S){S=Object.assign(blank(),d0.S);restored=d0.t||true;lastSaved=localStorage.getItem(SAVEKEY)}}}catch(e){}
+var _home2=home;
+home=function(){_home2();var w=$(&quot;#app &gt; div&quot;);if(!w)return;
+ if(!isBlank()&amp;&amp;!example){var when=restored&amp;&amp;restored!==true?new Date(restored).toLocaleDateString(&quot;en-GB&quot;,{day:&quot;numeric&quot;,month:&quot;long&quot;}):&quot;&quot;;
+  w.insertBefore(h(&quot;section&quot;,{class:&quot;card welcome&quot;,role:&quot;status&quot;},h(&quot;h2&quot;,{},&quot;Welcome back&quot;),h(&quot;p&quot;,{},&quot;Your notes are saved on this device&quot;+(when?&quot; (last saved &quot;+when+&quot;)&quot;:&quot;&quot;)+&quot;. Nobody else can see them.&quot;),
+   h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;button&quot;,{class:&quot;btn&quot;,type:&quot;button&quot;,onclick:function(){mode=&quot;review&quot;;route()}},&quot;Carry on where I left off&quot;),h(&quot;button&quot;,{class:&quot;btn warn&quot;,type:&quot;button&quot;,onclick:clearDlg},&quot;Delete everything&quot;))),w.firstChild.nextSibling||null)}};
+/* footer: save switch */
+(function(){var f=$(&quot;footer&quot;);var row=h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;label&quot;,{class:&quot;opt&quot;},h(&quot;input&quot;,{type:&quot;checkbox&quot;,id:&quot;saveSw&quot;,checked:saveOn?true:false,onchange:function(e){saveOn=e.target.checked;try{localStorage.setItem(ONKEY,saveOn?&quot;1&quot;:&quot;0&quot;)}catch(x){}lastSaved=&quot;&quot;;autosave();toast(saveOn?&quot;Your notes will be saved on this device.&quot;:&quot;Saving is off. Saved notes were deleted from this device.&quot;)}}),h(&quot;span&quot;,{},&quot;Save my notes on this device&quot;)),h(&quot;p&quot;,{id:&quot;savedNote&quot;,class:&quot;muted&quot;,role:&quot;status&quot;},&quot;&quot;));f.insertBefore(row,f.firstChild)})();
+/* forgiving search */
+var SYN={tummy:&quot;stomach abdominal belly&quot;,waterworks:&quot;urine bladder toilet&quot;,wee:&quot;urine bladder&quot;,pee:&quot;urine bladder&quot;,poo:&quot;bowel stool&quot;,sick:&quot;nausea vomiting&quot;,dizzy:&quot;dizziness unsteady&quot;,breathless:&quot;breath breathing&quot;,sugar:&quot;diabetes&quot;,bp:&quot;blood pressure&quot;,heart:&quot;chest palpitations&quot;,tired:&quot;tiredness fatigue exhausted&quot;,sleep:&quot;insomnia sleeping&quot;,memory:&quot;forgetting&quot;,fall:&quot;falling falls&quot;,ache:&quot;pain&quot;,hurt:&quot;pain&quot;,hurts:&quot;pain&quot;,sore:&quot;pain&quot;,skin:&quot;rash itch&quot;,itchy:&quot;itch&quot;,lump:&quot;swelling&quot;,specs:&quot;eyes vision&quot;,hearing:&quot;ears deaf&quot;,tablet:&quot;medicine&quot;,tablets:&quot;medicine&quot;,pills:&quot;medicine&quot;};
+function lev1(a,b){if(a===b)return true;var la=a.length,lb=b.length;if(Math.abs(la-lb)&gt;1)return false;var i=0,j=0,e=0;while(i&lt;la&amp;&amp;j&lt;lb){if(a[i]===b[j]){i++;j++;continue}if(++e&gt;1)return false;if(la&gt;lb)i++;else if(lb&gt;la)j++;else{i++;j++}}return e+(la-i)+(lb-j)&lt;=1}
+tokMatch=function(hay,t){if(t.length&lt;=3?(&quot; &quot;+hay).indexOf(&quot; &quot;+t)&gt;-1:hay.indexOf(t)&gt;-1)return true;var s=SYN[t];if(s&amp;&amp;s.split(&quot; &quot;).some(function(x){return hay.indexOf(x)&gt;-1}))return true;
+ if(t.length&gt;=4){var ws=hay.split(/[^a-z0-9’&#x27;]+/);for(var i=0;i&lt;ws.length;i++){var w=ws[i];if(w.length&gt;=3&amp;&amp;(lev1(w,t)||lev1(w.slice(0,t.length),t)))return true}}return false};
 
 /* ---------- boot ---------- */
 $(&quot;#btnUrgent&quot;).onclick=urgentDlg;$(&quot;#btnDisplay&quot;).onclick=displayDlg;$(&quot;#btnHelp&quot;).onclick=function(){helpDlg()};$(&quot;#btnHide&quot;).onclick=hideScreen;$(&quot;#btnPrivacy&quot;).onclick=privacyDlg;$(&quot;#btnSources&quot;).onclick=sourcesDlg;$(&quot;#btnHome&quot;).onclick=function(){mode=&quot;home&quot;;route()};$(&quot;#btnClear&quot;).onclick=clearDlg;

@@ -178,13 +178,49 @@ details.sub .n{font-weight:400;color:var(--muted);font-size:.8rem}
 .inl{margin:.6rem 0}
 @media (max-width:30rem){.tbar .btn{flex:1 1 40%}}
 @media print{.tbar{display:none}}
+
+/* ===== v3: match the original look: navy, cream, deep teal, gold wordmark ===== */
+:root{--navy:#122D44;--teal:#00665B;--gold2:#E5BE76;--bg:#F7F5EE;--acc:#00665B;--acc-t:#fff;--sel:#e1efec;--ink:#0f2335;--line:#7d8a96;--focus:#b35c00}
+html[data-theme=dark]{--acc:#7fd6c8;--acc-t:#06101E}
+html[data-theme=contrast]{--teal:#000;--acc:#000}
+header.top{background:var(--navy);border-bottom:0;padding:.7rem 1rem}
+.brand.btn{display:flex;align-items:baseline;gap:.35rem;font-family:var(--serif);font-size:1.5rem;color:#fff;padding:0;min-height:0}
+.brand .gold{color:var(--gold2)}
+.brand .sect{font-family:inherit;font:700 .75rem/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;margin-left:.8rem}
+.hero{background:var(--bg);color:var(--ink);box-shadow:none;border-radius:0;padding:1.2rem 0 .5rem}
+.hero h1,.hero h2{color:var(--navy);font-size:2.1rem;line-height:1.12;font-weight:700}
+.hero h1 em{color:var(--teal);font-style:italic;font-weight:500}
+.hero .lead,.hero p,.hero .hint{color:var(--ink)}
+.hero .eyebrow{color:var(--teal);display:flex;align-items:center;gap:.6rem}
+.hero .eyebrow::before{content:&quot;&quot;;width:1.6rem;height:.18rem;background:var(--gold2)}
+.hero .btn.sec{background:#fff;color:var(--teal);border-color:var(--teal)}
+.hero .ticks li::before{color:var(--teal)}
+.searchbox label.f{color:var(--navy)}
+.sfield input{border-color:var(--teal);border-width:.15rem}
+.btn{border-radius:.8rem}
+.btn.sec{background:#fff;color:var(--teal);border-color:var(--teal)}
+header.top .btn.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.warn{background:var(--warn)}
+.opt input{accent-color:var(--teal)}
+.opt:has(input:checked){border-color:var(--teal);background:var(--sel)}
+.badge.on{background:var(--teal);border-color:var(--teal)}
+.chip{border-color:var(--teal)}.chip:hover{background:var(--teal)}
+details.tsec&gt;summary{border-left-color:var(--teal)}
+.tile:hover{border-color:var(--teal)}
+.card,details.tsec,.tile{background:#fff}
+.tbar{background:var(--navy);border-top:0}
+.tbar .btn.go{background:var(--teal);border-color:var(--teal);color:#fff}
+.tbar .btn.sec{background:transparent;color:#fff;border-color:#fff}
+.urgent{background:#8c1010}
+@media (max-width:30rem){.hero h1,.hero h2{font-size:1.8rem}}
+.brand.btn,header.top .brand.btn.sec{border:0!important;background:transparent!important;box-shadow:none}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;a class=&quot;skip&quot; href=&quot;#app&quot;&gt;Skip to the planner&lt;/a&gt;
 &lt;section class=&quot;urgent&quot; aria-label=&quot;Emergency information&quot;&gt;&lt;span&gt;Emergency? Call 999 now.&lt;/span&gt;&lt;button class=&quot;btn sm sec&quot; id=&quot;btnUrgent&quot; type=&quot;button&quot;&gt;Urgent help&lt;/button&gt;&lt;/section&gt;
 &lt;header class=&quot;top&quot;&gt;
- &lt;button class=&quot;brand btn sec sm&quot; id=&quot;btnHome&quot; type=&quot;button&quot;&gt;Taylor Tailored · My GP notes&lt;/button&gt;
+ &lt;button class=&quot;brand btn sec sm&quot; id=&quot;btnHome&quot; type=&quot;button&quot;&gt;Taylor &lt;span class=&quot;gold&quot;&gt;Tailored&lt;/span&gt;&lt;span class=&quot;sect&quot;&gt;My GP notes&lt;/span&gt;&lt;/button&gt;
  &lt;div class=&quot;tools&quot;&gt;
   &lt;button class=&quot;btn sec sm&quot; id=&quot;btnDisplay&quot; type=&quot;button&quot;&gt;Make this easier to read&lt;/button&gt;
   &lt;button class=&quot;btn sec sm&quot; id=&quot;btnHelp&quot; type=&quot;button&quot;&gt;Help&lt;/button&gt;
@@ -1080,10 +1116,10 @@ var _route=route;route=function(){if(mode===&quot;tick&quot;)return tickView();r
 var _home=home;
 home=function(){
  var w=h(&quot;div&quot;,{});w.append(banner());
- w.append(h(&quot;section&quot;,{class:&quot;hero&quot;},h(&quot;p&quot;,{class:&quot;eyebrow&quot;},&quot;Taylor Tailored · Free GP appointment planner&quot;),h(&quot;h1&quot;,{},&quot;Get ready for your GP appointment&quot;),
-  h(&quot;p&quot;,{class:&quot;lead&quot;},&quot;Tick what applies, or search for it and tick that. Then get one clear page to show your doctor.&quot;),
+ w.append(h(&quot;section&quot;,{class:&quot;hero&quot;},h(&quot;p&quot;,{class:&quot;eyebrow&quot;},&quot;GP appointment planner&quot;),h(&quot;h1&quot;,{},&quot;What would you like &quot;,h(&quot;em&quot;,{},&quot;your GP&quot;),&quot; to know?&quot;),
+  h(&quot;p&quot;,{class:&quot;lead&quot;},&quot;Start anywhere. One tick is enough. Tick what applies, or search for it and tick that.&quot;),
   h(&quot;ul&quot;,{class:&quot;ticks&quot;},[&quot;Free, no account&quot;,&quot;Tick boxes, very little typing&quot;,&quot;Search for anything&quot;,&quot;Nothing is sent anywhere&quot;].map(function(x){return h(&quot;li&quot;,{},x)})),
-  h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;button&quot;,{class:&quot;btn gold full&quot;,type:&quot;button&quot;,onclick:function(){mode=&quot;tick&quot;;route()}},&quot;Start ticking →&quot;),h(&quot;button&quot;,{class:&quot;btn sec full&quot;,type:&quot;button&quot;,onclick:function(){mode=&quot;guided&quot;;stepIdx=0;route()}},&quot;Guide me step by step&quot;))));
+  h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;button&quot;,{class:&quot;btn full&quot;,type:&quot;button&quot;,onclick:function(){mode=&quot;tick&quot;;route()}},&quot;＋ Start ticking&quot;),h(&quot;button&quot;,{class:&quot;btn sec&quot;,type:&quot;button&quot;,onclick:function(){openStep(&quot;worries&quot;)}},&quot;✎ Write a quick note&quot;),h(&quot;button&quot;,{class:&quot;btn sec&quot;,type:&quot;button&quot;,onclick:function(){openStep(&quot;questions&quot;)}},&quot;？Add a question&quot;),h(&quot;button&quot;,{class:&quot;btn sec full&quot;,type:&quot;button&quot;,onclick:function(){mode=&quot;guided&quot;;stepIdx=0;route()}},&quot;Guide me step by step&quot;))));
  var m=h(&quot;div&quot;,{class:&quot;tiles&quot;});
  [[&quot;🩺&quot;,&quot;Add a symptom&quot;,&quot;symptoms&quot;],[&quot;❓&quot;,&quot;Ask my doctor something&quot;,&quot;questions&quot;],[&quot;💊&quot;,&quot;My medicines&quot;,&quot;meds&quot;],[&quot;🧪&quot;,&quot;Test results&quot;,&quot;care&quot;],[&quot;💭&quot;,&quot;Something worrying me&quot;,&quot;worries&quot;],[&quot;🤝&quot;,&quot;Helping someone else&quot;,&quot;who&quot;]].forEach(function(x){
   m.append(h(&quot;button&quot;,{class:&quot;tile&quot;,type:&quot;button&quot;,onclick:function(){openStep(x[2])}},h(&quot;span&quot;,{class:&quot;ic&quot;,&quot;aria-hidden&quot;:&quot;true&quot;},x[0]),h(&quot;span&quot;,{},x[1])))});

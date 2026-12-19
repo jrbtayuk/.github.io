@@ -214,6 +214,17 @@ details.tsec&gt;summary{border-left-color:var(--teal)}
 .urgent{background:#8c1010}
 @media (max-width:30rem){.hero h1,.hero h2{font-size:1.8rem}}
 .brand.btn,header.top .brand.btn.sec{border:0!important;background:transparent!important;box-shadow:none}
+.bm-tabs{display:flex;gap:.5rem;margin:.4rem 0}
+.bm-wrap{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:1rem;align-items:start}
+@media (max-width:34rem){.bm-wrap{grid-template-columns:1fr}.bm-fig{max-width:15rem;margin:0 auto}}
+.bm-fig svg{width:100%;height:auto;display:block;background:#fff;border:.15rem solid var(--line);border-radius:1rem}
+.bm-body{stroke:var(--navy);stroke-width:1.5;opacity:.5}
+.bm-part{fill:var(--sel);fill-opacity:.55;stroke:var(--teal);stroke-width:1.4;cursor:pointer}
+.bm-part:hover{fill:var(--gold2);fill-opacity:.7}
+.bm-part.ticked{fill:var(--teal);fill-opacity:.55}
+.bm-part.on{fill:var(--gold2);fill-opacity:.85;stroke:var(--navy);stroke-width:2.2}
+.bm-part:focus-visible{outline:none;stroke:var(--focus);stroke-width:3}
+.topsearch{background:#fff;border:.15rem solid var(--teal);border-radius:1rem;padding:.6rem .8rem;margin:.6rem 0}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -1023,6 +1034,81 @@ function tadd(type,field,label,group,sect,words){var id=type+&quot;|&quot;+(fiel
  DATA.myelomaQs.forEach(function(q){tadd(&quot;q&quot;,&quot;&quot;,q,&quot;Questions about blood conditions&quot;,&quot;ask&quot;,&quot;myeloma&quot;)});
  DATA.qs.forEach(function(g){g[1].forEach(function(q){tadd(&quot;q&quot;,&quot;&quot;,q,&quot;Questions: &quot;+g[0],&quot;ask&quot;)})});
 })();
+
+/* ---------- body picture: tap where it hurts ---------- */
+var BODY={
+front:[
+ [&quot;head&quot;,&quot;Head and face&quot;,&quot;ellipse&quot;,{cx:100,cy:30,rx:22,ry:26},/head|migraine|jaw|face|eye|ear|mouth|tooth|dizz/i,&quot;&quot;],
+ [&quot;neck&quot;,&quot;Neck and throat&quot;,&quot;rect&quot;,{x:89,y:56,width:22,height:16,rx:6},/neck|throat|swallow/i,&quot;&quot;],
+ [&quot;shoulder&quot;,&quot;Shoulder&quot;,&quot;ellipse&quot;,{cx:60,cy:86,rx:18,ry:13},/shoulder/i,&quot;left&quot;],
+ [&quot;shoulder&quot;,&quot;Shoulder&quot;,&quot;ellipse&quot;,{cx:140,cy:86,rx:18,ry:13},/shoulder/i,&quot;right&quot;],
+ [&quot;chest&quot;,&quot;Chest and ribs&quot;,&quot;rect&quot;,{x:72,y:76,width:56,height:50,rx:12},/chest|rib|breath|heart|cough|palpit/i,&quot;&quot;],
+ [&quot;tummy&quot;,&quot;Tummy&quot;,&quot;rect&quot;,{x:74,y:128,width:52,height:44,rx:12},/stomach|tummy|abdom|belly|eating|indigest|bowel|nausea|sick|bloat/i,&quot;&quot;],
+ [&quot;hip&quot;,&quot;Hips and groin&quot;,&quot;rect&quot;,{x:70,y:174,width:60,height:30,rx:14},/hip|groin|pelvi|urine|bladder/i,&quot;&quot;],
+ [&quot;upperarm&quot;,&quot;Upper arm&quot;,&quot;rect&quot;,{x:40,y:98,width:16,height:50,rx:8},/arm/i,&quot;left&quot;],
+ [&quot;upperarm&quot;,&quot;Upper arm&quot;,&quot;rect&quot;,{x:144,y:98,width:16,height:50,rx:8},/arm/i,&quot;right&quot;],
+ [&quot;elbow&quot;,&quot;Elbow&quot;,&quot;ellipse&quot;,{cx:48,cy:156,rx:10,ry:8},/elbow/i,&quot;left&quot;],
+ [&quot;elbow&quot;,&quot;Elbow&quot;,&quot;ellipse&quot;,{cx:152,cy:156,rx:10,ry:8},/elbow/i,&quot;right&quot;],
+ [&quot;hand&quot;,&quot;Forearm, wrist and hand&quot;,&quot;rect&quot;,{x:34,y:166,width:16,height:62,rx:8},/wrist|hand|finger|thumb|grip/i,&quot;left&quot;],
+ [&quot;hand&quot;,&quot;Forearm, wrist and hand&quot;,&quot;rect&quot;,{x:150,y:166,width:16,height:62,rx:8},/wrist|hand|finger|thumb|grip/i,&quot;right&quot;],
+ [&quot;thigh&quot;,&quot;Thigh&quot;,&quot;rect&quot;,{x:72,y:208,width:26,height:70,rx:12},/thigh|leg|cramp/i,&quot;left&quot;],
+ [&quot;thigh&quot;,&quot;Thigh&quot;,&quot;rect&quot;,{x:102,y:208,width:26,height:70,rx:12},/thigh|leg|cramp/i,&quot;right&quot;],
+ [&quot;knee&quot;,&quot;Knee&quot;,&quot;ellipse&quot;,{cx:85,cy:288,rx:13,ry:12},/knee/i,&quot;left&quot;],
+ [&quot;knee&quot;,&quot;Knee&quot;,&quot;ellipse&quot;,{cx:115,cy:288,rx:13,ry:12},/knee/i,&quot;right&quot;],
+ [&quot;shin&quot;,&quot;Lower leg&quot;,&quot;rect&quot;,{x:74,y:302,width:22,height:60,rx:10},/leg|calf|shin|cramp/i,&quot;left&quot;],
+ [&quot;shin&quot;,&quot;Lower leg&quot;,&quot;rect&quot;,{x:104,y:302,width:22,height:60,rx:10},/leg|calf|shin|cramp/i,&quot;right&quot;],
+ [&quot;foot&quot;,&quot;Ankle and foot&quot;,&quot;ellipse&quot;,{cx:85,cy:384,rx:14,ry:11},/ankle|foot|feet|heel|toe/i,&quot;left&quot;],
+ [&quot;foot&quot;,&quot;Ankle and foot&quot;,&quot;ellipse&quot;,{cx:115,cy:384,rx:14,ry:11},/ankle|foot|feet|heel|toe/i,&quot;right&quot;]],
+back:[
+ [&quot;head&quot;,&quot;Back of head&quot;,&quot;ellipse&quot;,{cx:100,cy:30,rx:22,ry:26},/head|migraine/i,&quot;&quot;],
+ [&quot;neck&quot;,&quot;Back of neck&quot;,&quot;rect&quot;,{x:89,y:56,width:22,height:16,rx:6},/neck/i,&quot;&quot;],
+ [&quot;shoulder&quot;,&quot;Shoulder blade&quot;,&quot;ellipse&quot;,{cx:60,cy:86,rx:18,ry:13},/shoulder/i,&quot;left&quot;],
+ [&quot;shoulder&quot;,&quot;Shoulder blade&quot;,&quot;ellipse&quot;,{cx:140,cy:86,rx:18,ry:13},/shoulder/i,&quot;right&quot;],
+ [&quot;upperback&quot;,&quot;Upper back&quot;,&quot;rect&quot;,{x:72,y:76,width:56,height:50,rx:12},/upper back|back pain|spine/i,&quot;&quot;],
+ [&quot;lowerback&quot;,&quot;Lower back&quot;,&quot;rect&quot;,{x:74,y:128,width:52,height:44,rx:12},/back|spine|sciatica/i,&quot;&quot;],
+ [&quot;bottom&quot;,&quot;Bottom and hips&quot;,&quot;rect&quot;,{x:70,y:174,width:60,height:30,rx:14},/hip|sciatica|bottom|buttock/i,&quot;&quot;],
+ [&quot;upperarm&quot;,&quot;Back of upper arm&quot;,&quot;rect&quot;,{x:40,y:98,width:16,height:50,rx:8},/arm/i,&quot;left&quot;],
+ [&quot;upperarm&quot;,&quot;Back of upper arm&quot;,&quot;rect&quot;,{x:144,y:98,width:16,height:50,rx:8},/arm/i,&quot;right&quot;],
+ [&quot;elbow&quot;,&quot;Elbow&quot;,&quot;ellipse&quot;,{cx:48,cy:156,rx:10,ry:8},/elbow/i,&quot;left&quot;],
+ [&quot;elbow&quot;,&quot;Elbow&quot;,&quot;ellipse&quot;,{cx:152,cy:156,rx:10,ry:8},/elbow/i,&quot;right&quot;],
+ [&quot;hand&quot;,&quot;Back of forearm and hand&quot;,&quot;rect&quot;,{x:34,y:166,width:16,height:62,rx:8},/wrist|hand|finger|thumb/i,&quot;left&quot;],
+ [&quot;hand&quot;,&quot;Back of forearm and hand&quot;,&quot;rect&quot;,{x:150,y:166,width:16,height:62,rx:8},/wrist|hand|finger|thumb/i,&quot;right&quot;],
+ [&quot;thigh&quot;,&quot;Back of thigh&quot;,&quot;rect&quot;,{x:72,y:208,width:26,height:70,rx:12},/thigh|leg|sciatica|cramp/i,&quot;left&quot;],
+ [&quot;thigh&quot;,&quot;Back of thigh&quot;,&quot;rect&quot;,{x:102,y:208,width:26,height:70,rx:12},/thigh|leg|sciatica|cramp/i,&quot;right&quot;],
+ [&quot;knee&quot;,&quot;Back of knee&quot;,&quot;ellipse&quot;,{cx:85,cy:288,rx:13,ry:12},/knee/i,&quot;left&quot;],
+ [&quot;knee&quot;,&quot;Back of knee&quot;,&quot;ellipse&quot;,{cx:115,cy:288,rx:13,ry:12},/knee/i,&quot;right&quot;],
+ [&quot;shin&quot;,&quot;Calf&quot;,&quot;rect&quot;,{x:74,y:302,width:22,height:60,rx:10},/calf|leg|cramp/i,&quot;left&quot;],
+ [&quot;shin&quot;,&quot;Calf&quot;,&quot;rect&quot;,{x:104,y:302,width:22,height:60,rx:10},/calf|leg|cramp/i,&quot;right&quot;],
+ [&quot;foot&quot;,&quot;Heel and foot&quot;,&quot;ellipse&quot;,{cx:85,cy:384,rx:14,ry:11},/heel|foot|feet|ankle/i,&quot;left&quot;],
+ [&quot;foot&quot;,&quot;Heel and foot&quot;,&quot;ellipse&quot;,{cx:115,cy:384,rx:14,ry:11},/heel|foot|feet|ankle/i,&quot;right&quot;]]};
+function bodyMap(onChange){
+ var view=&quot;front&quot;,cur=null,NS=&quot;http://www.w3.org/2000/svg&quot;;
+ var wrap=h(&quot;div&quot;,{class:&quot;bodymap&quot;}),tabs=h(&quot;div&quot;,{class:&quot;bm-tabs&quot;,role:&quot;group&quot;,&quot;aria-label&quot;:&quot;Which side of the body&quot;}),svgBox=h(&quot;div&quot;,{class:&quot;bm-fig&quot;}),panel=h(&quot;div&quot;,{class:&quot;bm-panel&quot;,&quot;aria-live&quot;:&quot;polite&quot;});
+ function tab(v,t){return h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn sm &quot;+(view===v?&quot;&quot;:&quot;sec&quot;),&quot;aria-pressed&quot;:view===v?&quot;true&quot;:&quot;false&quot;,onclick:function(){view=v;cur=null;draw()}},t)}
+ function partName(r){return ucf((r[5]?r[5]+&quot; &quot;:&quot;&quot;)+lcf(r[1]))}
+ function draw(){tabs.innerHTML=&quot;&quot;;tabs.append(tab(&quot;front&quot;,&quot;Front&quot;),tab(&quot;back&quot;,&quot;Back&quot;));
+  svgBox.innerHTML=&quot;&quot;;var svg=document.createElementNS(NS,&quot;svg&quot;);svg.setAttribute(&quot;viewBox&quot;,&quot;0 0 200 410&quot;);svg.setAttribute(&quot;role&quot;,&quot;group&quot;);svg.setAttribute(&quot;aria-label&quot;,&quot;Body picture, &quot;+view+&quot; view. Tap a part of the body.&quot;);
+  
+  BODY[view].forEach(function(r,i){var el=document.createElementNS(NS,r[2]);for(var k in r[3])el.setAttribute(k,r[3][k]);
+   el.setAttribute(&quot;class&quot;,&quot;bm-part&quot;+(cur===r?&quot; on&quot;:&quot;&quot;)+(hasTick(r)?&quot; ticked&quot;:&quot;&quot;));el.setAttribute(&quot;tabindex&quot;,&quot;0&quot;);el.setAttribute(&quot;role&quot;,&quot;button&quot;);el.setAttribute(&quot;aria-label&quot;,partName(r)+(hasTick(r)?&quot;, has a tick&quot;:&quot;&quot;));
+   el.addEventListener(&quot;click&quot;,function(){cur=r;draw()});el.addEventListener(&quot;keydown&quot;,function(e){if(e.key===&quot;Enter&quot;||e.key===&quot; &quot;){e.preventDefault();cur=r;draw();var f=$(&quot;.bm-part.on&quot;,svgBox);f&amp;&amp;f.focus()}});svg.append(el)});
+  svgBox.append(svg);drawPanel()}
+ function hasTick(r){var k=ckey(r);if(symOf(k))return true;return SYM.some(function(s){return r[4].test(s.name)&amp;&amp;symOf(s.key)&amp;&amp;r[0]!==&quot;lowerback&quot;&amp;&amp;partMatch(r,s)})}
+ function partMatch(r,s){return false}
+ function ckey(r){return &quot;c|pain in my &quot;+partName(r).toLowerCase()}
+ function sr(key,name){var cb=h(&quot;input&quot;,{type:&quot;checkbox&quot;,&quot;data-bk&quot;:key});cb.checked=!!symOf(key);cb.onchange=function(){if(cb.checked&amp;&amp;!SYMBY[key])SYMBY[key]={key:key,name:name,cat:&quot;other&quot;,words:&quot;&quot;};snap();toggleSym(key,cb.checked);onChange&amp;&amp;onChange();draw()};return h(&quot;label&quot;,{class:&quot;opt&quot;},cb,h(&quot;span&quot;,{class:&quot;t&quot;},name))}
+ function drawPanel(){panel.innerHTML=&quot;&quot;;
+  if(!cur){panel.append(h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;Tap a part of the body on the picture. You can then tick what you are feeling there.&quot;));return}
+  var r=cur,nm=partName(r);panel.append(h(&quot;h3&quot;,{},nm));
+  var ck=ckey(r);var label=&quot;Pain in my &quot;+lcf(nm);
+  panel.append(sr(ck,label));
+  var seen={};var hits=SYM.filter(function(s){return r[4].test(s.name)}).slice(0,14);
+  hits.forEach(function(s){if(seen[s.key])return;seen[s.key]=1;panel.append(sr(s.key,s.name))});
+  if(!hits.length)panel.append(h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;Use the box above to search for anything else.&quot;))}
+ function sync(){draw()}
+ wrap.append(h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;Tap the part of the body where you feel pain or discomfort.&quot;),tabs,h(&quot;div&quot;,{class:&quot;bm-wrap&quot;},svgBox,panel));
+ draw();wrap.sync=sync;return wrap}
+
 var TSECT=[
  [&quot;sym&quot;,&quot;What is bothering me&quot;,&quot;Symptoms, aches and changes&quot;,&quot;Tick any that fit. Use the search box to find more.&quot;],
  [&quot;help&quot;,&quot;What I want help with&quot;,&quot;Things to talk about, and anything that would make the visit easier&quot;,&quot;&quot;],
@@ -1069,7 +1155,7 @@ function tickView(){
   return h(&quot;label&quot;,{class:&quot;opt&quot;+(ex(it.label)?&quot; exclusive&quot;:&quot;&quot;)},cb,h(&quot;span&quot;,{class:&quot;t&quot;},it.label,tag?h(&quot;small&quot;,{class:&quot;tag&quot;},it.group):null))}
  function syncAll(){Object.keys(rows).forEach(function(id){rows[id].forEach(function(cb){cb.checked=tOn(TBY[id])})});
   TSECT.forEach(function(s){var n=tCount(s[0]);badges[s[0]].textContent=n?n+&quot; ticked&quot;:&quot;&quot;;badges[s[0]].className=&quot;badge&quot;+(n?&quot; on&quot;:&quot;&quot;)});
-  drawChips();bar()}
+  drawChips();bar();if(typeof bmap!==&quot;undefined&quot;&amp;&amp;bmap)bmap.sync()}
  function drawChips(){chips.innerHTML=&quot;&quot;;var items=TI.filter(tOn),custom=S.symptoms.filter(function(s){return s.key.indexOf(&quot;c|&quot;)===0}),cq=S.questions.filter(function(q){return !TBY[&quot;q||&quot;+q]});
   if(!items.length&amp;&amp;!custom.length&amp;&amp;!cq.length){chips.hidden=true;return}chips.hidden=false;
   chips.append(h(&quot;h2&quot;,{},&quot;Your ticks (&quot;+(items.length+custom.length+cq.length)+&quot;)&quot;),h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;Tap a tick to remove it.&quot;));
@@ -1093,8 +1179,11 @@ function tickView(){
  function addOwn(t,kind){if(!t)return;snap();if(kind===&quot;q&quot;){if(S.questions.indexOf(t)&lt;0)S.questions.push(t)}else{var k=&quot;c|&quot;+t.toLowerCase();if(!symOf(k)){SYMBY[k]={key:k,name:t,cat:&quot;other&quot;,words:&quot;&quot;};S.symptoms.push(newSym(k,t,&quot;other&quot;));if(!S.mainSymptom)S.mainSymptom=k}}
   toast(&quot;Added “&quot;+t+&quot;”.&quot;,true);syncAll();say(&quot;Added &quot;+t)}
  sbox.addEventListener(&quot;input&quot;,function(e){shown=40;search(e.target.value)});
+ var bmap=bodyMap(function(){syncAll()});
+ var bd0=h(&quot;details&quot;,{class:&quot;tsec&quot;,open:sub.openBody?true:false,id:&quot;bodysec&quot;},h(&quot;summary&quot;,{},h(&quot;span&quot;,{class:&quot;stitle&quot;},h(&quot;strong&quot;,{},&quot;Show me where it hurts&quot;),h(&quot;small&quot;,{},&quot;Tap a picture of the body&quot;))),h(&quot;div&quot;,{class:&quot;tbody&quot;},bmap));
+ secBox.append(bd0);
  TSECT.forEach(function(s,idx){
-  var d=h(&quot;details&quot;,{class:&quot;tsec&quot;,open:idx&lt;2?true:false}),sum=h(&quot;summary&quot;,{},h(&quot;span&quot;,{class:&quot;stitle&quot;},h(&quot;strong&quot;,{},s[1]),h(&quot;small&quot;,{},s[2])));
+  var d=h(&quot;details&quot;,{class:&quot;tsec&quot;,open:idx&lt;2&amp;&amp;!sub.openBody?true:false}),sum=h(&quot;summary&quot;,{},h(&quot;span&quot;,{class:&quot;stitle&quot;},h(&quot;strong&quot;,{},s[1]),h(&quot;small&quot;,{},s[2])));
   var bd=h(&quot;span&quot;,{class:&quot;badge&quot;});badges[s[0]]=bd;sum.append(bd);d.append(sum);
   var inner=h(&quot;div&quot;,{class:&quot;tbody&quot;});if(s[3])inner.append(h(&quot;p&quot;,{class:&quot;muted&quot;},s[3]));
   var groups=[],gm={};TI.filter(function(it){return it.sect===s[0]}).forEach(function(it){if(!gm[it.group]){gm[it.group]=[];groups.push(it.group)}gm[it.group].push(it)});
@@ -1121,8 +1210,8 @@ home=function(){
   h(&quot;ul&quot;,{class:&quot;ticks&quot;},[&quot;Free, no account&quot;,&quot;Tick boxes, very little typing&quot;,&quot;Search for anything&quot;,&quot;Nothing is sent anywhere&quot;].map(function(x){return h(&quot;li&quot;,{},x)})),
   h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;button&quot;,{class:&quot;btn full&quot;,type:&quot;button&quot;,onclick:function(){mode=&quot;tick&quot;;route()}},&quot;＋ Start ticking&quot;),h(&quot;button&quot;,{class:&quot;btn sec&quot;,type:&quot;button&quot;,onclick:function(){openStep(&quot;worries&quot;)}},&quot;✎ Write a quick note&quot;),h(&quot;button&quot;,{class:&quot;btn sec&quot;,type:&quot;button&quot;,onclick:function(){openStep(&quot;questions&quot;)}},&quot;？Add a question&quot;),h(&quot;button&quot;,{class:&quot;btn sec full&quot;,type:&quot;button&quot;,onclick:function(){mode=&quot;guided&quot;;stepIdx=0;route()}},&quot;Guide me step by step&quot;))));
  var m=h(&quot;div&quot;,{class:&quot;tiles&quot;});
- [[&quot;🩺&quot;,&quot;Add a symptom&quot;,&quot;symptoms&quot;],[&quot;❓&quot;,&quot;Ask my doctor something&quot;,&quot;questions&quot;],[&quot;💊&quot;,&quot;My medicines&quot;,&quot;meds&quot;],[&quot;🧪&quot;,&quot;Test results&quot;,&quot;care&quot;],[&quot;💭&quot;,&quot;Something worrying me&quot;,&quot;worries&quot;],[&quot;🤝&quot;,&quot;Helping someone else&quot;,&quot;who&quot;]].forEach(function(x){
-  m.append(h(&quot;button&quot;,{class:&quot;tile&quot;,type:&quot;button&quot;,onclick:function(){openStep(x[2])}},h(&quot;span&quot;,{class:&quot;ic&quot;,&quot;aria-hidden&quot;:&quot;true&quot;},x[0]),h(&quot;span&quot;,{},x[1])))});
+ [[&quot;🧍&quot;,&quot;Show where it hurts&quot;,&quot;body&quot;],[&quot;🩺&quot;,&quot;Add a symptom&quot;,&quot;symptoms&quot;],[&quot;❓&quot;,&quot;Ask my doctor something&quot;,&quot;questions&quot;],[&quot;💊&quot;,&quot;My medicines&quot;,&quot;meds&quot;],[&quot;🧪&quot;,&quot;Test results&quot;,&quot;care&quot;],[&quot;💭&quot;,&quot;Something worrying me&quot;,&quot;worries&quot;],[&quot;🤝&quot;,&quot;Helping someone else&quot;,&quot;who&quot;]].forEach(function(x){
+  m.append(h(&quot;button&quot;,{class:&quot;tile&quot;,type:&quot;button&quot;,onclick:function(){if(x[2]===&quot;body&quot;){sub.openBody=true;mode=&quot;tick&quot;;route();var b=$(&quot;#bodysec&quot;);b&amp;&amp;b.scrollIntoView();return}openStep(x[2])}},h(&quot;span&quot;,{class:&quot;ic&quot;,&quot;aria-hidden&quot;:&quot;true&quot;},x[0]),h(&quot;span&quot;,{},x[1])))});
  w.append(h(&quot;h2&quot;,{},&quot;Or jump straight to one thing&quot;),m);
  var more=h(&quot;details&quot;,{class:&quot;cat&quot;},h(&quot;summary&quot;,{},&quot;More options&quot;),h(&quot;div&quot;,{}));var mm=h(&quot;div&quot;,{class:&quot;menu&quot;});
  [[&quot;I want to see an example&quot;,function(){loadExample()}],[&quot;I’m at my appointment now&quot;,function(){mode=&quot;day&quot;;route()}],[&quot;After my appointment: what did we agree?&quot;,function(){mode=&quot;after&quot;;route()}],[&quot;Print a blank form&quot;,function(){printBlank()}],[&quot;Open on my phone&quot;,phoneDlg],[&quot;Make this easier to read&quot;,displayDlg]].forEach(function(x){mm.append(h(&quot;button&quot;,{class:&quot;btn sec&quot;,type:&quot;button&quot;,onclick:x[1]},x[0]))});
@@ -1130,6 +1219,12 @@ home=function(){
  if(window.self!==window.top)w.append(h(&quot;p&quot;,{},h(&quot;a&quot;,{class:&quot;btn sec&quot;,href:location.href.split(&quot;#&quot;)[0],target:&quot;_blank&quot;,rel:&quot;noopener&quot;},&quot;Open full screen&quot;)));
  w.append(h(&quot;p&quot;,{class:&quot;note&quot;},&quot;This tool helps you prepare for your appointment. It cannot tell you what is wrong, assess how urgent your symptoms are or contact a healthcare professional. No one monitors your answers.&quot;));
  view(w,&quot;&quot;)};
+
+var _sp=symptomPicker;
+symptomPicker=function(c){_sp(c);
+ var se=$(&quot;input[type=search]&quot;,c);var box=se?se.parentNode:null;
+ if(box){var l=$(&quot;label&quot;,box);if(l)l.firstChild.textContent=&quot;Search and tick a symptom&quot;;box.classList.add(&quot;topsearch&quot;);c.insertBefore(box,c.firstChild)}
+ c.insertBefore(h(&quot;div&quot;,{class:&quot;row&quot;},h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn sec full&quot;,onclick:function(){sub.openBody=true;mode=&quot;tick&quot;;route();var b=$(&quot;#bodysec&quot;);if(b){b.open=true;b.scrollIntoView()}}},&quot;🧍 Show where it hurts on a body picture&quot;)),c.children[1]||null)};
 
 /* ---------- boot ---------- */
 $(&quot;#btnUrgent&quot;).onclick=urgentDlg;$(&quot;#btnDisplay&quot;).onclick=displayDlg;$(&quot;#btnHelp&quot;).onclick=function(){helpDlg()};$(&quot;#btnHide&quot;).onclick=hideScreen;$(&quot;#btnPrivacy&quot;).onclick=privacyDlg;$(&quot;#btnSources&quot;).onclick=sourcesDlg;$(&quot;#btnHome&quot;).onclick=function(){mode=&quot;home&quot;;route()};$(&quot;#btnClear&quot;).onclick=clearDlg;

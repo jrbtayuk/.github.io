@@ -278,6 +278,7 @@ html[data-theme=hc] header.top .lock{color:var(--ink,#000)}
 .appicon{box-sizing:border-box;flex:0 0 5.5rem;display:flex;align-items:center;justify-content:center;margin-bottom:.8rem}
 .appicon .mk{width:3.6rem;height:3.6rem;flex:none}
 .appicon{align-self:flex-start;margin-right:auto;width:5.5rem;height:5.5rem;background:#0D2D3C;border:.14rem solid #DDB36A!important}
+.trend{width:100%;height:auto;display:block;background:#fff;border:.1rem solid var(--line);border-radius:.6rem}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -1529,6 +1530,17 @@ function summaryView(){var o=hLoad(),w=h(&quot;div&quot;,{class:&quot;passcard&q
  if(!n&amp;&amp;!pr.length)w.append(h(&quot;p&quot;,{},&quot;You have not added anything yet. Add items in the other screens and they will appear here.&quot;));
  w.append(h(&quot;div&quot;,{class:&quot;row noprint&quot;},h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn&quot;,onclick:function(){window.print()}},&quot;Print or save as PDF&quot;),h(&quot;button&quot;,{type:&quot;button&quot;,class:&quot;btn sec&quot;,onclick:function(){mode=&quot;hub&quot;;route()}},&quot;← My health&quot;)));view(w,&quot;My health summary&quot;)}
 MODS.splice(MODS.length-1,0,{id:&quot;sum&quot;,ic:&quot;🖨&quot;,t:&quot;My Health Summary&quot;,d:&quot;Everything in one printable page&quot;,live:1,go:summaryView});
+/* simple trend charts for tracker and wellbeing */
+function numOf(s){var m=String(s||&quot;&quot;).match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):null}
+function chartFor(label,pts,unitNote){if(pts.length&lt;2)return null;var W=300,H=90,P=8,xs=pts.map(function(p){return p.x}),ys=pts.map(function(p){return p.y});var mn=Math.min.apply(null,ys),mx=Math.max.apply(null,ys);if(mn===mx){mn-=1;mx+=1}
+ var pt=pts.map(function(p,i){return [P+i*(W-2*P)/(pts.length-1),H-P-(p.y-mn)*(H-2*P)/(mx-mn)]});
+ var ns=&quot;http://www.w3.org/2000/svg&quot;,s=document.createElementNS(ns,&quot;svg&quot;);s.setAttribute(&quot;viewBox&quot;,&quot;0 0 &quot;+W+&quot; &quot;+H);s.setAttribute(&quot;class&quot;,&quot;trend&quot;);s.setAttribute(&quot;role&quot;,&quot;img&quot;);s.setAttribute(&quot;aria-label&quot;,label+&quot;: &quot;+pts.length+&quot; readings, from &quot;+ys[0]+&quot; to &quot;+ys[ys.length-1]+&quot;, lowest &quot;+Math.min.apply(null,ys)+&quot;, highest &quot;+Math.max.apply(null,ys)+(unitNote?&quot;. &quot;+unitNote:&quot;&quot;));
+ var pl=document.createElementNS(ns,&quot;polyline&quot;);pl.setAttribute(&quot;points&quot;,pt.map(function(q){return q[0].toFixed(1)+&quot;,&quot;+q[1].toFixed(1)}).join(&quot; &quot;));pl.setAttribute(&quot;fill&quot;,&quot;none&quot;);pl.setAttribute(&quot;stroke&quot;,&quot;#006D68&quot;);pl.setAttribute(&quot;stroke-width&quot;,&quot;3&quot;);pl.setAttribute(&quot;stroke-linejoin&quot;,&quot;round&quot;);s.append(pl);
+ pt.forEach(function(q){var c=document.createElementNS(ns,&quot;circle&quot;);c.setAttribute(&quot;cx&quot;,q[0]);c.setAttribute(&quot;cy&quot;,q[1]);c.setAttribute(&quot;r&quot;,&quot;4&quot;);c.setAttribute(&quot;fill&quot;,&quot;#DDB36A&quot;);c.setAttribute(&quot;stroke&quot;,&quot;#0D2D3C&quot;);s.append(c)});
+ var d=h(&quot;div&quot;,{class:&quot;card&quot;},h(&quot;p&quot;,{},h(&quot;strong&quot;,{},label),&quot; – last &quot;+pts.length+&quot; readings&quot;),s,h(&quot;p&quot;,{class:&quot;muted&quot;},&quot;First &quot;+ys[0]+&quot;, latest &quot;+ys[ys.length-1]+&quot;. Your own numbers, drawn as a picture. This is not advice.&quot;));return d}
+var _lv=listView;listView=function(key){_lv(key);if(key!==&quot;track&quot;&amp;&amp;key!==&quot;well&quot;)return;var a=(hLoad()[key])||[];var groups={};a.slice().sort(function(x,y){return x.d&lt;y.d?-1:1}).forEach(function(r){var k=key===&quot;well&quot;?&quot;Mood&quot;:r.kind,v=numOf(key===&quot;well&quot;?r.mood:r.val);if(v===null)return;(groups[k]=groups[k]||[]).push({x:r.d,y:v})});
+ var host=$(&quot;#app &gt; div&quot;);if(!host)return;var first=host.querySelector(&quot;.card&quot;);var made=[];Object.keys(groups).forEach(function(k){var c=chartFor(k,groups[k].slice(-12),k===&quot;Blood pressure&quot;?&quot;Only the top number is drawn.&quot;:&quot;&quot;);if(c)made.push(c)});
+ if(made.length&amp;&amp;first){var wrap=h(&quot;div&quot;,{});made.forEach(function(c){wrap.append(c)});first.after(wrap)}};
 
 /* ---------- boot ---------- */
 $(&quot;#btnUrgent&quot;).onclick=urgentDlg;$(&quot;#btnDisplay&quot;).onclick=displayDlg;$(&quot;#btnHelp&quot;).onclick=function(){helpDlg()};$(&quot;#btnHide&quot;).onclick=hideScreen;$(&quot;#btnPrivacy&quot;).onclick=privacyDlg;$(&quot;#btnSources&quot;).onclick=sourcesDlg;$(&quot;#btnHome&quot;).onclick=function(){mode=&quot;home&quot;;route()};$(&quot;#btnClear&quot;).onclick=clearDlg;

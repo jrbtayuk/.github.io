@@ -1,0 +1,12 @@
+/* TT UX layer 2026-12-23a: tap targets, reading progress, next-story prompt */
+.tt-progress{position:fixed;top:0;left:0;height:3px;width:0;background:#ab8742;z-index:2147483000;pointer-events:none;transition:width .1s linear}
+.tt-next{position:fixed;right:16px;bottom:16px;max-width:min(340px,calc(100vw - 32px));background:#112942;color:#fff;border-left:4px solid #ab8742;border-radius:4px;padding:12px 40px 12px 14px;font:600 15px/1.35 Georgia,serif;box-shadow:0 6px 24px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .35s ease;z-index:2147482000}
+.tt-next.on{transform:none}
+.tt-next small{display:block;font:600 11px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#d8b45e;margin-bottom:3px}
+.tt-next a{color:#fff;text-decoration:none;display:block;min-height:24px}
+.tt-next a:hover,.tt-next a:focus-visible{text-decoration:underline}
+.tt-next button{position:absolute;top:2px;right:2px;width:36px;height:36px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+.tt-next button:focus-visible,.tt-next a:focus-visible{outline:3px solid #d8b45e;outline-offset:2px}
+article .byline-wrapper a,article .blog-item-meta a,article .entry-header a,article nav a{display:inline-block;min-height:24px;line-height:24px}
+@media(prefers-reduced-motion:reduce){.tt-next,.tt-progress{transition:none}}
+@media print{.tt-progress,.tt-next{display:none}}

@@ -1,4 +1,5 @@
 (function(){try{
+var ot=document.querySelector('meta[property="og:type"]');if(!/^item-/.test(document.body.id||'')||!ot||ot.content!=='article')return;
 var a=document.querySelector('article.blog-item,article.BlogItem,article');if(!a)return;
 /* alt text fallback */
 var t=(document.querySelector('h1')||{}).textContent||'';

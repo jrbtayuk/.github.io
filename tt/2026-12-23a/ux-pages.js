@@ -9,4 +9,10 @@ var target=secs.filter(function(s){return /^(featured|latest)/i.test((s.querySel
 if(!target||target.compareDocumentPosition(sec)&Node.DOCUMENT_POSITION_FOLLOWING)return false;
 card.setAttribute('data-ttm','1');target.insertAdjacentElement('afterend',sec);return true}
 var n=0;(function t(){try{if(!go()&&n++<8)setTimeout(t,1000)}catch(e){}})();
+/* Phones: move the book promo (aside.tt-rb) below the featured stories */
+function rb(){var a=document.querySelector('aside.tt-rb');if(!a||a.getAttribute('data-ttm'))return false;
+var f=document.querySelector('.tt-feature');if(!f)return false;
+if(f.compareDocumentPosition(a)&Node.DOCUMENT_POSITION_FOLLOWING)return false;
+a.setAttribute('data-ttm','1');f.insertAdjacentElement('afterend',a);return true}
+var m=0;(function t2(){try{if(!rb()&&m++<8)setTimeout(t2,1000)}catch(e){}})();
 }catch(e){}})();

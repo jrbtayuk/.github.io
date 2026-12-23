@@ -17,4 +17,10 @@ box.innerHTML='<small>Read next</small>';var l=document.createElement('a');l.hre
 var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Dismiss');b.textContent='\u00d7';b.onclick=function(){dis=true;box.classList.remove('on')};box.appendChild(b);document.body.appendChild(box)}
 var tk=0;function up(){var r=a.getBoundingClientRect(),end=endEl?endEl.getBoundingClientRect().top-r.top:r.height,h=end-innerHeight,s=Math.min(1,Math.max(0,-r.top/(h>0?h:1)));p.style.width=(s*100)+'%';if(box&&!dis)box.classList.toggle('on',s>.6&&s<.97);tk=0}
 addEventListener('scroll',function(){if(!tk)tk=setTimeout(up,80)},{passive:true});up();
+
+/* inline next-story card for phones/tablets (no fixed element, so no clash with the bottom ad) + read time */
+try{var body=a.querySelector('.sqs-html-content,.blog-item-content,.entry-content')||a;var ps=[].filter.call(body.querySelectorAll('p'),function(x){return x.textContent.trim().length>80&&!x.closest('.tt-next,.tt-inline')});
+var words=ps.reduce(function(n,x){return n+x.textContent.trim().split(/\s+/).length},0);var h1=document.querySelector('h1');
+if(h1&&words>200&&!document.querySelector('.tt-readtime')){var rt=document.createElement('p');rt.className='tt-readtime';rt.textContent=Math.max(1,Math.round(words/230))+' min read';h1.insertAdjacentElement('afterend',rt)}
+if(nx&&innerWidth<1024&&ps.length>8){var at=ps[Math.floor(ps.length*0.55)];var c=document.createElement('aside');c.className='tt-inline';c.setAttribute('aria-label','Next story');var lbl=document.createElement('small');lbl.textContent='Keep reading';var la=document.createElement('a');la.href=nx.href;la.textContent=(nx.querySelector('h1,h2,h3,h4,strong')||{textContent:(nx.innerText||nx.textContent).split('\n').sort(function(x,y){return y.length-x.length})[0]}).textContent.trim().slice(0,110);c.appendChild(lbl);c.appendChild(la);at.insertAdjacentElement('afterend',c)}}catch(e2){}
 }catch(e){}})();

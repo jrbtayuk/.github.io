@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Imposter – the party word game | Taylor Tailored</title>
+<meta name="description" content="Everyone gets the same secret word except one. Give clues, spot the imposter, and play together on any phone or computer. Free, no sign-up.">
+<style>
+:root{--ink:#0e1424;--ink2:#171f36;--card:#1d2644;--line:#2c3760;--cream:#f6f1e6;--mut:#9aa6c8;--gold:#f2b84b;--red:#ff5d6c;--green:#4cd6a0;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--ink);color:var(--cream);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(1200px 600px at 50% -10%,#26335f 0,var(--ink) 60%) fixed;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+h1{font:800 40px/1.05 Georgia,serif;margin:6px 0 8px;letter-spacing:-.5px}h1 em{color:var(--gold);font-style:normal}
+h2{font:700 24px/1.2 Georgia,serif;margin:4px 0 10px}
+p{margin:0 0 12px;color:var(--mut)}
+.brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0}
+button,.btn{font:700 17px system-ui;border:0;border-radius:14px;padding:15px 18px;min-height:52px;cursor:pointer;width:100%;background:var(--gold);color:#1b1503;display:block;text-align:center;text-decoration:none;margin:8px 0}
+button.ghost{background:transparent;color:var(--cream);border:1.5px solid var(--line)}
+button.red{background:var(--red);color:#2a0409}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,.opt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=text]{width:100%;font:600 20px system-ui;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--ink2);color:var(--cream);margin:6px 0}
+input.code{text-transform:uppercase;letter-spacing:.4em;text-align:center;font-size:28px}
+label{font-size:13px;color:var(--mut);font-weight:600;display:block;margin-top:10px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{padding:9px 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--ink2);color:var(--cream);font-weight:600;font-size:14px;cursor:pointer}
+.chip.on{background:var(--gold);color:#1b1503;border-color:var(--gold)}
+.big{font:800 54px/1 Georgia,serif;letter-spacing:.2em;text-align:center;color:var(--gold);margin:6px 0}
+.pl{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--ink2);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:600}
+.pill.me{border-color:var(--gold)}.pill.off{opacity:.4}
+.reveal{border-radius:var(--r);padding:30px 16px;text-align:center;background:var(--ink2);border:2px dashed var(--line);user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
+.reveal .w{font:800 38px/1.1 Georgia,serif}
+.reveal.imp .w{color:var(--red)}
+.hint{font-size:14px;color:var(--mut)}
+.clue{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.clue b{color:var(--gold)}
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:15px;margin:8px 0;border-radius:14px;border:1.5px solid var(--line);background:var(--ink2);color:var(--cream);font:700 17px system-ui;cursor:pointer;min-height:54px}
+.opt.sel{border-color:var(--gold);background:#2a2f4d}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.win{font:800 30px/1.1 Georgia,serif;text-align:center;margin:6px 0}
+.good{color:var(--green)}.bad{color:var(--red)}
+table{width:100%;border-collapse:collapse}td{padding:9px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:800;color:var(--gold)}
+.foot{text-align:center;font-size:13px;color:var(--mut);margin-top:26px}.foot a{color:var(--gold)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:6px}.dot.ok{background:var(--green)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--cream);color:var(--ink);padding:10px 16px;border-radius:99px;font-weight:700;z-index:9}
+@media(min-width:700px){#app{padding-top:40px}h1{font-size:52px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app"></div>
+<script>
+(function(){'use strict';
+var BROKERS=window.TT_BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
+var NS='ttimp1';
+var CATS={
+Food:['Pizza','Sushi','Curry','Burger','Pancakes','Chocolate','Cheese','Spaghetti','Fish and Chips','Sandwich','Ice Cream','Porridge','Roast Dinner','Tacos','Popcorn','Pie'],
+Animals:['Elephant','Penguin','Giraffe','Octopus','Hedgehog','Kangaroo','Dolphin','Owl','Crocodile','Squirrel','Flamingo','Panda','Bat','Fox','Tortoise','Camel'],
+Places:['Beach','Airport','Library','Hospital','Castle','Zoo','Cinema','Supermarket','Lighthouse','Museum','Pub','School','Farm','Casino','Train Station','Campsite'],
+'Film & TV':['Titanic','Shrek','Harry Potter','Star Wars','Friends','Frozen','Jaws','The Simpsons','Doctor Who','Toy Story','James Bond','Batman','Paddington','Sherlock','Love Island','Strictly'],
+Jobs:['Teacher','Pilot','Plumber','Chef','Doctor','Firefighter','Farmer','Detective','Actor','Dentist','Electrician','Barber','Lawyer','Astronaut','Postman','Vicar'],
+Objects:['Umbrella','Toaster','Torch','Mirror','Scissors','Kettle','Backpack','Candle','Ladder','Clock','Sofa','Passport','Hammer','Headphones','Suitcase','Spoon'],
+Hobbies:['Chess','Karaoke','Knitting','Fishing','Gardening','Yoga','Darts','Painting','Camping','Surfing','Baking','Bingo','Skiing','Photography','Pottery','Cycling'],
+Famous:['Beyonce','Taylor Swift','Messi','Shakespeare','Einstein','King Charles','Elvis','Oprah','Mr Bean','Gordon Ramsay','Adele','Mozart','Napoleon','Sherlock Holmes','David Attenborough','Cleopatra']};
+var CN=Object.keys(CATS);
+function uid(){return Math.random().toString(36).slice(2,9)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ls(k,v){try{if(v===undefined){var x=localStorage.getItem(k);return x?JSON.parse(x):null}if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function track(n,p){try{window.gtag&&gtag('event',n,p||{})}catch(e){}}
+/* ---- minimal MQTT over WebSocket, several public brokers ---- */
+var TE=new TextEncoder(),TD=new TextDecoder();
+function cat(a){var n=0,i;for(i=0;i<a.length;i++)n+=a[i].length;var o=new Uint8Array(n),p=0;for(i=0;i<a.length;i++){o.set(a[i],p);p+=a[i].length}return o}
+function mstr(s){var b=TE.encode(s);return cat([new Uint8Array([b.length>>8,b.length&255]),b])}
+function rl(n){var a=[];do{var d=n%128;n=Math.floor(n/128);if(n>0)d|=128;a.push(d)}while(n>0);return new Uint8Array(a)}
+function pkt(h,b){return cat([new Uint8Array([h]),rl(b.length),b])}
+function Bus(base,onMsg,onStat){
+ var conns=[],seen={},seenN=0,dead=false;
+ function stat(){var n=0;conns.forEach(function(c){if(c.open)n++});onStat&&onStat(n)}
+ function mk(url){var c={open:false,buf:new Uint8Array(0),back:0};conns.push(c);
+  function go(){if(dead)return;var ws;try{ws=new WebSocket(url,'mqtt')}catch(e){return retry()}
+   c.ws=ws;ws.binaryType='arraybuffer';c.buf=new Uint8Array(0);
+   ws.onopen=function(){ws.send(pkt(0x10,cat([mstr('MQTT'),new Uint8Array([4,2,0,30]),mstr('tt'+uid()+uid())])))};
+   ws.onmessage=function(e){c.buf=cat([c.buf,new Uint8Array(e.data)]);parse(c)};
+   ws.onclose=ws.onerror=function(){if(c.ws!==ws)return;c.ws=null;c.open=false;clearInterval(c.ping);stat();retry()}}
+  function retry(){if(dead)return;c.back=Math.min(c.back+1,6);setTimeout(go,1000*c.back)}
+  go()}
+ function parse(c){for(;;){var b=c.buf;if(b.length<2)return;var m=1,rem=0,k=0,d;
+  do{if(m>=b.length)return;d=b[m++];rem+=(d&127)*Math.pow(128,k++)}while(d&128&&k<4);
+  if(b.length<m+rem)return;var h=b[0],body=b.subarray(m,m+rem);c.buf=b.slice(m+rem);var t=h>>4;
+  if(t===2){if(body[1]===0){c.open=true;c.back=0;c.ws.send(pkt(0x82,cat([new Uint8Array([0,1]),mstr(base+'/#'),new Uint8Array([0])])));clearInterval(c.ping);c.ping=setInterval(function(){try{c.ws.send(new Uint8Array([0xC0,0]))}catch(e){}},20000);stat()}}
+  else if(t===3){var q=(h>>1)&3,tl=(body[0]<<8)|body[1],off=2+tl+(q?2:0),o;
+   try{o=JSON.parse(TD.decode(body.subarray(off)))}catch(e){continue}
+   if(!o||!o.i||seen[o.i])continue;seen[o.i]=1;if(++seenN>800){seen={};seenN=0}onMsg(o)}}}
+ BROKERS.forEach(mk);
+ this.pub=function(o){o.i=uid();seen[o.i]=1;var p=pkt(0x30,cat([mstr(base+'/m'),TE.encode(JSON.stringify(o))]));conns.forEach(function(c){if(c.open){try{c.ws.send(p)}catch(e){}}})};
+ this.close=function(){dead=true;conns.forEach(function(c){clearInterval(c.ping);try{c.ws&&c.ws.close()}catch(e){}})};
+}
+/* ---- state ---- */
+var app=document.getElementById('app'),me=ls('imp_me')||{id:uid(),name:''};ls('imp_me',me);
+var bus=null,code='',isHost=false,G=null,S=null,roleWord=null,roleImp=false,roleCat='',myVote=null,myClue='',guessed=false,peeking=false,busN=0,hb=null,tick=null,toastT=null,sel={cat:'Mixed',hint:true,rounds:2,imps:1};
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+function newCode(){var C='ABCDEFGHJKLMNPQRSTUVWXYZ',c='';for(var i=0;i<4;i++)c+=C.charAt(Math.floor(Math.random()*C.length));return c}
+function joinUrl(){return location.origin+location.pathname+'?room='+code}
+function netTxt(){return busN?'':'<p class="hint"><span class="dot"></span>Connecting to the game network…</p>'}
+/* ---- host logic ---- */
+function pub(o){bus&&bus.pub(o)}
+function publicState(){var p=G.players.map(function(x){return{id:x.id,name:x.name,score:x.score,on:Date.now()-x.seen<12000||x.id===me.id}});
+ return{t:'s',ph:G.ph,round:G.round,players:p,cat:G.cat,hint:G.hint,order:G.order,turn:G.turn,pass:G.pass,rounds:G.rounds,clues:G.clues,ready:Object.keys(G.ready),voted:Object.keys(G.votes),dl:G.dl,res:G.res,opts:G.opts,host:me.id,code:code,imps:G.nimps}}
+function bc(){if(!isHost)return;pub(publicState());G.players.forEach(function(p){if(p.id===me.id)return;if(G.ph!=='lobby')pub({t:'r',to:p.id,imp:G.impIds.indexOf(p.id)>=0,w:G.impIds.indexOf(p.id)>=0?null:G.word,c:G.cat,r:G.round})});
+ if(G.ph!=='lobby'){var mi=G.impIds.indexOf(me.id)>=0;setRole(mi,mi?null:G.word,G.cat)}S=publicState();hostSave();draw()}
+function setRole(imp,w,c){roleImp=imp;roleWord=w;roleCat=c}
+function hostSave(){ls('imp_host',{code:code,G:G})}
+function hostStart(){code=newCode();isHost=true;G={ph:'lobby',round:0,players:[{id:me.id,name:me.name,score:0,seen:Date.now()}],cat:'Mixed',hint:true,rounds:2,nimps:1,order:[],turn:0,pass:1,clues:[],ready:{},votes:{},res:null,opts:null,word:'',impIds:[],dl:0};track('imp_host');boot()}
+function boot(){busN=0;bus=new Bus(NS+'/'+code,onMsg,function(n){busN=n;draw()});clearInterval(hb);hb=setInterval(function(){if(isHost){G.players.forEach(function(p){if(p.id===me.id)p.seen=Date.now()});hostTick();bc()}else{pub({t:'j',f:me.id,name:me.name})}},3000);clearInterval(tick);tick=setInterval(function(){if(isHost)hostTick();drawTimer()},500);
+ if(isHost){bc()}else{pub({t:'j',f:me.id,name:me.name});setTimeout(function(){pub({t:'j',f:me.id,name:me.name})},1500)}draw()}
+function pl(id){for(var i=0;i<G.players.length;i++)if(G.players[i].id===id)return G.players[i]}
+function nameOf(id){var p=(isHost?G:S).players;for(var i=0;i<p.length;i++)if(p[i].id===id)return p[i].name;return '?'}
+function onMsg(m){
+ if(isHost){if(m.f===me.id)return;var p=pl(m.f);
+  if(m.t==='j'){var nm=String(m.name||'Player').replace(/[<>]/g,'').slice(0,14).trim()||'Player';
+   if(!p){if(G.ph!=='lobby'||G.players.length>=12)return;var b=nm,k=2;while(G.players.some(function(x){return x.name.toLowerCase()===nm.toLowerCase()}))nm=b+' '+k++;G.players.push({id:m.f,name:nm,score:0,seen:Date.now()});bc()}else{p.seen=Date.now()}}
+  else if(!p){return}
+  else{p.seen=Date.now();
+   if(m.t==='rd'&&G.ph==='reveal'){G.ready[m.f]=1;if(Object.keys(G.ready).length>=G.players.length)startClues();else bc()}
+   else if(m.t==='c'&&G.ph==='clues'&&G.order[G.turn]===m.f){addClue(m.f,m.w)}
+   else if(m.t==='v'&&G.ph==='vote'&&!G.votes[m.f]&&pl(m.v)&&m.v!==m.f){G.votes[m.f]=m.v;if(Object.keys(G.votes).length>=G.players.length)tally();else bc()}
+   else if(m.t==='g'&&G.ph==='guess'&&G.impIds.indexOf(m.f)>=0){finish(m.w===G.word,m.w)}
+   else if(m.t==='bye'){G.players=G.players.filter(function(x){return x.id!==m.f});if(G.ph==='lobby')bc()}}
+ }else{
+  if(m.t==='s'&&m.code===code){var was=S&&S.ph,wr=S&&S.round;S=m;if(was!==m.ph||wr!==m.round){if(m.ph==='vote'||m.ph==='reveal')myVote=null;if(m.ph==='reveal'){peeking=false;guessed=false;myClue=''}}draw()}
+  else if(m.t==='r'&&m.to===me.id){var ch=!roleCat||roleWord!==m.w||roleImp!==m.imp;setRole(m.imp,m.w,m.c);if(ch)draw()}
+ }}
+function startRound(){var cats=G.cat==='Mixed'?CN:[G.cat],c=cats[Math.floor(Math.random()*cats.length)];
+ var words=CATS[c],w=words[Math.floor(Math.random()*words.length)];
+ G.round++;G.word=w;G.catName=c;G.cat=G.cat;G.curCat=c;var ids=G.players.map(function(p){return p.id});
+ G.impIds=shuffle(ids).slice(0,Math.min(G.nimps,Math.max(1,Math.floor((ids.length-1)/2))));
+ G.order=shuffle(ids);G.turn=0;G.pass=1;G.clues=[];G.ready={};G.votes={};G.res=null;G.opts=null;G.ph='reveal';G.dl=0;
+ G.cat=c;G.selCat=G.selCat||sel.cat;bc();track('imp_round',{players:ids.length})}
+function startClues(){G.ph='clues';G.ready={};G.turn=0;G.pass=1;G.dl=Date.now()+30000;bc()}
+function addClue(id,w){w=String(w||'').replace(/[<>]/g,'').trim().slice(0,24)||'…';G.clues.push({id:id,w:w,p:G.pass});advance()}
+function advance(){G.turn++;if(G.turn>=G.order.length){G.turn=0;G.pass++}
+ if(G.pass>G.rounds){G.ph='vote';G.dl=Date.now()+90000;G.votes={}}else G.dl=Date.now()+30000;bc()}
+function hostTick(){if(!G||!G.dl)return;if(Date.now()>G.dl){if(G.ph==='clues'){addClue(G.order[G.turn],'(passed)')}else if(G.ph==='vote'){tally()}else if(G.ph==='guess'){finish(false,null)}}}
+function tally(){var c={};Object.keys(G.votes).forEach(function(k){var v=G.votes[k];c[v]=(c[v]||0)+1});var top=0,tops=[];Object.keys(c).forEach(function(k){if(c[k]>top){top=c[k];tops=[k]}else if(c[k]===top)tops.push(k)});
+ var caught=tops.length===1&&G.impIds.indexOf(tops[0])>=0;G.res={counts:c,caught:caught,accused:tops.length===1?tops[0]:null,imps:G.impIds,word:G.word,cat:G.cat};
+ if(caught){var o=[G.word],pool=shuffle(CATS[G.cat].filter(function(x){return x!==G.word})).slice(0,5);G.opts=shuffle(o.concat(pool));G.ph='guess';G.dl=Date.now()+30000}
+ else{finish(null,null)}bc()}
+function finish(guessOk,guess){var r=G.res;r.guess=guess;r.guessOk=guessOk;
+ var impWin=!r.caught||guessOk===true;r.impWin=impWin;
+ G.players.forEach(function(p){var im=G.impIds.indexOf(p.id)>=0;if(impWin&&im)p.score+=r.caught?2:3;if(!impWin&&!im)p.score+=1;if(!im&&r.caught&&G.votes[p.id]&&G.impIds.indexOf(G.votes[p.id])>=0)p.score+=1});
+ G.ph='result';G.dl=0;bc()}
+/* ---- views ---- */
+function head(){return '<div class="brand">Taylor Tailored</div>'}
+function foot(){return '<div class="foot">More games and stories at <a href="https://www.taylortailored.co.uk" target="_top">taylortailored.co.uk</a></div>'}
+function draw(){if(peeking)return;var h='';
+ if(!code){h=home()}else if(isHost&&G){h=gameView(publicState(),true)}else if(S){h=gameView(S,false)}else{h=head()+'<h2>Joining room '+esc(code)+'…</h2>'+netTxt()+'<p>Looking for the host. If this takes more than 15 seconds, check the code with them.</p><button class="ghost" id="leave">Back</button>'}
+ app.innerHTML=h+foot();bind()}
+function home(){var q=new URLSearchParams(location.search).get('room')||'';
+ return head()+'<h1>Find the <em>imposter</em></h1><p>Everyone gets the same secret word, except one person. Give clues, bluff, and vote out the imposter. 3 to 12 players, any phone or computer, no sign-up.</p>'+
+ '<div class="card"><label for="nm">Your name</label><input type="text" id="nm" maxlength="14" autocomplete="nickname" value="'+esc(me.name)+'" placeholder="e.g. Sam">'+
+ '<button id="host">Start a new game</button><div class="hint" style="text-align:center;margin:6px 0">or join friends</div><input type="text" class="code" id="cd" maxlength="4" placeholder="CODE" value="'+esc(q.toUpperCase().slice(0,4))+'" autocapitalize="characters" autocomplete="off" aria-label="Room code"><button class="ghost" id="join">Join game</button></div>'+
+ '<div class="card"><h2>How it works</h2><p><b>1.</b> One person starts a game and shares the link or four-letter code.<br><b>2.</b> Everyone secretly sees the word. The imposter only sees the category.<br><b>3.</b> Take turns giving a one-word clue. Be vague enough to fool the imposter, clear enough to prove you know.<br><b>4.</b> Vote. If the imposter is caught, they get one guess at the word to steal the win.</p></div>'}
+function bar(s){var t=s.dl?Math.max(0,Math.ceil((s.dl-Date.now())/1000)):0;return s.dl?'<div class="bar"><i id="tb" style="width:'+Math.min(100,t/(s.ph==='vote'?90:30)*100)+'%"></i></div><div class="hint" id="tt">'+t+'s left</div>':''}
+function drawTimer(){var t=document.getElementById('tt'),b=document.getElementById('tb'),d=isHost&&G?G.dl:S&&S.dl;if(!t||!d)return;var s=Math.max(0,Math.ceil((d-Date.now())/1000));t.textContent=s+'s left';var tot=(S&&S.ph==='vote'||G&&G.ph==='vote')?90:30;b.style.width=Math.min(100,s/tot*100)+'%'}
+function scores(s){var a=s.players.slice().sort(function(x,y){return y.score-x.score});return '<table>'+a.map(function(p){return '<tr><td>'+esc(p.name)+(p.id===me.id?' (you)':'')+'</td><td>'+p.score+'</td></tr>'}).join('')+'</table>'}
+function gameView(s,host){var h=head()+'<div class="hint">Room <b style="color:var(--gold);letter-spacing:.2em">'+esc(code)+'</b> · '+s.players.length+' player'+(s.players.length>1?'s':'')+(s.round?' · Round '+s.round:'')+'</div>'+netTxt();
+ var ph=s.ph;
+ if(ph==='lobby'){h+='<h1>Lobby</h1><div class="card"><div class="big">'+esc(code)+'</div><p style="text-align:center">Friends can join at <b>'+esc(location.host+location.pathname)+'</b> with this code, or use the invite link.</p><button class="ghost" id="copy">Copy invite link</button>'+(navigator.share?'<button class="ghost" id="share">Share…</button>':'')+'</div>'+
+  '<div class="card"><h2>Players</h2><div class="pl">'+s.players.map(function(p){return '<span class="pill'+(p.id===me.id?' me':'')+(p.on?'':' off')+'">'+esc(p.name)+(p.id===s.host?' ★':'')+'</span>'}).join('')+'</div></div>';
+  if(host){h+='<div class="card"><h2>Settings</h2><label>Category</label><div class="chips">'+['Mixed'].concat(CN).map(function(c){return '<button class="chip'+(sel.cat===c?' on':'')+'" style="width:auto;min-height:0;margin:0" data-cat="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div><label>Clue rounds</label><div class="chips">'+[1,2,3].map(function(n){return '<button class="chip'+(sel.rounds===n?' on':'')+'" style="width:auto;min-height:0;margin:0" data-rounds="'+n+'">'+n+'</button>'}).join('')+'</div><label>Imposters</label><div class="chips">'+[1,2].map(function(n){return '<button class="chip'+(sel.imps===n?' on':'')+'" style="width:auto;min-height:0;margin:0" data-imps="'+n+'">'+n+'</button>'}).join('')+'</div><label>Imposter sees the category</label><div class="chips"><button class="chip'+(sel.hint?' on':'')+'" style="width:auto;min-height:0;margin:0" data-hint="1">Yes</button><button class="chip'+(!sel.hint?' on':'')+'" style="width:auto;min-height:0;margin:0" data-hint="0">No (hard mode)</button></div></div>'+
+   '<button id="start"'+(s.players.length<3?' disabled':'')+'>'+(s.players.length<3?'Need at least 3 players':'Start game')+'</button>'}
+  else h+='<p class="hint" style="text-align:center">Waiting for the host to start…</p>';
+  h+='<button class="ghost" id="leave">Leave game</button>';return h}
+ if(ph==='reveal'){var my=s.ready.indexOf(me.id)>=0;h+='<h1>Your secret</h1><p>Press and hold the card to see your word. Nobody else should see your screen.</p>'+
+  '<div class="reveal'+(roleImp?' imp':'')+'" id="peek" role="button" tabindex="0" aria-label="Hold to reveal your secret"><div class="hint">Hold to reveal</div><div class="w">• • •</div></div>'+
+  '<p class="hint" style="margin-top:12px">Ready: '+s.ready.length+' of '+s.players.length+'</p><button id="rdy"'+(my?' disabled':'')+'>'+(my?'Waiting for others…':'I have seen it')+'</button>'+(host?'<button class="ghost" id="skip">Start clues now</button>':'');return h}
+ if(ph==='clues'){var cur=s.order[s.turn],mine=cur===me.id;h+='<h1>'+(mine?'Your clue':esc(nameOf(cur))+' is thinking…')+'</h1><p>Round '+s.pass+' of '+s.rounds+'. One word that fits the secret. Don\'t give it away to the imposter.</p>'+bar(s)+
+  '<div class="card" style="text-align:center"><div class="hint">'+(roleImp?(s.hint&&roleCat?'You are the IMPOSTER. Category: <b>'+esc(roleCat)+'</b>':'You are the IMPOSTER'):'Your word')+'</div><div class="win'+(roleImp?' bad':'')+'">'+(roleImp?'Blend in':esc(roleWord||'…'))+'</div></div>';
+  if(mine)h+='<input type="text" id="clue" maxlength="24" placeholder="One word" autocomplete="off"><button id="send">Send clue</button>';
+  h+='<div class="card"><h2>Clues</h2>'+(s.clues.length?s.clues.map(function(c){return '<div class="clue"><span>'+esc(nameOf(c.id))+'</span><b>'+esc(c.w)+'</b></div>'}).join(''):'<p class="hint">No clues yet.</p>')+'</div>';
+  if(host)h+='<button class="ghost" id="skipturn">Skip this turn</button><button class="ghost" id="tovote">Go to voting now</button>';return h}
+ if(ph==='vote'){var has=s.voted.indexOf(me.id)>=0;h+='<h1>Who is the imposter?</h1>'+bar(s)+'<div class="card"><h2>Clues</h2>'+s.clues.map(function(c){return '<div class="clue"><span>'+esc(nameOf(c.id))+'</span><b>'+esc(c.w)+'</b></div>'}).join('')+'</div><div>'+
+  s.players.filter(function(p){return p.id!==me.id}).map(function(p){return '<button class="opt'+(myVote===p.id?' sel':'')+'" data-vote="'+p.id+'"'+(has?' disabled':'')+'>'+esc(p.name)+'<span>'+(myVote===p.id?'✓':'')+'</span></button>'}).join('')+'</div>'+
+  '<p class="hint" style="text-align:center">Votes in: '+s.voted.length+' of '+s.players.length+'</p>'+(host?'<button class="ghost" id="tally">Reveal now</button>':'');return h}
+ if(ph==='guess'){var imMe=s.res.imps.indexOf(me.id)>=0;h+='<h1>Caught!</h1><p><b>'+esc(nameOf(s.res.accused))+'</b> was the imposter. One last chance to steal the win: guess the secret word.</p>'+bar(s);
+  if(imMe){h+=s.opts.map(function(o){return '<button class="opt" data-guess="'+esc(o)+'">'+esc(o)+'</button>'}).join('')}else h+='<div class="card" style="text-align:center"><p>Waiting for the imposter to guess…</p></div>';return h}
+ if(ph==='result'){var r=s.res;h+='<div class="win '+(r.impWin?'bad':'good')+'">'+(r.impWin?'The imposter wins!':'The crew wins!')+'</div><div class="card"><p>The word was <b style="color:var(--gold);font-size:20px">'+esc(r.word)+'</b> ('+esc(r.cat)+')</p><p>Imposter'+(r.imps.length>1?'s':'')+': <b style="color:var(--red)">'+r.imps.map(nameOf).join(', ')+'</b></p>'+(r.caught?'<p>The group caught them'+(r.guess?'. Their guess: <b>'+esc(r.guess)+'</b> '+(r.guessOk?'(correct!)':'(wrong)'):'.')+'</p>':'<p>'+(r.accused?esc(nameOf(r.accused))+' was voted out, but they were innocent.':'The vote was tied, so nobody was caught.')+'</p>')+'</div><div class="card"><h2>Scoreboard</h2>'+scores(s)+'</div>';
+  h+=host?'<button id="next">Next round</button><button class="ghost" id="lobby">Back to lobby</button>':'<p class="hint" style="text-align:center">Waiting for the host…</p>';h+='<button class="ghost" id="leave">Leave game</button>';return h}
+ return h}
+/* ---- events ---- */
+function $(i){return document.getElementById(i)}
+function on(i,f){var e=$(i);if(e)e.onclick=f}
+function bind(){
+ var nm=$('nm');if(nm)nm.oninput=function(){me.name=nm.value.trim();ls('imp_me',me)};
+ on('host',function(){me.name=($('nm').value||'').trim();if(!me.name){toast('Enter your name first');$('nm').focus();return}ls('imp_me',me);hostStart()});
+ on('join',function(){me.name=($('nm').value||'').trim();var c=($('cd').value||'').trim().toUpperCase();if(!me.name){toast('Enter your name first');$('nm').focus();return}if(c.length!==4){toast('Enter the 4-letter code');$('cd').focus();return}ls('imp_me',me);code=c;isHost=false;S=null;track('imp_join');boot()});
+ on('leave',function(){leave()});
+ on('copy',function(){var u=joinUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('Link copied')},function(){prompt('Copy this link',u)})});
+ on('share',function(){navigator.share({title:'Imposter – join my game',text:'Join my Imposter game! Code '+code,url:joinUrl()}).catch(function(){})});
+ document.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){sel.cat=b.dataset.cat;G.cat=sel.cat;draw()}});
+ document.querySelectorAll('[data-rounds]').forEach(function(b){b.onclick=function(){sel.rounds=+b.dataset.rounds;G.rounds=sel.rounds;draw()}});
+ document.querySelectorAll('[data-imps]').forEach(function(b){b.onclick=function(){sel.imps=+b.dataset.imps;G.nimps=sel.imps;draw()}});
+ document.querySelectorAll('[data-hint]').forEach(function(b){b.onclick=function(){sel.hint=b.dataset.hint==='1';G.hint=sel.hint;draw()}});
+ on('start',function(){G.cat=sel.cat;G.rounds=sel.rounds;G.nimps=sel.imps;G.hint=sel.hint;startRound()});
+ on('next',function(){G.cat=sel.cat;startRound()});
+ on('lobby',function(){G.ph='lobby';bc()});
+ on('skip',function(){startClues()});on('skipturn',function(){addClue(G.order[G.turn],'(skipped)')});
+ on('tovote',function(){G.ph='vote';G.dl=Date.now()+90000;G.votes={};bc()});on('tally',function(){tally()});
+ var pk=$('peek');if(pk){var show=function(e){e.preventDefault();peeking=true;pk.classList.toggle('imp',roleImp);pk.innerHTML='<div class="hint">'+(roleImp?(S&&S.hint!==false&&roleCat?'Category: '+esc(roleCat):'No category shown'):'The secret word is')+'</div><div class="w">'+(roleImp?'IMPOSTER':esc(roleWord||'…'))+'</div>'};
+  var hide=function(){if(!peeking)return;peeking=false;draw()};['pointerdown'].forEach(function(ev){pk.addEventListener(ev,show)});['pointerup','pointerleave','pointercancel'].forEach(function(ev){pk.addEventListener(ev,hide)});pk.addEventListener('contextmenu',function(e){e.preventDefault()});
+  pk.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter')show(e)});pk.addEventListener('keyup',hide)}
+ on('rdy',function(){if(isHost){G.ready[me.id]=1;if(Object.keys(G.ready).length>=G.players.length)startClues();else bc()}else{pub({t:'rd',f:me.id});if(S)S.ready.push(me.id);draw()}});
+ var cl=$('clue');if(cl){cl.focus();cl.onkeydown=function(e){if(e.key==='Enter')sendClue()}}on('send',sendClue);
+ document.querySelectorAll('[data-vote]').forEach(function(b){b.onclick=function(){myVote=b.dataset.vote;if(isHost){G.votes[me.id]=myVote;if(Object.keys(G.votes).length>=G.players.length)tally();else bc()}else{pub({t:'v',f:me.id,v:myVote});S.voted.push(me.id);draw()}}});
+ document.querySelectorAll('[data-guess]').forEach(function(b){b.onclick=function(){var w=b.dataset.guess;if(isHost)finish(w===G.word,w);else pub({t:'g',f:me.id,w:w})}})}
+function sendClue(){var v=($('clue').value||'').trim().split(/\s+/)[0];if(!v){toast('Type a one-word clue');return}if(isHost)addClue(me.id,v);else{pub({t:'c',f:me.id,w:v});$('clue').value='';$('send').disabled=true}}
+function leave(){if(!isHost&&bus)pub({t:'bye',f:me.id});if(bus)bus.close();bus=null;clearInterval(hb);clearInterval(tick);code='';G=null;S=null;isHost=false;ls('imp_host',null);history.replaceState(null,'',location.pathname);draw()}
+window.addEventListener('beforeunload',function(){if(!isHost&&bus&&code)pub({t:'bye',f:me.id})});
+/* resume host or auto-join */
+var q=new URLSearchParams(location.search).get('room');
+var hs=ls('imp_host');if(hs&&hs.G&&hs.G.ph&&!q){code=hs.code;G=hs.G;isHost=true;G.players.forEach(function(p){p.seen=Date.now()});boot()}else{draw()}
+try{window.claude&&claude.hot&&claude.hot.ready}catch(e){}
+})();
+</script></body></html>

@@ -1179,8 +1179,12 @@ try{
         else e.classList.add('tt-fit');
       });
       var vw = document.documentElement.clientWidth || window.innerWidth;
-      var left = Math.round(col.right - w.left + 40), width = Math.min(300, Math.floor(vw - (col.right + 40) - 28));
-      if (width < 220) { rail.hidden = true; return; }
+      /* TT RAIL 300 2026-12-31: the rail carries Journey's 300px sidebar ads, so it is 300px wide or not shown.
+         Roomy screens keep the 40px gap and 28px edge margin; tighter ones (1366px laptops) close the gap to 20px at least.
+         Was: any width from 220px, which clipped the 300px ad on screens under about 1420px. */
+      var room = vw - col.right, roomy = room >= 368, gap = roomy ? 40 : Math.max(20, room - 310);
+      var left = Math.round(col.right - w.left + gap), width = Math.min(300, Math.floor(room - gap - (roomy ? 28 : 10)));
+      if (width < 300) { rail.hidden = true; return; }
       if (getComputedStyle(endWrap).position === 'static') endWrap.style.position = 'relative';
       /* TT CLS FIX 2026-12-05: move the rail while it is invisible, so the move is not a layout shift */
       var nt = Math.round(topAt) + 'px', nl = left + 'px', mv = !rail.hidden && (rail.style.top !== nt || rail.style.left !== nl);

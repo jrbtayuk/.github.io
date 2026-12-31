@@ -4323,6 +4323,70 @@ try{
 })();
 
 }catch(e){try{console.error("[tt footer] script 24 failed",e)}catch(_){}}
+/* ---- TT SUBJECT BOOK 2026-12-31 START (book guides with no shop link to the book they cover get one "Get the book" box: Amazon UK search + Bookshop.org search; kill switch ?ttsb=0; rollback: git revert) ---- */
+try{
+
+(function(){
+  if (window.__ttSubj) return; window.__ttSubj = 1;
+  if (/[?&]ttsb=0\b/.test(location.search)) return;
+  var TAG = 'taylortailore-21', AWIN = 'https://www.awin1.com/cread.php?awinmid=62675&awinaffid=3177457&ued=';
+  /* Same title rule as TT EBAY: only titles that clearly name one work. */
+  function work(title){
+    var raw = title.replace(/[\u2018\u2019]/g, "'");
+    if (/^\s*(why|how|what|which|who|when|where|is|are|does|do|did|can|could|should|will|would|inside|every|from|the rise|the real|the truth|the story|\d)/i.test(raw)) return '';
+    var parts = raw.split(/\s+(?:summary|ending|endings|explained|review|true story|recap|book vs)\b|[:|\u2013\u2014]| - /i);
+    if (parts.length < 2) return '';
+    var t = parts[0].trim();
+    if (/\b(in order|reading order|ranked|best books?|books like)\b/i.test(t)) return '';
+    return (t.length >= 2 && t.length <= 60 && !/[?!]/.test(t) && t.split(' ').length <= 9) ? t : '';
+  }
+  function esc(s){ return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  /* True when the article already links to the book it covers (own-book promos do not count). */
+  function covered(root){
+    if (root.querySelector('.tt-sb, .ttr-buy, p.tt-aff-top')) return true;
+    return [].some.call(root.querySelectorAll('a[href*="amazon."], a[href*="bookshop.org/a/"], a[href*="bookshop.org%2Fa%2F"]'), function(a){
+      if (a.closest('.tt-bks, .tt-bks-wrap, .tt-rb, .tt-pl, .tt-plbox, [class*="tt-bks"]') || a.hasAttribute('data-tt-p')) return false;
+      var h = a.getAttribute('href') || '';
+      if (/^\s*go deeper/i.test(a.textContent || '')) return false;
+      /* [?&]k= also matches book-search links after TT AMAZON US has rewritten them for US visitors. */
+      return /bookshop\.org/.test(h) || /stripbooks|\/dp\/|\/gp\/product\/|[?&]k=/.test(h);
+    });
+  }
+  function below(el){ try { return el.getBoundingClientRect().top > (window.innerHeight || 800) + 120; } catch (e) { return false; } }
+  function run(){
+    var B = document.body; if (!B || !/\bview-item\b/.test(B.className)) return;
+    if (location.pathname.toLowerCase().split('/')[1] !== 'book-summary') return;
+    var root = document.querySelector('.blog-item-content'); if (!root || covered(root)) return;
+    var h1 = document.querySelector('.blog-item-title h1, h1.entry-title') || document.querySelector('h1');
+    var w = work(((h1 ? h1.textContent : document.title) || '').trim()); if (!w) return;
+    var us = false; try { us = /^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
+    var q = encodeURIComponent(w).replace(/%20/g, '+');
+    var amz = 'https://www.amazon.co.uk/s?k=' + q + '&i=stripbooks&tag=' + TAG;
+    var bk = AWIN + encodeURIComponent('https://uk.bookshop.org/search?keywords=' + encodeURIComponent(w));
+    /* Layout-shift rule: only insert below what the reader can see. First choice: before the second section heading. */
+    var hs = [].filter.call(root.querySelectorAll('h2'), function(h){ return !h.closest('aside, .tt-bks, .tt-plbox, .tt-aff, .tt-rn'); });
+    var anchor = null, i;
+    for (i = 1; i < hs.length; i++) {
+      if (/^\s*(sources|next reads|read next|further reading)/i.test(hs[i].textContent)) break;
+      if (window.__ttSubjTest || below(hs[i])) { anchor = hs[i]; break; }
+    }
+    if (!anchor) {
+      var end = root.querySelector('.tt-plbox, p.tt-pl, .tt-bks');
+      if (!end) [].some.call(hs, function(h){ if (/^\s*(sources|next reads|read next|further reading)/i.test(h.textContent)) { end = h; return true; } return false; });
+      if (end && (window.__ttSubjTest || below(end))) anchor = end;
+    }
+    if (!anchor || !anchor.parentNode) return;
+    var box = document.createElement('aside'); box.className = 'tt-sb'; box.setAttribute('aria-label', 'Get the book'); box.setAttribute('data-tt-m', 'subject');
+    box.innerHTML = '<p class="tt-sb__e">Ad \u00b7 affiliate links</p><p class="tt-sb__t">Read <em>' + esc(w) + '</em> for yourself</p>' +
+      '<p class="tt-sb__b"><a class="tt-sb__btn" href="' + amz + '" target="_blank" rel="sponsored noopener" data-tt-p="book-amazon">Find it on Amazon UK</a>' +
+      (us ? '' : '<a class="tt-sb__btn tt-sb__btn--alt" href="' + bk + '" target="_blank" rel="sponsored noopener" data-tt-p="book-bookshop">Find it at Bookshop.org</a>') + '</p>' +
+      '<p class="tt-sb__n">As an Amazon Associate, Taylor Tailored earns from qualifying purchases.' + (us ? '' : ' We may also earn a commission from Bookshop.org.') + ' It costs you nothing extra.</p>';
+    anchor.parentNode.insertBefore(box, anchor);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(run, 1200); }); else setTimeout(run, 1200);
+})();
+
+}catch(e){try{console.error("[tt footer] script subject-book failed",e)}catch(_){}}
 /* ---- TT AMAZON US 2026-12-05 START (US-time-zone visitors: every amazon.co.uk link rewritten to amazon.com with the US Associ ---- */
 try{
 

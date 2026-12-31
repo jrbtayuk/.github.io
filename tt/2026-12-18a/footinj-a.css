@@ -83,7 +83,7 @@ main .tt-browse__all a,main a[class*="__all"]{display:inline-flex;align-items:ce
 .tt-desk .tt-lead__panel{padding:20px 20px 18px}
 }
 @media (max-width:640px){
-.tt-desk .tt-lead{border-radius:0;margin-inline:calc(var(--tt-gut,20px)*-1)}
+.tt-desk .tt-lead{border-radius:0;margin-inline:calc(var(--tt-gut,20px)*-1);margin-inline:max(calc(var(--tt-gut,20px)*-1),calc((100% - 100vw)/2))}/* 2026-12-31: bleed to the screen edge but never past it; section pages were 18px wider than the phone screen */
 .tt-desk .tt-lead__title{font-size:clamp(24px,7vw,30px)!important}
 }
 @media (prefers-reduced-motion:reduce){

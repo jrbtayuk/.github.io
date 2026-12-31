@@ -4426,6 +4426,23 @@ try{
 })();
 
 }catch(e){try{console.error("[tt footer] script 25 failed",e)}catch(_){}}
+/* ---- TT AMAZON TAG FIX 2026-12-31 START (The Past Beneath Your Feet builds its Amazon links with the mistyped tag taylortailored-21; the account's tracking ID is taylortailore-21. Corrects any such link on any page before it is followed. Remove once the page's own code block is corrected. Rollback: git revert) ---- */
+try{
+
+(function(){
+  if (window.__ttAmzTag) return; window.__ttAmzTag = 1;
+  var BAD = /([?&]tag=)taylortailored-21\b/;
+  function fixOne(a){ var h = a.getAttribute('href') || ''; if (BAD.test(h)) a.setAttribute('href', h.replace(BAD, '$1taylortailore-21')); }
+  function sweep(){ var a = document.querySelectorAll('a[href*="tag=taylortailored-21"]'); for (var i = 0; i < a.length; i++) fixOne(a[i]); }
+  /* Capture phase on every way a link can be followed or copied, so links drawn later are corrected too. */
+  ['pointerdown', 'mousedown', 'touchstart', 'click', 'auxclick', 'contextmenu', 'focusin'].forEach(function(t){
+    document.addEventListener(t, function(e){ var a = e.target && e.target.closest ? e.target.closest('a[href*="tag=taylortailored-21"]') : null; if (a) fixOne(a); }, true);
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep); else sweep();
+  [1000, 3000, 7000, 15000].forEach(function(t){ setTimeout(sweep, t); });
+})();
+
+}catch(e){try{console.error("[tt footer] script amazon-tag-fix failed",e)}catch(_){}}
 /* ---- TT TIDY 2026-12-05 START (v2: groups partner lines into one "Go further" box; puts Read next cards ahead of partner and  ---- */
 try{
 

@@ -664,8 +664,10 @@ try{
 (function(){
  if(window.__ttCS)return;window.__ttCS=1;
  var D=document.documentElement,n=0,got=false;
+ /* 2026-12-31b: the Squarespace banner used to appear about a second before the advertising dialog and then vanish. It now waits (tt-cmp-wait) until the consent tool has reported, or 9 seconds at most. */
+ D.classList.add('tt-cmp-wait');setTimeout(function(){D.classList.remove('tt-cmp-wait')},9000);
  function tc(d,ok){
-  if(!ok||!d)return;got=true;
+  if(!ok||!d)return;got=true;D.classList.remove('tt-cmp-wait');
   if(d.gdprApplies===true&&d.eventStatus==='cmpuishown')D.classList.add('tt-cmp-open');
   else D.classList.remove('tt-cmp-open');
  }

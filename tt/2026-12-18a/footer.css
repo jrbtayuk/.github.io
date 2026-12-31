@@ -1301,7 +1301,7 @@ html.tte-on .tte-hs__a{display:inline-flex;align-items:center;min-height:40px;fo
 @media (max-width:640px){
 #tt-home #tt-feed{display:block!important}
 #tt-home #tt-feed .tt-fc{display:grid!important;grid-template-columns:112px minmax(0,1fr);column-gap:12px;align-items:start;padding:12px 0;margin:0;border-top:1px solid rgba(0,0,0,.12)}
-#tt-home #tt-feed .tt-fc>a:first-child{grid-column:1;grid-row:1 / span 3;display:block;margin:0}
+#tt-home #tt-feed .tt-fc>a:first-child{grid-column:1;grid-row:1 / span 3;display:block;float:none!important;width:100%!important;margin:0!important}
 #tt-home #tt-feed .tt-fc>a:first-child img{width:112px!important;height:76px!important;aspect-ratio:auto!important;object-fit:cover;display:block;margin:0}
 #tt-home #tt-feed .tt-fc>:not(a){grid-column:2;min-width:0}
 #tt-home #tt-feed .tt-fc h3{font-size:16px!important;line-height:1.25!important;margin:2px 0 4px!important}

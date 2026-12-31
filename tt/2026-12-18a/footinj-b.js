@@ -686,7 +686,7 @@ try{
 
 (function(){
  if(window.__ttCC)return;window.__ttCC=1;
- var HEAD='Help keep Taylor Tailored free',TEXT='With your permission we use optional cookies to see which articles and games readers value, and to support the links that help fund our journalism. Accept, reject or manage them below. You can change your choice at any time in Cookie Settings.';
+ var HEAD='Help keep Taylor Tailored free',TEXT='With your permission we use optional cookies to see which articles and games readers value, and to support the links that help fund our journalism. You can change your choice at any time using Cookie preferences at the foot of any page.';
  function apply(){
   var b=document.querySelector('section.gdpr-cookie-banner');if(!b||b.getAttribute('data-tt-copy'))return !!b;
   var ps=b.querySelectorAll('p'),p=null,i;for(i=0;i<ps.length;i++){if(ps[i].textContent.replace(/\s+/g,'').length>20){p=ps[i];break}}
@@ -702,3 +702,33 @@ try{
 
 }catch(e){try{console.error("[tt footinj-b] consent copy failed",e)}catch(_){}}
 /* ---- TT CONSENT COPY 2026-12-31 END ---- */
+/* ---- TT COOKIE PREFS LINK 2026-12-31 START. The footer "Cookie preferences" link (header injection, 10 Dec) cleared the Squarespace choices and then, when Journey's consent tool was present, returned without reloading: outside the UK and EU nothing visible happened, and in the UK only Journey's dialog came back while the Squarespace choices were silently wiped. This takes over the click: clear the Squarespace choices, reload so its banner is offered again, and after the reload reopen Journey's dialog for UK and EU visitors. Rollback: delete this block. ---- */
+try{
+
+(function(){
+ if(window.__ttCP)return;window.__ttCP=1;
+ document.addEventListener('click',function(e){
+  var l=e.target&&e.target.closest&&e.target.closest('#tt-cookie-prefs');if(!l)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  ['ss_performanceCookiesAllowed','ss_marketingCookiesAllowed'].forEach(function(n){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'});
+  try{sessionStorage.setItem('tt-reopen-consent','1')}catch(x){}
+  location.reload();
+ },true);
+ var flag=null;try{flag=sessionStorage.getItem('tt-reopen-consent');sessionStorage.removeItem('tt-reopen-consent')}catch(x){}
+ if(!flag)return;
+ var n=0,done=false;
+ (function w(){
+  if(done)return;
+  if(typeof window.__tcfapi==='function'){
+   try{window.__tcfapi('addEventListener',2,function(d,ok){
+    if(done||!ok||!d)return;
+    if(d.eventStatus==='tcloaded'){done=true;if(d.gdprApplies===true&&typeof window.__cmp==='function'){try{window.__cmp('showScreen')}catch(x){}}}
+    else if(d.eventStatus==='cmpuishown'||d.eventStatus==='useractioncomplete')done=true;
+   });return}catch(x){}
+  }
+  if(n++<40)setTimeout(w,500);
+ })();
+})();
+
+}catch(e){try{console.error("[tt footinj-b] cookie prefs link failed",e)}catch(_){}}
+/* ---- TT COOKIE PREFS LINK 2026-12-31 END ---- */

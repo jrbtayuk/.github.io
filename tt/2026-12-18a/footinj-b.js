@@ -658,3 +658,19 @@ try{
 
 }catch(e){try{console.error("[tt footinj-b] typeset hub failed",e)}catch(_){}}
 /* ---- TT TYPESET HUB 2026-12-31 END ---- */
+/* ---- TT CONSENT SEQUENCE 2026-12-31 START. UK and EU visitors were shown two consent requests at once: Journey's advertising consent dialog (IAB TCF) and the Squarespace cookie banner. This listens to the standard TCF events and adds html.tt-cmp-open while the advertising dialog is on screen; footinj-b.css hides the Squarespace banner for that time and shows it again once the visitor has answered. No choice is set, copied or removed by this block. Rollback: delete this block and the matching CSS rule. ---- */
+try{
+
+(function(){
+ if(window.__ttCS)return;window.__ttCS=1;
+ var D=document.documentElement,n=0,got=false;
+ function tc(d,ok){
+  if(!ok||!d)return;got=true;
+  if(d.gdprApplies===true&&d.eventStatus==='cmpuishown')D.classList.add('tt-cmp-open');
+  else D.classList.remove('tt-cmp-open');
+ }
+ (function w(){if(got)return;if(typeof window.__tcfapi==='function'){try{window.__tcfapi('addEventListener',2,tc)}catch(e){}}if(n++<45)setTimeout(w,n<12?500:1500)})();
+})();
+
+}catch(e){try{console.error("[tt footinj-b] consent sequence failed",e)}catch(_){}}
+/* ---- TT CONSENT SEQUENCE 2026-12-31 END ---- */

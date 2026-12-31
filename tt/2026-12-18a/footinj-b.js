@@ -255,7 +255,7 @@ try{
       var list = page.querySelector('ul'); if (list && !list.querySelector('a[href="'+game[1]+'"]')) { var li = document.createElement('li'), a=document.createElement('a'); a.href=game[1]; a.textContent=game[0]; li.appendChild(a); li.appendChild(document.createTextNode(' — '+game[2])); list.appendChild(li); }
     });
     var lead=page.querySelector('.ttg-lede'); if (lead) lead.textContent='Six free games to play each day. Choose a puzzle or try the daily news quiz.';
-    page.querySelectorAll('p').forEach(function(p){if(p.textContent.indexOf('Each game scores out of 5')===0) p.textContent=p.textContent.replace('Each game scores out of 5','Daily Mystery, Timeline, Fact or Fiction and World Explorer each score out of 5');});
+    page.querySelectorAll('p').forEach(function(p){if(p.textContent.indexOf('Each game scores out of 5')===0) p.textContent=p.textContent.replace('Each game scores out of 5','Daily Mystery, Timeline, Fact or Fiction, World Explorer and Typeset each score out of 5');});
     var date=page.querySelector('.ttgd-date'); if(date) date.textContent=date.textContent.replace(' for every game','');
   }
   update(); new MutationObserver(function(changes){if(changes.some(function(c){return Array.from(c.addedNodes).some(function(n){return n.nodeType===1 && (n.matches('.tte-r2,.tte-chip,.tte-dchip,.ttgd-grid') || n.querySelector('.tte-r2,.tte-dchip,.ttgd-grid'));});})) update();}).observe(document.body,{childList:true,subtree:true});
@@ -266,7 +266,7 @@ try{
 try{
 
 (function(){if(location.pathname.replace(/\/$/,'')!='/games')return;
-function setup(){var grid=document.querySelector('.ttgd-grid');if(!grid||grid.children.length<6)return false;var page=grid.closest('.ttg-page'),cards=Array.from(grid.children),next=cards.slice(0,4).find(function(c){var s=c.querySelector('.ttgd-go');return s&&!/result/i.test(s.textContent)} )||cards[4];var btn=page.querySelector('.tt-next');if(!btn){btn=document.createElement('a');btn.className='tt-next';page.querySelector('.ttg-lede').after(btn)}btn.href=next.href;btn.textContent='Play '+next.querySelector('h2').textContent+' →';var label=page.querySelector('.ttgd-sum>div:nth-child(2)>span');if(label)label.textContent='Scoring games played';var note=page.querySelector('.ttgd-note');if(note&&!note.closest('details')){var details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='How scores and streaks work';note.before(details);details.append(summary,note)}return true}
+function setup(){var grid=document.querySelector('.ttgd-grid');if(!grid||grid.children.length<6)return false;var page=grid.closest('.ttg-page'),cards=Array.from(grid.children),scored=cards.filter(function(c){return !!c.querySelector('.ttgd-s')}),next=scored.find(function(c){var s=c.querySelector('.ttgd-go');return s&&!/result/i.test(s.textContent)} )||cards[scored.length]||cards[0];var btn=page.querySelector('.tt-next');if(!btn){btn=document.createElement('a');btn.className='tt-next';page.querySelector('.ttg-lede').after(btn)}btn.href=next.href;btn.textContent='Play '+next.querySelector('h2').textContent+' →';var label=page.querySelector('.ttgd-sum>div:nth-child(2)>span');if(label)label.textContent='Scoring games played';var note=page.querySelector('.ttgd-note');if(note&&!note.closest('details')){var details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='How scores and streaks work';note.before(details);details.append(summary,note)}return true}
 function start(){if(!document.body)return;setup();new MutationObserver(function(changes){if(changes.some(function(c){return Array.from(c.addedNodes).some(function(n){return n.nodeType===1&&(n.matches('.ttgd-grid,.ttgd-card')||n.querySelector('.ttgd-grid'))})}))setup()}).observe(document.body,{childList:true,subtree:true})}start()})();
 
 }catch(e){try{console.error("[tt footinj-b] script 5 failed",e)}catch(_){}}
@@ -584,3 +584,30 @@ try{
 
 }catch(e){try{console.error("[tt footinj-b] consent banner lift failed",e)}catch(_){}}
 /* ---- TT CONSENT BANNER LIFT 2026-12-31 END ---- */
+/* ---- TT TYPESET NUDGE 2026-12-31 START. One slim link to the daily word game at the end of each article's text (before its Sources or Next Reads heading when it has one). Kill switch: ?ttty=0. Rollback: delete START to END. ---- */
+try{
+
+(function(){
+ if(window.__tttyN||window!==window.top||/[?&]ttty=0(&|$)/.test(location.search))return;window.__tttyN=1;
+ var path=location.pathname.replace(/\/$/,'')||'/';
+ if(!/^\/[^/]+\/[^/]+$/.test(path)||/^\/(games|config|api)\//.test(path))return;
+ function place(){
+  if(document.querySelector('.tt-typeset-nudge'))return true;
+  var root=document.querySelector('article.blog-item .sqs-html-content,article .blog-item-content .sqs-html-content');
+  if(!root)return false;
+  if((root.textContent||'').length<1200)return true;
+  var p=document.createElement('p');p.className='tt-typeset-nudge';
+  p.style.cssText='margin:28px 0;padding:14px 16px;background:#fbf8f1;border:1px solid #e2d9c4;border-left:4px solid #a8842f;border-radius:10px;font-size:16px;line-height:1.5';
+  var b=document.createElement('strong');b.textContent='Two-minute break? ';
+  var a=document.createElement('a');a.href='/games/typeset';a.textContent='Play today\u2019s Typeset, the six-letter daily word game \u2192';a.style.cssText='color:#06264a;font-weight:700;text-decoration:underline;text-underline-offset:3px';
+  a.addEventListener('click',function(){try{if(typeof window.gtag==='function')window.gtag('event','typeset_nudge_click',{page_location:location.href.split('#')[0]})}catch(e){}});
+  p.appendChild(b);p.appendChild(a);
+  var h=Array.from(root.querySelectorAll('h2,h3')).find(function(el){return /^\s*(sources|next reads?|read next|further reading|related reads?)\b/i.test(el.textContent)})||root.querySelector('.tt-sources,aside.tt-lc,aside.tt-bn-art');
+  if(h&&h.parentNode)h.parentNode.insertBefore(p,h);else root.appendChild(p);
+  return true;
+ }
+ var n=0;(function go(){try{if(place())return}catch(e){return}if(n++<20)setTimeout(go,500)})();
+})();
+
+}catch(e){try{console.error("[tt footinj-b] typeset nudge failed",e)}catch(_){}}
+/* ---- TT TYPESET NUDGE 2026-12-31 END ---- */

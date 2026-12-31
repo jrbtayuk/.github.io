@@ -611,3 +611,50 @@ try{
 
 }catch(e){try{console.error("[tt footinj-b] typeset nudge failed",e)}catch(_){}}
 /* ---- TT TYPESET NUDGE 2026-12-31 END ---- */
+/* ---- TT TYPESET HUB 2026-12-31 START. Adds Typeset as the fifth scoring game on /games (card, score out of 25, games played of 5, combined streak) by reading the same per-game day records the dashboard reads, plus ttty:v1; and adds a Typeset link to the homepage "Play a little longer" strip. Kill switch: ?tttyh=0. Rollback: delete START to END. ---- */
+try{
+
+(function(){
+ if(window.__tttyH||window!==window.top||/[?&]tttyh=0(&|$)/.test(location.search))return;window.__tttyH=1;
+ var path=location.pathname.replace(/\/+$/,'')||'/';
+ if(path!=='/games'&&path!=='/'&&path!=='/home')return;
+ function ld(k){try{var o=JSON.parse(localStorage.getItem(k));return o&&o.days?o.days:{}}catch(e){return{}}}
+ function today(){try{var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return p.year+'-'+p.month+'-'+p.day}catch(e){return new Date().toISOString().slice(0,10)}}
+ function dn(d){return Math.round(Date.parse(d+'T00:00:00Z')/864e5)}
+ function streak(days,t){var ks=Object.keys(days).filter(function(k){return days[k]&&days[k].done}).sort(),cur=0,max=0,run=0,prev=null;ks.forEach(function(k){run=prev!==null&&dn(k)-dn(prev)===1?run+1:1;if(run>max)max=run;prev=k});if(prev&&dn(t)-dn(prev)<=1)cur=run;return{cur:cur,max:max,n:ks.length}}
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+ function set(e,v){if(e&&e.textContent!==v)e.textContent=v}
+ function hub(){
+  var page=document.querySelector('.ttg-page'),grid=page&&page.querySelector('.ttgd-grid'),sum=page&&page.querySelectorAll('.ttgd-sum>div>b');
+  if(!grid||!sum||sum.length<3)return;
+  var t=today(),all={},score=0,played=0;
+  ['ttdm:v1','tttl:v1','ttff:v1','ttwe:v1','ttty:v1'].forEach(function(k){var d=ld(k);Object.keys(d).forEach(function(x){if(d[x]&&d[x].done)all[x]={done:1}});var r=d[t];if(r&&r.done){played++;score+=r.score||0}});
+  var st=streak(all,t);set(sum[0],score+'/25');set(sum[1],played+' of 5');set(sum[2],st.cur+(st.cur===1?' day':' days'));
+  [].forEach.call(page.querySelectorAll('p'),function(p){if(p.children.length===0&&p.textContent.indexOf('up to 20 points')>-1)p.textContent=p.textContent.replace('up to 20 points','up to 25 points').replace('Fact or Fiction and World Explorer each','Fact or Fiction, World Explorer and Typeset each')});
+  var days=ld('ttty:v1'),r=days[t],me=streak(days,t),card=grid.querySelector('a.ttgd-ty');
+  var status=r&&r.done?(r.win?'Completed':'Finished')+' \u00b7 '+(r.score||0)+'/5':r&&r.g&&r.g.length?'In progress':'Not played yet';
+  if(!card){
+   card=el('a','ttgd-card ttgd-c0 ttgd-ty');card.href='/games/typeset';
+   card.appendChild(el('span','ttgd-k','New \u00b7 Word game'));card.appendChild(el('h2','','Typeset'));card.appendChild(el('p','','Six letters. Seven proofs.'));
+   card.appendChild(el('p','ttgd-s',''));card.appendChild(el('p','ttgd-m',''));card.appendChild(el('span','ttgd-go',''));
+   grid.insertBefore(card,grid.children[4]||null);
+  }
+  if(r&&r.done)card.classList.add('done');
+  set(card.querySelector('.ttgd-s'),(r&&r.done?'\u2713 ':'')+status);
+  set(card.querySelector('.ttgd-m'),'Played '+me.n+' \u00b7 Streak '+me.cur+' \u00b7 Best '+me.max);
+  set(card.querySelector('.ttgd-go'),r&&r.done?'See today\u2019s result \u2192':'Play now \u2192');
+ }
+ function home(){
+  var box=document.querySelector('.te-extras');if(!box||box.querySelector('a[href$="/games/typeset"]'))return;
+  var ref=box.querySelector('a[href$="/games/daily-mystery"]');if(!ref)return;
+  var a=ref.cloneNode(false);a.href='/games/typeset';a.textContent='Typeset';
+  var unit=ref.parentNode===box?ref:(ref.parentNode.parentNode===box||ref.parentNode.children.length===1?ref.parentNode:ref);
+  if(unit===ref)ref.parentNode.insertBefore(a,ref);else{var w=unit.cloneNode(false);w.appendChild(a);unit.parentNode.insertBefore(w,unit)}
+ }
+ var q=0;function run(){q=0;try{path==='/games'?hub():home()}catch(e){}}
+ function boot(){run();new MutationObserver(function(){if(!q)q=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+}catch(e){try{console.error("[tt footinj-b] typeset hub failed",e)}catch(_){}}
+/* ---- TT TYPESET HUB 2026-12-31 END ---- */

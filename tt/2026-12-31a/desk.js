@@ -52,5 +52,6 @@ function mount(){
  if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(host,anchor.nextSibling);return true}
  var list=document.querySelector('.blog-list,.blog-basic-grid');if(list){var sec=list.closest('section')||list;sec.parentNode.insertBefore(host,sec);return true}
  return false}
-if(!mount()){var n=0,t=setInterval(function(){if(mount()||++n>20)clearInterval(t)},300)}
+function mountSoon(){var n=0,t=setInterval(function(){n++;if(document.querySelector('.tt-feature')||n>14){clearInterval(t);mount()}},300)}
+if(document.getElementById('ttd-root'))return;mountSoon();
 })();

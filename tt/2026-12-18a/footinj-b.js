@@ -665,9 +665,14 @@ try{
  if(window.__ttCS)return;window.__ttCS=1;
  var D=document.documentElement,n=0,got=false;
  /* 2026-12-31b: the Squarespace banner used to appear about a second before the advertising dialog and then vanish. It now waits (tt-cmp-wait) until the consent tool has reported, or 9 seconds at most. */
- D.classList.add('tt-cmp-wait');setTimeout(function(){D.classList.remove('tt-cmp-wait')},9000);
+ /* 2026-12-31c: the consent tool first reports "loading"; that is not an answer, so keep waiting. Wait 9s if the tool never starts, 25s if it has started but not reported. */
+ D.classList.add('tt-cmp-wait');
+ setTimeout(function(){if(typeof window.__tcfapi!=='function')D.classList.remove('tt-cmp-wait')},9000);
+ setTimeout(function(){D.classList.remove('tt-cmp-wait')},25000);
  function tc(d,ok){
-  if(!ok||!d)return;got=true;D.classList.remove('tt-cmp-wait');
+  if(!ok||!d)return;got=true;
+  if(d.eventStatus!=='cmpuishown'&&d.eventStatus!=='tcloaded'&&d.eventStatus!=='useractioncomplete')return;
+  D.classList.remove('tt-cmp-wait');
   if(d.gdprApplies===true&&d.eventStatus==='cmpuishown')D.classList.add('tt-cmp-open');
   else D.classList.remove('tt-cmp-open');
  }

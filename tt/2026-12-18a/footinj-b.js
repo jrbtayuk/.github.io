@@ -674,3 +674,24 @@ try{
 
 }catch(e){try{console.error("[tt footinj-b] consent sequence failed",e)}catch(_){}}
 /* ---- TT CONSENT SEQUENCE 2026-12-31 END ---- */
+/* ---- TT CONSENT COPY 2026-12-31 START. Sets the wording of the Squarespace cookie banner (analytics and affiliate-link cookies; advertising consent in the UK and EU is Journey's own dialog). The buttons and their behaviour are Squarespace's and are not touched. To change the wording edit TEXT below; for a permanent version paste the same text into Squarespace > Settings > Cookies & Visitor Data and delete this block. ---- */
+try{
+
+(function(){
+ if(window.__ttCC)return;window.__ttCC=1;
+ var HEAD='Help keep Taylor Tailored free',TEXT='With your permission we use optional cookies to see which articles and games readers value, and to support the links that help fund our journalism. Accept, reject or manage them below. You can change your choice at any time in Cookie Settings.';
+ function apply(){
+  var b=document.querySelector('section.gdpr-cookie-banner');if(!b||b.getAttribute('data-tt-copy'))return !!b;
+  var ps=b.querySelectorAll('p'),p=null,i;for(i=0;i<ps.length;i++){if(ps[i].textContent.replace(/\s+/g,'').length>20){p=ps[i];break}}
+  if(!p)return false;
+  var s=document.createElement('strong');s.textContent=HEAD;p.textContent=TEXT;p.insertBefore(s,p.firstChild);
+  b.setAttribute('data-tt-copy','1');return true;
+ }
+ if(apply())return;
+ var mo=new MutationObserver(function(){if(apply())mo.disconnect()});
+ mo.observe(document.body,{childList:true,subtree:true});
+ setTimeout(function(){mo.disconnect()},30000);
+})();
+
+}catch(e){try{console.error("[tt footinj-b] consent copy failed",e)}catch(_){}}
+/* ---- TT CONSENT COPY 2026-12-31 END ---- */

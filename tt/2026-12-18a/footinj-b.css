@@ -83,4 +83,20 @@ html.tt-cmp-open section.gdpr-cookie-banner{visibility:hidden !important;pointer
 #tt-gp-nav6 :focus-visible,.tt-gp-jump6:focus-visible{outline:3px solid #b5791c;outline-offset:-3px}
 html:has(#tt-gp-nav6[open]){overflow:hidden}
 a.tt-gp-jump6{background:#eef6f3;color:#005f59!important;border-left:3px solid #ad823d;font:600 17px/1.5 Arial,sans-serif!important;letter-spacing:normal;text-transform:none;display:block;margin:16px 0;padding:14px 16px;text-decoration:underline!important;text-underline-offset:4px}
-
+/* ---- TT CONSENT DESIGN 2026-12-31 START. Squarespace cookie banner: readable text (it rendered at 1-7px), Accept all and Reject all identical in size, colour and weight, 48px touch targets, brand styling. Rollback: delete this block. ---- */
+section.gdpr-cookie-banner.full-styling{display:flex !important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding:16px 24px !important;box-sizing:border-box;background:#fff !important;border-top:3px solid #002d61;box-shadow:0 -6px 24px rgba(10,14,26,.12);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+section.gdpr-cookie-banner.full-styling p{margin:0 !important;font-size:14px !important;line-height:1.5 !important;color:#1f2328 !important;letter-spacing:0 !important;white-space:normal !important}
+section.gdpr-cookie-banner.full-styling p:empty{display:none !important}
+section.gdpr-cookie-banner.full-styling>p{flex:1 1 440px;max-width:74ch}
+section.gdpr-cookie-banner.full-styling p strong{display:block;margin:0 0 2px;font-size:17px;line-height:1.3;font-weight:700;color:#002d61}
+section.gdpr-cookie-banner.full-styling .button-group{display:grid !important;grid-template-columns:1fr 1fr;gap:6px 10px;flex:0 1 360px;margin:0 !important;padding:0 !important;width:auto}
+section.gdpr-cookie-banner.full-styling .button-group button{display:flex !important;align-items:center;justify-content:center;width:100% !important;min-width:0 !important;max-width:none !important;height:48px !important;min-height:48px !important;margin:0 !important;padding:0 14px !important;box-sizing:border-box !important;font-size:15px !important;line-height:1 !important;font-weight:600 !important;letter-spacing:0 !important;text-transform:none !important;border-radius:999px !important;cursor:pointer}
+section.gdpr-cookie-banner.full-styling .button-group button.accept,section.gdpr-cookie-banner.full-styling .button-group button.decline{background:#002d61 !important;color:#fff !important;border:2px solid #002d61 !important}
+section.gdpr-cookie-banner.full-styling .button-group button.decline{order:1}
+section.gdpr-cookie-banner.full-styling .button-group button.accept{order:2}
+section.gdpr-cookie-banner.full-styling .button-group button.manage{order:3;grid-column:1/-1;background:transparent !important;color:#002d61 !important;border:0 !important;text-decoration:underline !important;text-underline-offset:3px}
+section.gdpr-cookie-banner.full-styling .button-group button span{color:inherit !important;font:inherit !important}
+section.gdpr-cookie-banner.full-styling .button-group button:focus-visible{outline:3px solid #c9a24a !important;outline-offset:2px}
+@media (hover:hover){section.gdpr-cookie-banner.full-styling .button-group button.accept:hover,section.gdpr-cookie-banner.full-styling .button-group button.decline:hover{background:#0a3f80 !important;border-color:#0a3f80 !important}}
+@media (max-width:767px){section.gdpr-cookie-banner.full-styling{padding:14px 16px !important;gap:10px}section.gdpr-cookie-banner.full-styling>p{flex-basis:100%}section.gdpr-cookie-banner.full-styling p{font-size:13px !important;line-height:1.45 !important}section.gdpr-cookie-banner.full-styling p strong{font-size:16px}section.gdpr-cookie-banner.full-styling .button-group{flex:1 1 100%;width:100% !important;max-width:none !important}section.gdpr-cookie-banner.full-styling .button-group button.manage{height:40px !important;min-height:40px !important}}
+/* ---- TT CONSENT DESIGN 2026-12-31 END ---- */

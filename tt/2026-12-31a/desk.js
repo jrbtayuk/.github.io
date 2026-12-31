@@ -14,12 +14,22 @@ var DESKS={
  'book-summary':['Books','#6b3f1d'],'film-summaries':['Film & TV','#9a1b4b'],'celebrity':['Celebrity','#a21caf']};
 var path=location.pathname.replace(/^\/|\/$/g,'');
 if(!DESKS[path]||location.search.indexOf('offset=')>-1&&0)return;
-var data;try{data=JSON.parse(document.getElementById('tta-data').textContent)}catch(e){return}
+var data=null;try{data=JSON.parse(document.getElementById('tta-data').textContent)}catch(e){}
+if(data)run(data);else fallback();
+function fallback(){
+ var ck='ttd-'+path,c;try{c=JSON.parse(sessionStorage.getItem(ck)||'null')}catch(e){}
+ if(c&&Date.now()-c.t<36e5)return run(c.d);
+ var acc=[],url='/'+path+'?format=json',n=0;
+ (function next(){fetch(url,{credentials:'same-origin'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(j){
+  (j.items||[]).forEach(function(i){if(i.assetUrl&&i.title)acc.push([i.urlId,i.title,i.assetUrl,Number(i.addedOn).toString(36),'',(i.tags||[]).join('|')])});
+  var pg=j.pagination;if(++n<3&&pg&&pg.nextPageUrl){url=pg.nextPageUrl.split('?')[0]+'?format=json&offset='+pg.nextPageOffset;setTimeout(next,450)}else{var d={cfg:{base:'/'+path},img:'',items:acc};try{sessionStorage.setItem(ck,JSON.stringify({t:Date.now(),d:d}))}catch(e){}run(d)}
+ }).catch(function(){if(acc.length>11)run({cfg:{base:'/'+path},img:'',items:acc})})})()}
+function run(data){
 var items=data.items||[];if(items.length<12)return;
 var base=data.cfg.base,img=data.img,now=Date.now(),DAY=864e5;
 function ts(it){return parseInt(it[3],36)}
 function href(it){return base+'/'+it[0]}
-function pic(it){return it[2]?img+it[2]+'?format=750w':''}
+function pic(it){return it[2]?(it[2].indexOf('http')===0?it[2]:img+it[2])+'?format=750w':''}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var used={};document.querySelectorAll('.tt-feature a[href], .tt-lead a[href]').forEach(function(a){used[a.getAttribute('href').replace(/[?#].*$/,'')]=1});
 var EVER=/\b(explained|how|why|what|history|ending|truth|guide|science of|story of|who|inside)\b/i;
@@ -54,4 +64,5 @@ function mount(){
  return false}
 function mountSoon(){var n=0,t=setInterval(function(){n++;if(document.querySelector('.tt-feature')||n>14){clearInterval(t);mount()}},300)}
 if(document.getElementById('ttd-root'))return;mountSoon();
+}
 })();

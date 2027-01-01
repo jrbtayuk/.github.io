@@ -31,7 +31,7 @@ function ts(it){return parseInt(it[3],36)}
 function href(it){return base+'/'+it[0]}
 function pic(it){return it[2]?(it[2].indexOf('http')===0?it[2]:img+it[2])+'?format=750w':''}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var used={};document.querySelectorAll('.tt-feature a[href], .tt-lead a[href]').forEach(function(a){used[a.getAttribute('href').replace(/[?#].*$/,'')]=1});
+var used={};
 var EVER=/\b(explained|how|why|what|history|ending|truth|guide|science of|story of|who|inside)\b/i;
 function score(it){var a=(now-ts(it))/DAY,s=0,t=it[1]||'';
  if(it[2])s+=2;if(EVER.test(t))s+=3;
@@ -47,22 +47,27 @@ function pick(n,filter,pool){var out=[];
  // daily rotation inside the strongest candidates so the block stays fresh
  var k=c.length;for(var j=0;j<n&&k;j++){var idx=(day+j*7)%c.length;var it=c.splice(idx,1)[0];if(!it)break;out.push(it);used[href(it)]=1;k--}
  return out.slice(0,n)}
-var picks=pick(4,function(i){var a=(now-ts(i))/DAY;return a>=3});
-var arch=pick(4,function(i){return(now-ts(i))/DAY>=45});
-if(picks.length<4)return;
+var picks,arch,html;
+function build(){
+ used={};document.querySelectorAll('.tt-feature a[href], .tt-lead a[href]').forEach(function(a){used[a.getAttribute('href').replace(/[?#].*$/,'')]=1});
+picks=pick(4,function(i){var a=(now-ts(i))/DAY;return a>=3});
+arch=pick(4,function(i){return(now-ts(i))/DAY>=45});
+if(picks.length<4)return false;
 function card(it,big,kick){return '<a class="ttd__card'+(big?' ttd__card--big':'')+'" href="'+esc(href(it))+'"><img class="ttd__img" loading="lazy" decoding="async" width="750" height="'+(big?516:469)+'" src="'+esc(pic(it))+'" alt=""><p class="ttd__k">'+esc(kick)+'</p><h3 class="ttd__t">'+esc(it[1])+'</h3><p class="ttd__m">'+new Date(ts(it)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</p></a>'}
 var d=DESKS[path];
-var html='<section class="ttd" style="--ttd-accent:'+d[1]+'" aria-labelledby="ttd-h1"><div class="ttd__wrap"><div class="ttd__head"><h2 class="ttd__h" id="ttd-h1">Editor\u2019s picks</h2><span class="ttd__note">Chosen for lasting value, not just date</span></div><div class="ttd__grid">'+
+html='<section class="ttd" style="--ttd-accent:'+d[1]+'" aria-labelledby="ttd-h1"><div class="ttd__wrap"><div class="ttd__head"><h2 class="ttd__h" id="ttd-h1">Editor\u2019s picks</h2><span class="ttd__note">Chosen for lasting value, not just date</span></div><div class="ttd__grid">'+
  picks.map(function(p,i){return card(p,i===0,d[0])}).slice(0,3).join('')+'</div></div></section>';
 if(arch.length>=3)html+='<section class="ttd ttd--arch" style="--ttd-accent:'+d[1]+'" aria-labelledby="ttd-h2"><div class="ttd__wrap"><div class="ttd__head"><h2 class="ttd__h" id="ttd-h2">From the archive</h2><span class="ttd__note">Older reporting, still worth reading</span></div><div class="ttd__grid">'+arch.map(function(p){return card(p,0,d[0])}).join('')+'</div></div></section>';
 var others=Object.keys(DESKS).filter(function(k){return k!==path}).sort(function(a,b){return (a.charCodeAt(0)+now/DAY|0)%7-(b.charCodeAt(0)+now/DAY|0)%7}).slice(0,8);
 html+='<section class="ttd" style="--ttd-accent:'+d[1]+'" aria-labelledby="ttd-h3"><div class="ttd__wrap"><div class="ttd__head"><h2 class="ttd__h" id="ttd-h3">Continue exploring</h2></div><div class="ttd__more">'+others.map(function(k){return '<a class="ttd__chip" href="/'+k+'">'+esc(DESKS[k][0])+'<span aria-hidden="true">\u2192</span></a>'}).join('')+'</div></div></section>';
+return true}
 function mount(){
+ if(!build())return false;
  var anchor=document.querySelector('.tt-feature');var host=document.createElement('div');host.id='ttd-root';host.innerHTML=html;
  if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(host,anchor.nextSibling);return true}
  var list=document.querySelector('.blog-list,.blog-basic-grid');if(list){var sec=list.closest('section')||list;sec.parentNode.insertBefore(host,sec);return true}
  return false}
-function mountSoon(){var n=0,t=setInterval(function(){n++;if(document.querySelector('.tt-feature')||n>14){clearInterval(t);mount()}},300)}
+function mountSoon(){var n=0,t=setInterval(function(){n++;if((document.querySelector('.tt-feature a[href], .tt-lead a[href]')&&n>2)||n>14){clearInterval(t);mount()}},300)}
 if(document.getElementById('ttd-root'))return;mountSoon();
 }
 })();

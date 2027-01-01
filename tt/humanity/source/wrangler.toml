@@ -1,0 +1,13 @@
+name = "tt-humanity"
+main = "dist/worker/preview.js"
+compatibility_date = "2026-08-01"
+no_bundle = true
+[vars]
+ORIGINS = "https://www.taylortailored.co.uk,https://taylortailored.co.uk"
+PREVIEW = "1"
+[[d1_databases]]
+binding = "DB"
+database_name = "tt-humanity"
+database_id = "REPLACE_WITH_DATABASE_ID"
+[triggers]
+crons = ["17 3 * * *"]

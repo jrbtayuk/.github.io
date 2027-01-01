@@ -1,0 +1,206 @@
+{
+ "/humanity": {
+  "title": "Humanity: How Human Are You? Free Daily Games",
+  "desc": "Three free daily games about being human. Match instincts with a friend, test your inner clock and see how everyone else votes. No sign-up.",
+  "file": "hub.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/hub.png"
+ },
+ "/humanity/same-brain": {
+  "title": "Same Brain: Do You and a Friend Think Alike?",
+  "desc": "Pick a cinema seat, a beach towel spot and a meeting point without telling your friend. Send one link and see how closely your instincts match.",
+  "file": "same.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/same.png"
+ },
+ "/humanity/beat-humanity": {
+  "title": "Beat Humanity: Can You Stop the Clock at Ten Seconds?",
+  "desc": "Five quick tests of timing, reaction, aim, memory and estimation. One ranked attempt a day, compared with everyone who plays.",
+  "file": "beat.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/beat.png"
+ },
+ "/humanity/experiments": {
+  "title": "The Human Experiment: One Question, Everyone Votes",
+  "desc": "One anonymous question every day. Pick your seat, your queue or your odds, then see how everyone else chose.",
+  "file": "exp.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/flight-seat": {
+  "title": "Where would you sit? The Human Experiment",
+  "desc": "It’s an eight-hour flight. Every seat is free. Pick one. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/flight-seat.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/certain-or-chance": {
+  "title": "Certain 100 or a chance of 250? The Human Experiment",
+  "desc": "Take 100 coins now, or flip a fair coin for 250 or nothing. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/certain-or-chance.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/meeting-place": {
+  "title": "You’ve lost a friend here. Where do you wait? The Human Experiment",
+  "desc": "No phones. Your friend is thinking about the same thing. Pick a spot in the square. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/meeting-place.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/dot-jar": {
+  "title": "How many dots are in the picture? The Human Experiment",
+  "desc": "Look for as long as you like, but don’t count. Give your best guess. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/dot-jar.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/hour-or-money": {
+  "title": "An extra hour a day, or 10% more money? The Human Experiment",
+  "desc": "You can have one, permanently. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/hour-or-money.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/empty-carriage": {
+  "title": "An empty carriage. Which seat? The Human Experiment",
+  "desc": "You’re the first to board. The train will fill up later. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/empty-carriage.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/pack-first": {
+  "title": "What goes in the bag first? The Human Experiment",
+  "desc": "You’re leaving in ten minutes. Put these in order. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/pack-first.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/shop-queue": {
+  "title": "Which queue do you join? The Human Experiment",
+  "desc": "All three start moving now. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/shop-queue.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/first-noticed": {
+  "title": "What did you notice first? The Human Experiment",
+  "desc": "Tap the first thing that caught your eye. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/first-noticed.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/one-to-ten": {
+  "title": "Pick a number from 1 to 10. The Human Experiment",
+  "desc": "Don’t think about it for long. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/one-to-ten.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/last-slice": {
+  "title": "One slice is left. What do you do? The Human Experiment",
+  "desc": "Four friends, one table, nobody has said anything. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/last-slice.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/beach-towel": {
+  "title": "Where does your towel go? The Human Experiment",
+  "desc": "The beach is empty and you’re staying all day. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/beach-towel.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/landscape": {
+  "title": "Which view would you wake up to? The Human Experiment",
+  "desc": "One view, every morning for a year. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/landscape.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/lift-spot": {
+  "title": "Empty lift. Where do you stand? The Human Experiment",
+  "desc": "You’re alone for now. The doors are at the front. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/lift-spot.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/coffee-wait": {
+  "title": "How many minutes would you queue for great coffee? The Human Experiment",
+  "desc": "It’s the best in town. You aren’t in a rush. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/coffee-wait.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/identical-paths": {
+  "title": "Two identical paths. Left or right? The Human Experiment",
+  "desc": "Both look the same and both lead home. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/identical-paths.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/morning-order": {
+  "title": "What comes first in the morning? The Human Experiment",
+  "desc": "Put these in the order you really do them. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/morning-order.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/cinema-alone": {
+  "title": "Going alone. Which seat? The Human Experiment",
+  "desc": "The film is new and the cinema is empty. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/cinema-alone.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/certain-loss": {
+  "title": "Lose 100 for certain, or risk losing 220? The Human Experiment",
+  "desc": "Pay 100 coins now, or flip a fair coin: lose 220 or nothing. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/certain-loss.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/picnic-spot": {
+  "title": "Where do you put the picnic? The Human Experiment",
+  "desc": "Warm day, light wind, four people. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/picnic-spot.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/phone-charge": {
+  "title": "At what percentage do you plug in your phone? The Human Experiment",
+  "desc": "On a normal day at home. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/phone-charge.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/past-or-future": {
+  "title": "100 years back, or 100 years ahead? The Human Experiment",
+  "desc": "One day, and you come home safely. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/past-or-future.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/umbrella": {
+  "title": "40% chance of rain. Take an umbrella? The Human Experiment",
+  "desc": "You’re out all day on foot. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/umbrella.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/camp-spot": {
+  "title": "Where do you set up camp? The Human Experiment",
+  "desc": "You’re on the island for three nights with a tent and a torch. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/camp-spot.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/weekend-order": {
+  "title": "A free weekend. What comes first? The Human Experiment",
+  "desc": "Put these in your real order. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/weekend-order.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/one-power": {
+  "title": "Pick one power. The Human Experiment",
+  "desc": "It works for ten minutes a day. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/one-power.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/dot-crowd": {
+  "title": "How many dots this time? The Human Experiment",
+  "desc": "Don’t count. Give your best guess. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/dot-crowd.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/know-ending": {
+  "title": "Would you want to know the ending first? The Human Experiment",
+  "desc": "A book you’ve been looking forward to. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/know-ending.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/arrival-time": {
+  "title": "Dinner at a friend’s at 7. When do you arrive? The Human Experiment",
+  "desc": "They said ‘about seven’. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/arrival-time.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ },
+ "/humanity/experiments/coin-call": {
+  "title": "Call it: heads or tails? The Human Experiment",
+  "desc": "The coin is fair. Pick a side. Vote anonymously, then see how everyone else answered.",
+  "file": "archive/coin-call.html",
+  "og": "https://jrbtayuk.github.io/.github.io/tt/humanity/1/og/exp.png"
+ }
+}

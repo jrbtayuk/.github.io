@@ -16,19 +16,21 @@ The written guide under each board uses the same container classes as your artic
 
 The sidebar ad needs `.tt-rail__in`, which Humanity pages don't have. Expect in-content plus the bottom adhesion ad.
 
-## Verification matrix
-A loaded script is not proof of an ad. Nothing below is marked verified without a rendered creative.
+## Verification matrix: 1 January 2027, 20:30-20:50 UK time
+James's own Chrome on Windows, UK, one load per page and one slow scroll, no clicks. (Beat Humanity was loaded a second time during a failed attempt to narrow the window.) Consent: GDPR applies, all 11 purposes accepted, 247 vendors. Wrapper count 1 on every page.
 
-| Page | Phone 390, consent given | Desktop 1440, consent given | Consent declined | Ad blocker |
+| Page | Desktop: in the text | Desktop: bottom bar | Overlap with the board | Phone |
 |---|---|---|---|---|
-| `/humanity` | UNVERIFIED: not live | UNVERIFIED: not live | UNVERIFIED | Plays normally (ad hosts blocked in the live shell) |
-| `/humanity/same-brain` | UNVERIFIED: not live | UNVERIFIED: not live | UNVERIFIED | Plays normally |
-| `/humanity/beat-humanity` | UNVERIFIED: not live | UNVERIFIED: not live | UNVERIFIED | Plays normally |
-| `/humanity/experiments` | UNVERIFIED: not live | UNVERIFIED: not live | UNVERIFIED | Plays normally |
+| `/humanity` | Rendered, in a 728x350 box after the fourth section | Rendered, 728x94 | None | UNVERIFIED |
+| `/humanity/same-brain` | Rendered, 300x257 | Rendered, 728x94 | None | UNVERIFIED |
+| `/humanity/beat-humanity` | Rendered, 300x257 | Rendered, 728x94 | None | UNVERIFIED |
+| `/humanity/experiments` | Rendered, 300x257 | Rendered, 728x94 | None | UNVERIFIED |
 
-Journey only serves on the approved domain, so the preview address cannot show ads.
+**Every creative seen was a Mediavine house ad** ("Earn more from every page view", "See what your traffic could earn"). That proves placement and rendering. It does not prove paid demand or revenue. Check impressions and earnings by URL in the Journey dashboard after a few days of real visitors.
 
-## To complete it after release
+Still unverified: phones, consent declined, and dashboard impressions. With ad hosts blocked, all pages play normally on the live site.
+
+## To complete the phone rows
 For each page and size: clean browser, accept advertising consent, scroll slowly once to the end. Record date, URL, size, wrapper count, ad request, creative or no-fill, rendered size, any overlap and a screenshot. Repeat with consent declined. Don't click ads and don't reload repeatedly.
 
 If no in-content ad appears but the bottom ad does: confirm `document.querySelectorAll('.blog-item-content .sqs-html-content').length` is 1, wait 24 hours for Journey to crawl the page, then ask Journey support to recrawl the URL. If nothing appears at all, check page-level exclusions in the Journey dashboard.

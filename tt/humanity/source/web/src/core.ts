@@ -107,7 +107,13 @@ export const once = (k: string, name: string, p?: Record<string, string | number
 type Exp = 'same' | 'beat' | 'exp';
 /** Which of the three experiences this browser has finished today. Local only. */
 export const doneToday = (): Exp[] => { const v = store.get<{ d: string; k: Exp[] }>('done', { d: '', k: [] }); return v.d === day() ? v.k : []; };
-export const markDone = (k: Exp) => { const v = doneToday(); if (!v.includes(k)) store.set('done', { d: day(), k: [...v, k] }); };
+export const markDone = (k: Exp) => { const v = doneToday(); if (!v.includes(k)) store.set('done', { d: day(), k: [...v, k] }); const w = store.get<string[]>('days', []); if (!w.includes(day())) store.set('days', [...w, day()].slice(-30)); };
+/** Today's headline results, for the hub's day card. Kept in this browser only. */
+export type DayCard = { d: string; same?: number; beat?: Record<string, number>; exp?: string };
+export const dayCard = (): DayCard => { const v = store.get<DayCard>('card', { d: '' }); return v.d === day() ? v : { d: day() }; };
+export const saveCard = (p: Partial<DayCard>) => store.set('card', { ...dayCard(), ...p });
+/** A short buzz on phones that allow it. Skipped when reduced motion is on. */
+export const buzz = (ms = 15) => { try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) navigator.vibrate?.(ms); } catch { /* unsupported */ } };
 /** Side panel after a result: the next experience not yet done today. */
 export function nextSide(cur: Exp) {
   const order: Exp[] = ['same', 'beat', 'exp'], rest = [...order.slice(order.indexOf(cur) + 1), ...order.slice(0, order.indexOf(cur))], n = doneToday(), to = rest.find((k) => !n.includes(k)) || rest[0];

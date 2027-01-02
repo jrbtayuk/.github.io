@@ -263,7 +263,16 @@
   "earlyP": "Votos hasta ahora: {n}. Los porcentajes empiezan con 20.",
   "nextIn": "Próxima pregunta en {h} h {m} min",
   "prev": "Pregunta anterior: {q}",
-  "challenge": "Retar a un amigo"
+  "challenge": "Retar a un amigo",
+  "dayH": "Tu día hasta ahora",
+  "dayFull": "Tu tarjeta de Humanity",
+  "dayShare": "Humanity {d}",
+  "wk": "Últimos siete días",
+  "played": "jugado",
+  "missed": "sin jugar",
+  "yest": "Ayer lo más elegido fue {x} ({n}%)",
+  "shareDay": "Comparte tu día",
+  "testsN": "{n} de 5 pruebas hechas hoy"
  },
  "scene": {
   "cinema": {

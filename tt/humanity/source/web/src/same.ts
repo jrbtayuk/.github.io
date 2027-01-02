@@ -1,6 +1,6 @@
 import { sceneById, SETS } from '../../shared/content';
 import { Choice, matchScore } from '../../shared/scoring';
-import { alt, ApiError, board, busy, call, cta, date, err, errText, h, hasSession, lab, link, markDone, nextSide, note, num, once, paint, s, say, side, store, streak, t, track } from './core';
+import { alt, ApiError, board, busy, call, cta, date, err, errText, h, hasSession, lab, link, markDone, nextSide, note, num, saveCard, buzz, once, paint, s, say, side, store, streak, t, track } from './core';
 import { choiceName, compareScene, pickScene } from './scene';
 import { copy, shareBox } from './share';
 type Draft = { set: string; mode: 'remote' | 'local' | 'guest'; picks: Choice[]; cid: string; id?: string; first?: Choice[]; rounds?: string[]; at: number };
@@ -17,7 +17,7 @@ function play(d: Draft) {
   stop(); const list = ids(d), n = d.picks.length, c = sceneById(list[n])!; let v: Choice | null = null; aside(d); save(d);
   const go = cta(t(c.kind === 'grid' ? 'lockSeat' : 'lock'), () => {
     if (!v) { say(t(c.kind === 'point' ? 'pickSpot' : 'pickOne')); return; } if (!n) track('start', { hm_mode: d.mode, hm_rounds: list.length });
-    d.picks.push(v); save(d); track('round_complete', { hm_round: n + 1 }); d.picks.length < list.length ? play(d) : finish(d);
+    buzz(); d.picks.push(v); save(d); track('round_complete', { hm_round: n + 1 }); d.picks.length < list.length ? play(d) : finish(d);
   }, { 'aria-disabled': 'true' });
   const who = d.mode === 'local' ? ' · ' + t(d.first ? 'p2' : 'p1') : '';
   paint([lab(`${s(`scene.${c.id}.k`)} / ${t('round', { a: n + 1, b: list.length })}${who}`), h('h2', {}, s(`scene.${c.id}.q`)), pickScene(c, (x) => { v = x; go.removeAttribute('aria-disabled'); }), go], n > 0 || !!d.first || d.mode === 'guest');
@@ -61,7 +61,7 @@ function poll(m: any, status: HTMLElement, n: number, now = false) {
   }; if (now) run(); else timer = window.setTimeout(run, Math.min(60000, 12000 * 1.25 ** n));
 }
 function result(m: any, set: string, id?: string) {
-  const r = m.result, k = r.total, L = m.rounds.length; streak(); markDone('same'); once('reveal' + (id || ''), 'reveal', { hm_score_band: Math.floor(k / 10) * 10 });
+  const r = m.result, k = r.total, L = m.rounds.length; streak(); markDone('same'); saveCard({ same: k }); once('reveal' + (id || ''), 'reveal', { hm_score_band: Math.floor(k / 10) * 10 });
   const rows = m.rounds.map((x: string, i: number) => { const c = sceneById(x)!; return h('li', { style: 'display:grid;gap:10px;justify-items:center;width:100%' }, h('h3', {}, s(`scene.${x}.k`)), compareScene(c, m.mine[i], m.theirs[i]), note(t('roundRes', { s: num(r.rounds[i].score), a: choiceName(c, m.mine[i]), b: choiceName(c, m.theirs[i]) }))); });
   const other = set === 'b' ? 'a' : 'b', out = h('div', { class: 'hm-full' });
   paint([lab(t('resK')), h('h2', { class: 'hm-big' }, t('resH', { n: num(k) })), h('p', {}, h('strong', {}, t(k === 100 ? 'resAll' : k >= 70 ? 'resHigh' : k >= 40 ? 'resMid' : 'resLow')), ' ' + t('exact', { n: num(r.exact), m: num(L) })),

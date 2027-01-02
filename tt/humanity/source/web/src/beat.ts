@@ -1,5 +1,5 @@
 import { dotCounts, reactionDelays, scoreRun, sequence, shapes, TestId, TEST_IDS, TESTS } from '../../shared/scoring';
-import { $, alt, ApiError, busy, call, cta, date, day, err, h, hasSession, lab, link, loc, markDone, nextSide, note, num, paint, press, say, side, store, streak, t, time, track } from './core';
+import { $, alt, ApiError, busy, call, cta, date, day, err, h, hasSession, lab, link, loc, markDone, nextSide, note, num, buzz, dayCard, saveCard, paint, press, say, side, store, streak, t, time, track } from './core';
 import { dotsSvg } from './art';
 import { pointPicker } from './scene';
 import { shareBox } from './share';
@@ -8,11 +8,11 @@ type Run = { test: TestId; seed: string; ranked: boolean; id?: string; issue?: P
 const HOME = '/humanity/beat-humanity', two = (n: number) => new Intl.NumberFormat(loc(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
 /** Our own bands, fixed per test. They describe a score, not a person. */
 const BANDS: Record<TestId, number[]> = { time: [50, 200, 600], reaction: [210, 270, 350], spatial: [1, 2.5, 5], sequence: [9, 7, 5], estimate: [5, 12, 25] };
-const band = (id: TestId, v: number) => { const i = BANDS[id].findIndex((b) => (TESTS[id].lower ? v <= b : v >= b)); return i < 0 ? 3 : i; };
+export const band = (id: TestId, v: number) => { const i = BANDS[id].findIndex((b) => (TESTS[id].lower ? v <= b : v >= b)); return i < 0 ? 3 : i; };
 let target: { test: TestId; score: number } | null = null;
 const versus = (id: TestId, v: number) => { if (!target || target.test !== id) return null; const d = TESTS[id].lower ? target.score - v : v - target.score; return h('p', { class: 'hm-vs' }, h('strong', {}, t(d > 0 ? 'tWin' : d < 0 ? 'tLose' : 'tTie', { s: S(id, target.score) }))); };
 let cur: TestId = 'time', run: Run | null = null, assist = store.get('bh:assist', false);
-const S = (id: TestId, v: number) => t('unit_' + id, { n: num(v, 1) });
+export const S = (id: TestId, v: number) => t('unit_' + id, { n: num(v, 1) });
 const rnd = () => 'p' + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
 const best = (id: TestId) => store.get<number | null>('bh:pb:' + id, null);
 const K = (n = '') => lab(`0${TEST_IDS.indexOf(cur) + 1} / ${t('t_' + cur)}${n ? ' · ' + n : ''}`);
@@ -36,12 +36,12 @@ function info() {
   const extra: Node[] = []; if (cur === 'reaction' || cur === 'sequence') { const b = alt(t('assist'), () => { assist = !assist; store.set('bh:assist', assist); b.setAttribute('aria-pressed', String(assist)); if (assist) tone(); }, { 'aria-pressed': String(assist) }); extra.push(b, note(t('assistNote'))); } else if (cur !== 'time') extra.push(note(t('visualOnly')));
   side(`0${TEST_IDS.indexOf(cur) + 1} / ${t('t_' + cur)}`, t('h_' + cur), [t('p_' + cur), t('x_' + cur)], ...extra);
 }
-function tabs() { $('hm-more').replaceChildren(h('h2', {}, t('five')), h('ul', { class: 'hm-tiles' }, ...TEST_IDS.map((id) => h('li', {}, h('button', { type: 'button', class: 'hm-tile', 'aria-current': String(id === cur), onclick: () => { select(id); track('card_select', { hm_test: id }); } }, h('b', {}, t('t_' + id)), h('span', {}, best(id) != null ? t('pb', { x: S(id, best(id)!) }) : t('h_' + id))))))); }
+function tabs() { $('hm-more').replaceChildren(h('h2', {}, t('five')), h('p', { class: 'hm-note', style: 'margin:-6px 0 12px' }, t('testsN', { n: num(Object.keys(dayCard().beat || {}).length) })), h('ul', { class: 'hm-tiles' }, ...TEST_IDS.map((id) => h('li', {}, h('button', { type: 'button', class: 'hm-tile', 'aria-current': String(id === cur), onclick: () => { select(id); track('card_select', { hm_test: id }); } }, h('b', {}, (dayCard().beat?.[id] != null ? '✓ ' : '') + t('t_' + id)), h('span', {}, dayCard().beat?.[id] != null ? t('todayTag') + ': ' + S(id, dayCard().beat![id]) : best(id) != null ? t('pb', { x: S(id, best(id)!) }) : t('h_' + id))))))); }
 export function select(id: TestId) {
   if (run) end(run); cur = id; const u = new URL(location.href); id === 'time' ? u.searchParams.delete('t') : u.searchParams.set('t', id); if (target && target.test !== id) { target = null; u.searchParams.delete('beat'); } history.replaceState(null, '', u); info(); tabs();
   const done = store.get<any>('bh:done:' + id, null);
   if (done?.edition === day()) return finished(id, done.score, done, true);
-  intro(); if (hasSession()) call('POST', '/attempts/state', { test: id }).then((x) => { if (cur !== id || run) return; if (x.done) { store.set('bh:done:' + id, x); finished(id, x.score, x, true); } }).catch(() => {});
+  intro(); if (hasSession()) call('POST', '/attempts/state', { test: id }).then((x) => { if (cur !== id || run) return; if (x.done) { store.set('bh:done:' + id, x); saveCard({ beat: { ...dayCard().beat, [id]: x.score } }); tabs(); finished(id, x.score, x, true); } }).catch(() => {});
 }
 function intro(msg?: string) {
   const visual = cur === 'time' ? dial(two(10), t('seconds')) : h('p', { style: 'max-width:38ch' }, t('p_' + cur));
@@ -103,7 +103,7 @@ function estimate(r: Run) {
 }
 async function complete(r: Run, data: any, dev: Dev, raw?: number) {
   if (r.over) return; end(r); const sc = scoreRun(r.test, r.seed, data), id = r.test; if (!sc.ok) return intro(t('interrupted'));
-  const old = best(id), better = old == null || (TESTS[id].lower ? sc.score < old : sc.score > old); if (better) store.set('bh:pb:' + id, sc.score); track(r.ranked ? 'finish' : 'practice_finish', { hm_test: id }); streak(); if (r.ranked) markDone('beat'); tabs();
+  const old = best(id), better = old == null || (TESTS[id].lower ? sc.score < old : sc.score > old); if (better) store.set('bh:pb:' + id, sc.score); track(r.ranked ? 'finish' : 'practice_finish', { hm_test: id }); streak(); if (r.ranked) { markDone('beat'); saveCard({ beat: { ...dayCard().beat, [id]: sc.score } }); } buzz(25); tabs();
   const base: any = { score: sc.score, device: dev, raw, edition: day(), better: better && old != null };
   if (!r.ranked) return finished(id, sc.score, { ...base, practice: true });
   finished(id, sc.score, { ...base, pending: true });

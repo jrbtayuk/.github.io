@@ -263,7 +263,16 @@
   "earlyP": "Votes so far: {n}. Percentages start at 20.",
   "nextIn": "Next question in {h} h {m} min",
   "prev": "Previous question: {q}",
-  "challenge": "Challenge a friend"
+  "challenge": "Challenge a friend",
+  "dayH": "Your day so far",
+  "dayFull": "Your Humanity card",
+  "dayShare": "Humanity {d}",
+  "wk": "Last seven days",
+  "played": "played",
+  "missed": "not played",
+  "yest": "Yesterday most people chose {x} ({n}%)",
+  "shareDay": "Share your day",
+  "testsN": "{n} of 5 tests done today"
  },
  "scene": {
   "cinema": {

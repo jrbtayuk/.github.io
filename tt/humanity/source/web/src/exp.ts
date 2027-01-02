@@ -1,6 +1,6 @@
 import { binOf, Experiment, EXPERIMENTS, expById, experimentFor, firstRun, optionIds, REGIONS, sceneById, seatLabel } from '../../shared/content';
 import { pct } from '../../shared/scoring';
-import { $, alt, board, busy, call, cfg, cta, date, err, errText, h, hasSession, lab, markDone, nextSide, note, num, once, paint, s, say, side, streak, t, time, today, track } from './core';
+import { $, alt, board, busy, call, cfg, cta, date, err, errText, h, hasSession, lab, markDone, nextSide, note, num, saveCard, once, paint, s, say, side, streak, t, time, today, track } from './core';
 import { dotsSvg, sceneSvg } from './art';
 import { nearest, pointPicker, seatName, seats } from './scene';
 import { shareBox } from './share';
@@ -11,6 +11,8 @@ function name(id: string): string {
   if (x.type === 'estimate') { const a = x.min + +id.slice(1) * x.bin, b = Math.min(x.max, a + x.bin - 1); return a >= b ? num(a) : `${num(a)}–${num(b)}`; }
   const i = +id.slice(1), c = sceneById(x.scene)!; return nearest(c.id, ((i % x.cols) + 0.5) * (1000 / x.cols), (Math.floor(i / x.cols) + 0.5) * (640 / x.rows)) + ` (${'ABCDEFGHIJ'[i % x.cols]}${Math.floor(i / x.cols) + 1})`;
 }
+/** Plain name of a stored option, for pages other than the experiment's own. */
+export const nameOf = (e: Experiment, id: string) => { const keep = x; x = e; const n = short(id); x = keep; return n; };
 const short = (id: string) => (x.type === 'grid' && x.look !== 'lift' ? seatLabel(x, +id.slice(1)) : name(id));
 const head = () => lab(x === experimentFor(Date.parse((today?.day || '') + 'T12:00Z') || Date.now()) ? t('todayTag') + ' / ' + date(Date.now()) : t('ran', { date: date(firstRun(x) + 'T12:00Z') }));
 function ask() {
@@ -45,7 +47,7 @@ function reveal(r: any, already = false) {
   paint([head(), h('h2', {}, title), already ? note(t('already')) : null, !enough ? h('div', { class: 'hm-stat' }, me ? h('strong', {}, t('yourVote', { x: name(me) })) : null, t('earlyP', { n: num(n) })) : null, !enough && ui ? lab(t('early20')) : null, ui, enough ? h('p', {}, h('strong', {}, top.length > 1 ? t('topTie', { x: top.slice(0, 3).map(name).join(', '), n: num(P(top[0])) }) : t('top', { x: name(top[0]), n: num(P(top[0])) }))) : null, c, h('p', { style: 'max-width:52ch' }, q('n')), enough ? note(t('votes', { n: num(n), t: time(R.at) })) : null,
     me ? shareBox({ kind: x.id, text: enough ? t('expShare', { q: q('q'), x: short(me), n: num(P(me)) }) : t('expShare0', { q: q('q'), x: short(me) }), path: HOME + '?e=' + x.id, i: 2, big: enough ? num(P(me)) + '%' : short(me), line: enough ? q('q') + ' ' + t('votedH', { n: num(P(me)), x: short(me) }) : q('q') }) : cta(t('expGo'), ask), enough ? table : null,
     ...rest.map((k) => { const g = R.regions[k], tot = Object.values(g as Record<string, number>).reduce((a, b) => a + b, 0), m = Object.entries(g as Record<string, number>).sort((a, b) => b[1] - a[1])[0]; return note(t('regionIn', { r: s('regions.' + k), n: num(tot), x: name(m[0]), p: num(pct(m[1], tot)) })); }), me ? region(r) : null, note(t('notRep')), me ? later() : null]);
-  if (me) markDone('exp');
+  if (me) { if (x === experimentFor(Date.parse((today?.day || '') + 'T12:00Z') || Date.now())) { markDone('exp'); saveCard({ exp: short(me) }); } }
   if (me) say(title); nextSide('exp');
 }
 function later() {

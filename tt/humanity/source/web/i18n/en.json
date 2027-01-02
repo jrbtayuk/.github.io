@@ -272,12 +272,22 @@
   "missed": "not played",
   "yest": "Yesterday most people chose {x} ({n}%)",
   "shareDay": "Share your day",
-  "testsN": "{n} of 5 tests done today"
+  "testsN": "{n} of 5 tests done today",
+  "skip": "Skip to play",
+  "fGames": "Games",
+  "fPrivacy": "Privacy policy",
+  "langFail": "That language didn’t load. Nothing you’ve done is lost. Check your connection and try again.",
+  "m_hub": "Humanity: How Human Are You? Free Daily Games",
+  "m_same": "Same Brain: Do You and a Friend Think Alike?",
+  "m_beat": "Beat Humanity: Can You Stop the Clock at Ten Seconds?",
+  "m_exp": "The Human Experiment: One Question, Everyone Votes"
  },
  "scene": {
   "cinema": {
    "k": "Cinema",
-   "q": "Where would you sit?"
+   "q": "Where would you sit?",
+   "h": "Would you sit together?",
+   "d": "The room is empty and the film starts in five minutes."
   },
   "restaurant": {
    "k": "Restaurant",
@@ -286,7 +296,9 @@
    "booth": "Corner booth",
    "centre": "Centre table",
    "bar": "Bar stools",
-   "door": "Near the door"
+   "door": "Near the door",
+   "h": "Which table feels right?",
+   "d": "Every table is free. There’s only one you’d both walk to."
   },
   "square": {
    "k": "Town square",
@@ -295,7 +307,9 @@
    "clock": "Clock tower",
    "statue": "Statue",
    "bench": "Bench",
-   "kiosk": "Kiosk"
+   "kiosk": "Kiosk",
+   "h": "No phones. No plan.",
+   "d": "You’ve been separated in the square. Go where you think your friend will go."
   },
   "beach": {
    "k": "Beach",
@@ -304,7 +318,9 @@
    "palm": "Under the palm",
    "hut": "Beside the hut",
    "middle": "Open sand",
-   "back": "Back of the beach"
+   "back": "Back of the beach",
+   "h": "An empty beach.",
+   "d": "You arrive first. Put your towel where your friend would."
   },
   "forest": {
    "k": "Forest",
@@ -312,7 +328,9 @@
    "bridge": "Rope bridge",
    "stairs": "Stone steps",
    "river": "River path",
-   "dark": "Dark trees"
+   "dark": "Dark trees",
+   "h": "Four paths, no signs.",
+   "d": "Touch any part of a path to take it. You either match or you don’t."
   },
   "island": {
    "k": "Island",
@@ -321,18 +339,24 @@
    "cove": "Cove",
    "woods": "Woods",
    "spring": "Spring",
-   "jetty": "Jetty"
+   "jetty": "Jetty",
+   "h": "First night on the island.",
+   "d": "Pick the spot for your tent before the sun goes down."
   },
   "train": {
    "k": "Empty train",
-   "q": "Which seat do you take?"
+   "q": "Which seat do you take?",
+   "h": "Nobody else on board.",
+   "d": "It’s a three-hour trip and every seat is free."
   },
   "cafe": {
    "k": "Café",
    "q": "Which queue do you join?",
    "short": "Short but slow",
    "fast": "Long but fast",
-   "machine": "Self-service"
+   "machine": "Self-service",
+   "h": "You need a coffee.",
+   "d": "Your friend is heading for a queue too. Same one?"
   },
   "park": {
    "k": "Park",
@@ -341,7 +365,9 @@
    "pond": "By the pond",
    "hilltop": "Top of the hill",
    "open": "Open grass",
-   "path": "By the path"
+   "path": "By the path",
+   "h": "Lunch outside.",
+   "d": "You have the blanket. Your friend has the food. Where do you meet?"
   },
   "gallery": {
    "k": "Gallery",
@@ -350,7 +376,9 @@
    "circle": "Big circle",
    "tiny": "Tiny frame",
    "sculpture": "Sculpture",
-   "cat": "Cat"
+   "cat": "Cat",
+   "h": "One glance.",
+   "d": "Mark the first thing your eyes went to. Don’t think about it."
   }
  },
  "exp": {

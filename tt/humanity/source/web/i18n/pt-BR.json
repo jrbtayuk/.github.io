@@ -272,12 +272,22 @@
   "missed": "sem jogar",
   "yest": "Ontem o mais escolhido foi {x} ({n}%)",
   "shareDay": "Compartilhe seu dia",
-  "testsN": "{n} de 5 testes feitos hoje"
+  "testsN": "{n} de 5 testes feitos hoje",
+  "skip": "Ir para o jogo",
+  "fGames": "Jogos",
+  "fPrivacy": "Política de privacidade (em inglês)",
+  "langFail": "Esse idioma não carregou. Nada foi perdido. Verifique a conexão e tente de novo.",
+  "m_hub": "Humanity: quão humano você é? Jogos diários grátis",
+  "m_same": "Same Brain: você e um amigo pensam igual?",
+  "m_beat": "Beat Humanity: você consegue parar o relógio em dez segundos?",
+  "m_exp": "The Human Experiment: uma pergunta, todos votam"
  },
  "scene": {
   "cinema": {
    "k": "Cinema",
-   "q": "Onde você se sentaria?"
+   "q": "Onde você se sentaria?",
+   "h": "Vocês sentariam juntos?",
+   "d": "A sala está vazia e o filme começa em cinco minutos."
   },
   "restaurant": {
    "k": "Restaurante",
@@ -286,7 +296,9 @@
    "booth": "Canto",
    "centre": "Mesa central",
    "bar": "Balcão",
-   "door": "Perto da porta"
+   "door": "Perto da porta",
+   "h": "Qual mesa combina com você?",
+   "d": "Todas as mesas estão livres. Para qual vocês dois iriam?"
   },
   "square": {
    "k": "Praça",
@@ -295,7 +307,9 @@
    "clock": "Torre do relógio",
    "statue": "Estátua",
    "bench": "Banco",
-   "kiosk": "Quiosque"
+   "kiosk": "Quiosque",
+   "h": "Sem celular. Sem plano.",
+   "d": "Vocês se perderam na praça. Vá aonde você acha que seu amigo vai."
   },
   "beach": {
    "k": "Praia",
@@ -304,7 +318,9 @@
    "palm": "Sob a palmeira",
    "hut": "Ao lado da cabana",
    "middle": "Areia aberta",
-   "back": "Fundo da praia"
+   "back": "Fundo da praia",
+   "h": "Uma praia vazia.",
+   "d": "Você chega primeiro. Coloque a toalha onde seu amigo colocaria."
   },
   "forest": {
    "k": "Floresta",
@@ -312,7 +328,9 @@
    "bridge": "Ponte de corda",
    "stairs": "Degraus de pedra",
    "river": "Trilha do rio",
-   "dark": "Árvores escuras"
+   "dark": "Árvores escuras",
+   "h": "Quatro caminhos, sem placas.",
+   "d": "Toque em qualquer parte de um caminho para escolher. Ou vocês combinam, ou não."
   },
   "island": {
    "k": "Ilha",
@@ -321,18 +339,24 @@
    "cove": "Enseada",
    "woods": "Mata",
    "spring": "Nascente",
-   "jetty": "Píer"
+   "jetty": "Píer",
+   "h": "Primeira noite na ilha.",
+   "d": "Escolha onde montar a barraca antes do pôr do sol."
   },
   "train": {
    "k": "Trem vazio",
-   "q": "Que assento você pega?"
+   "q": "Que assento você pega?",
+   "h": "Ninguém mais a bordo.",
+   "d": "São três horas de viagem e todos os assentos estão livres."
   },
   "cafe": {
    "k": "Café",
    "q": "Em que fila você entra?",
    "short": "Curta, mas lenta",
    "fast": "Longa, mas rápida",
-   "machine": "Autoatendimento"
+   "machine": "Autoatendimento",
+   "h": "Você precisa de um café.",
+   "d": "Seu amigo também vai para uma fila. A mesma?"
   },
   "park": {
    "k": "Parque",
@@ -341,7 +365,9 @@
    "pond": "Perto do lago",
    "hilltop": "No alto do morro",
    "open": "Gramado aberto",
-   "path": "Perto do caminho"
+   "path": "Perto do caminho",
+   "h": "Almoço ao ar livre.",
+   "d": "Você leva a toalha e seu amigo, a comida. Onde vocês se encontram?"
   },
   "gallery": {
    "k": "Galeria",
@@ -350,7 +376,9 @@
    "circle": "Círculo grande",
    "tiny": "Moldura minúscula",
    "sculpture": "Escultura",
-   "cat": "Gato"
+   "cat": "Gato",
+   "h": "Uma olhada.",
+   "d": "Marque a primeira coisa que você viu. Não pense muito."
   }
  },
  "exp": {
@@ -592,5 +620,74 @@
   "MX": "México",
   "ES": "Espanha",
   "XX": "Outro lugar"
+ },
+ "read": {
+  "hub": [
+   "O que é o Humanity",
+   "Humanity é uma pequena coleção diária sobre as escolhas que fazemos sem pensar. Onde você senta em um cinema vazio? Quanto duram dez segundos quando ninguém está contando? Você ficaria com um prêmio garantido ou arriscaria por um maior?",
+   "Cada pergunta leva um minuto ou menos. Não precisa de conta, e-mail nem aplicativo. Você joga, vê como se compara e amanhã tem uma edição nova.",
+   "Três jeitos de jogar",
+   "<a href=\"/humanity/same-brain\">Same Brain</a> é para duas pessoas. Vocês respondem às mesmas perguntas com imagens, separadamente, e depois veem quão próximos foram os instintos. Funciona em fusos diferentes, porque seu amigo pode jogar horas depois de você. Se estiverem no mesmo lugar, dá para passar um só celular.",
+   "<a href=\"/humanity/beat-humanity\">Beat Humanity</a> é para uma pessoa. Cinco testes curtos medem noção de tempo, reação, mira, memória e estimativa. Você tem uma tentativa oficial por dia em cada um e pode praticar quanto quiser.",
+   "<a href=\"/humanity/experiments\">The Human Experiment</a> é para todo mundo. Uma pergunta por dia. Você vota primeiro e vê os resultados depois, então ninguém é influenciado pelo grupo.",
+   "Como funciona a edição diária",
+   "A edição nova começa à meia-noite UTC, e a página mostra que horas são isso para você. Todo mundo recebe a mesma pergunta e os mesmos testes na mesma data. Se você começar antes da meia-noite e terminar depois, o resultado vale para a edição em que começou.",
+   "Rankings e porcentagens só aparecem quando há resultados suficientes para significar alguma coisa. Com poucos jogadores, uma pessoa pode mudar uma porcentagem em vinte pontos, então a página avisa que ainda está contando.",
+   "O que guardamos",
+   "Seu navegador guarda o idioma, a sequência de dias e seus recordes. Nosso servidor guarda seus votos, tentativas oficiais e partidas com amigos junto a um código aleatório. Não há nome nem e-mail, e o país só entra se você quiser informar. Você pode apagar tudo pelo link no fim desta página.",
+   "Os resultados descrevem quem decidiu jogar. Servem para uma boa discussão no jantar. Não são pesquisa de nenhum país, e nenhuma pontuação aqui mede inteligência, personalidade ou saúde.",
+   "Mais jogos diários",
+   "Se você gosta de um hábito diário rápido, <a href=\"/games\">Taylor Tailored Games</a> tem um jogo de palavras, um mistério, uma linha do tempo histórica e um jogo para a turma toda (em inglês)."
+  ],
+  "same": [
+   "Como funciona a pontuação",
+   "Todas as rodadas valem o mesmo. No cinema e no trem, medimos quantas fileiras e assentos separam vocês. Dois assentos iguais valem 100. Cantos opostos valem zero. Um assento de diferença no cinema dá cerca de 81, porque a maior distância possível entre duas pessoas é pouco mais de cinco assentos.",
+   "Nas cenas abertas, como a praia ou a praça, medimos a linha reta entre os dois pontos e comparamos com a maior linha possível dentro da área pontilhada. Nas rodadas de escolher uma opção, como o caminho da floresta, ou vocês combinam, ou não.",
+   "A porcentagem final é a média de todas as rodadas, arredondada uma única vez no fim. Os acertos exatos são contados à parte, porque três acertos perfeitos e dois erros totais são bem diferentes de cinco quase acertos.",
+   "Por que é mais fácil combinar em alguns lugares",
+   "Em 1960, o economista Thomas Schelling perguntou a algumas pessoas como encontrariam um desconhecido em Nova York sem poder se comunicar. Muitas deram a mesma resposta: a estação Grand Central, ao meio-dia. Ninguém tinha sugerido isso. O lugar se destacava, e cada um imaginou que se destacaria para o outro também.",
+   "Ele chamou esses lugares de pontos focais. O Same Brain é cheio deles. Uma fonte no meio da praça é um. Uma praia vazia quase não tem, e por isso duas pessoas que se conhecem bem podem colocar a toalha em lados opostos.",
+   "Há dois jeitos de jogar, e vale combinar qual antes de começar. Você pode escolher o que realmente prefere ou o que acha que seu amigo vai escolher. O segundo é mais difícil e costuma ser mais engraçado.",
+   "Jogando em horários diferentes",
+   "Vocês não precisam estar on-line ao mesmo tempo. Faça suas escolhas, envie o link e feche a página. Seu amigo tem sete dias. Ele não vê nada das suas respostas até travar as dele, e o link só deixa uma pessoa entrar.",
+   "O resultado aparece no navegador que você usou para jogar. Se você limpar os dados de navegação ou trocar de celular, aquele navegador não consegue mais abrir a partida, porque não existe uma conta para recuperá-la.",
+   "O que a porcentagem significa",
+   "Significa que suas escolhas ficaram próximas, neste jogo e neste dia. Não mede se duas pessoas combinam, e uma pontuação baixa não é má notícia. Algumas das melhores amizades funcionam porque um quer o corredor e o outro quer a janela.",
+   "Quando terminarem, vejam se o resto do mundo concorda com algum de vocês no <a href=\"/humanity/experiments\">The Human Experiment</a>."
+  ],
+  "beat": [
+   "Como os cinco testes são pontuados",
+   "<strong>Dez segundos.</strong> Usamos a diferença entre seu tempo e exatos 10.000 milissegundos. Antes e depois contam igual: 9,85 e 10,15 são 150 milissegundos de diferença.",
+   "<strong>Reação.</strong> Você responde cinco vezes, cada uma depois de uma espera aleatória. Sua pontuação é o tempo do meio, então uma rodada lenta não estraga tudo e uma rodada de sorte não salva.",
+   "<strong>Centro exato.</strong> Você marca o ponto de equilíbrio de cinco formas irregulares. A pontuação é o erro médio em relação à diagonal da imagem, então significa o mesmo no celular e no computador.",
+   "<strong>Sequência.</strong> Cada rodada acrescenta uma tecla. Sua pontuação é a maior sequência que você repete sem errar.",
+   "<strong>Contagem de pontos.</strong> Cinco grupos de pontos, um segundo cada. Calculamos em porcentagem quanto cada palpite errou e ficamos com o do meio.",
+   "Como você é comparado",
+   "Vale a primeira tentativa que você terminar no dia. Ela é comparada com a de todos que fizeram o mesmo teste, na mesma data e com o mesmo tipo de controle. Um polegar na tela e um mouse na mesa se comportam de formas diferentes, então têm tabelas separadas.",
+   "A porcentagem diz quantos jogadores de hoje você superou. Empates contam metade. Até 100 pessoas terminarem, você vê sua pontuação e seu recorde, sem ranking.",
+   "Se você trocar de aba, bloquear o celular ou girar a tela no meio de um teste cronometrado, ele para e não conta. Você pode recomeçar com uma série nova, até cinco vezes por dia.",
+   "Como melhorar nos dez segundos",
+   "Quase todo mundo encontra um método. Alguns contam de cabeça com uma palavra entre os números. Outros batem o pé ou repassam uma música que conhecem bem. Teste um na prática, veja se você sempre para antes ou depois e ajuste. Ser constante vale mais do que ter sorte, porque um erro estável é fácil de corrigir.",
+   "É comum se apressar quando você sabe que está sendo testado. Se na prática você sempre para antes, conte um pouco mais devagar em vez de somar um número no fim.",
+   "Um aviso sobre os rankings",
+   "Estes testes rodam no seu navegador. Telas, painéis de toque e mouses sem fio acrescentam pequenos atrasos que não conseguimos ver, e alguém determinado poderia falsificar uma pontuação. Verificamos tentativas impossíveis, mas isto é um jogo. Não mede inteligência nem capacidade de dirigir, e não é um exame médico.",
+   "Se você prefere competir com uma pessoa em vez de todo mundo, <a href=\"/humanity/same-brain\">jogue Same Brain com um amigo</a>."
+  ],
+  "exp": [
+   "Como funciona o experimento",
+   "Todo dia, à meia-noite UTC, abre uma pergunta. Você responde antes de ver qualquer coisa, e depois a página mostra o que os outros escolheram. Cada navegador tem um voto por pergunta, e o voto não pode ser mudado depois de enviado.",
+   "As perguntas anteriores continuam abertas. Se você perdeu um dia, ainda pode votar, e os totais continuam crescendo.",
+   "Como ler os resultados",
+   "As porcentagens aparecem quando 20 pessoas votaram e são arredondadas para números inteiros, então a soma pode dar 99 ou 101. Se duas respostas empatam, avisamos. Nas perguntas com imagem, as áreas mais escuras receberam mais votos, e os mesmos números estão em uma tabela logo abaixo.",
+   "Se quiser, você pode informar o país de onde está jogando. Nunca é obrigatório e nunca é adivinhado. Os resultados de um país só aparecem quando pelo menos 100 pessoas de lá responderam àquela pergunta, para que ninguém seja identificado em um grupo pequeno.",
+   "Quem está votando",
+   "Vota quem encontrou esta página e quis jogar. Não é uma amostra de lugar nenhum. Alguém também pode votar duas vezes usando outro navegador. Limitamos isso, mas não dá para descartar. Trate cada resultado como o que este grupo disse, e nada além disso.",
+   "Mesmo assim, grupos podem ser interessantes. Em 1907, o cientista Francis Galton publicou os palpites de um concurso em uma feira rural, em que os visitantes estimavam o peso de um boi. O palpite do meio ficou a menos de um por cento do número real, embora muitos palpites individuais estivessem bem longe. As perguntas de pontos desta série repetem essa ideia.",
+   "Como escolhemos as perguntas",
+   "Procuramos pequenas decisões que quase todo mundo já tomou e sobre as quais pouco se fala: qual assento, qual fila, o que vai primeiro na mala. O texto é neutro, e a ordem das respostas é embaralhada quando poderia influenciar. Não perguntamos sobre saúde, religião, política, seu dinheiro nem nada pessoal.",
+   "Cada pergunta vem com uma nota curta sobre o que ela observa. A nota descreve o dilema. Ela não diz o que sua resposta revela sobre você, porque um toque não consegue fazer isso.",
+   "Para onde ir agora",
+   "Achou seu assento? <a href=\"/humanity/same-brain\">Envie a mesma pergunta a um amigo</a> e veja se ele sentaria ao seu lado. Ou <a href=\"/humanity/beat-humanity\">teste sua própria noção de dez segundos</a>."
+  ]
  }
 }

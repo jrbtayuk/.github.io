@@ -1,5 +1,5 @@
 import { dotCounts, reactionDelays, scoreRun, sequence, shapes, TestId, TEST_IDS, TESTS } from '../../shared/scoring';
-import { $, alt, ApiError, busy, call, cta, date, day, err, h, hasSession, lab, link, loc, markDone, nextSide, note, num, buzz, dayCard, saveCard, paint, press, say, side, store, streak, t, time, track } from './core';
+import { $, alt, ApiError, busy, call, cta, date, day, err, h, hasSession, lab, link, loc, markDone, nextSide, note, num, buzz, dayCard, saveCard, paint, press, say, side, store, streak, t, time, track, setView } from './core';
 import { dotsSvg } from './art';
 import { pointPicker } from './scene';
 import { shareBox } from './share';
@@ -20,7 +20,8 @@ function dial(text: string, sub: string) {
   const ticks = Array.from({ length: 60 }, (_, i) => `<path d="M0 ${i % 5 ? -92 : -94}V${i % 15 ? (i % 5 ? -86 : -82) : -81}" transform="rotate(${i * 6})" stroke-width="${i % 5 ? 1.1 : 2.2}"/>`).join('');
   return h('div', { class: 'hm-dial', html: `<svg aria-hidden="true" viewBox="-100 -100 200 200" stroke="#191920" stroke-linecap="butt">${ticks}</svg>` }, h('div', { class: 'hm-num' }, text), lab(sub));
 }
-function end(r: Run) { r.over = true; r.cleanup.forEach((f) => f()); r.cleanup = []; if (run === r) run = null; document.body.classList.remove('hm-playing'); }
+function end(r: Run) { r.over = true; r.cleanup.forEach((f) => f()); r.cleanup = []; if (run === r) run = null; lock(false); }
+const lock = (on: boolean) => { document.body.classList.toggle('hm-playing', on); ($('hm-lang') as HTMLSelectElement).disabled = on; };
 /** Leaving, losing focus or turning the screen ends a timed run without a score. */
 function watch(r: Run) {
   const w = innerWidth, out = () => { if (r.over) return; end(r); track('abandon', { hm_test: r.test, hm_reason: 'interrupted' }); paint([K(), h('h2', {}, t('interrupted')), cta(t('retry'), () => begin(r.ranked)), link(t('practise'), () => begin(false))]); };
@@ -44,6 +45,7 @@ export function select(id: TestId) {
   intro(); if (hasSession()) call('POST', '/attempts/state', { test: id }).then((x) => { if (cur !== id || run) return; if (x.done) { store.set('bh:done:' + id, x); saveCard({ beat: { ...dayCard().beat, [id]: x.score } }); tabs(); finished(id, x.score, x, true); } }).catch(() => {});
 }
 function intro(msg?: string) {
+  setView(() => { info(); tabs(); intro(); });
   const visual = cur === 'time' ? dial(two(10), t('seconds')) : h('p', { style: 'max-width:38ch' }, t('p_' + cur));
   const go = cta(t(cur === 'time' ? 'start' : 'begin'), () => {}); cur === 'time' ? timePress(go, true) : go.addEventListener('click', () => begin(true));
   const pr = link(t('practise'), () => { cur === 'time' ? practiceTime() : begin(false); });
@@ -54,7 +56,7 @@ const practiceTime = () => { const go = cta(t('start'), () => {}); timePress(go,
 function timePress(go: HTMLElement, ranked: boolean) {
   let t0 = 0, r: Run;
   press(go, (at, dev) => {
-    if (!t0) { t0 = at; r = run = { test: 'time', seed: '', ranked, over: false, cleanup: [] }; watch(r); if (ranked) { r.issue = call('POST', '/attempts', { test: 'time' }); r.issue.catch(() => {}); } track('start', { hm_test: 'time', hm_ranked: Number(ranked) });
+    if (!t0) { t0 = at; r = run = { test: 'time', seed: '', ranked, over: false, cleanup: [] }; lock(true); watch(r); if (ranked) { r.issue = call('POST', '/attempts', { test: 'time' }); r.issue.catch(() => {}); } track('start', { hm_test: 'time', hm_ranked: Number(ranked) });
       const d = go.parentElement!.querySelector('.hm-dial')!; d.querySelector('.hm-num')!.textContent = '···'; d.querySelector('.hm-lab')!.textContent = t('counting'); go.firstChild!.textContent = t('stop'); go.parentElement!.querySelectorAll<HTMLElement>('.hm-acts,.hm-note').forEach((x) => { x.style.visibility = 'hidden'; }); return; }
     if (at - t0 < 500 || r.over) return; complete(r, { ms: Math.round(at - t0) }, dev, Math.round(at - t0));
   });
@@ -63,7 +65,7 @@ async function begin(ranked: boolean) {
   if (run) end(run); if (cur === 'time') return ranked ? intro() : practiceTime();
   const r: Run = { test: cur, seed: rnd(), ranked, over: false, cleanup: [] };
   if (ranked) { busy(); try { const a = await call('POST', '/attempts', { test: cur }); r.seed = a.seed; r.id = a.id; } catch (e) { const c = e instanceof ApiError ? e.code : ''; if (c === 'done') { store.del('bh:done:' + cur); return select(cur); } return intro(t(c === 'restarts' ? 'restarts' : c === 'offline' ? 'offline' : 'unavailable')); } }
-  run = r; track('start', { hm_test: cur, hm_ranked: Number(ranked) }); ({ reaction, spatial, sequence: memory, estimate } as any)[cur](r);
+  run = r; lock(true); track('start', { hm_test: cur, hm_ranked: Number(ranked) }); ({ reaction, spatial, sequence: memory, estimate } as any)[cur](r);
 }
 const tag = (r: Run, a: number, b: number) => K(t('trial', { a, b }) + (r.ranked ? '' : ' · ' + t('practiceTag')));
 function reaction(r: Run) {
@@ -116,6 +118,7 @@ function chart(id: TestId, hist: [number, number][], score: number, n: number) {
   return h('figure', { class: 'hm-full' }, h('figcaption', { class: 'hm-lab', style: 'margin-bottom:6px' }, t('chart')), h('div', { role: 'img', 'aria-label': t('chartAlt', { n: num(n), a: S(id, lo), b: S(id, hi), x: S(id, score) }), html: `<svg class="hm-chart" viewBox="0 0 460 150" direction="ltr"><path d="M0 128H460" stroke="#191920" stroke-width="2"/>${bins.map((b, i) => `<rect x="${i * W + 1.5}" y="${126 - (100 * b) / mx}" width="${W - 3}" height="${(100 * b) / mx}" rx="3" fill="${i === me ? '#191920' : '#fff'}" stroke="#191920" stroke-width="1.5"/>`).join('')}<path d="M${me * W + W / 2 - 7} 6h14l-7 9Z" fill="#191920"/></svg>` }), h('div', { class: 'hm-row hm-note', style: 'max-width:460px;margin:-14px auto 0;direction:ltr' }, h('span', {}, num(lo, 1)), h('strong', {}, t('you')), h('span', {}, num(hi, 1))));
 }
 function finished(id: TestId, score: number, x: any, returning = false) {
+  setView(() => { info(); tabs(); finished(id, score, x, true); });
   const nx = TEST_IDS[(TEST_IDS.indexOf(id) + 1) % 5], raw = x.raw, title = S(id, score);
   const what = id === 'time' ? (raw == null ? null : raw === 10000 ? t('spotOn') : t(raw < 10000 ? 'early_by' : 'late_by', { n: num(Math.abs(raw - 10000)) })) : null;
   const big = id === 'time' && raw != null ? two(Math.floor(raw / 10) / 100) : title;

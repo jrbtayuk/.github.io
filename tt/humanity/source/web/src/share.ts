@@ -4,7 +4,7 @@ type Share = { kind: string; text: string; path: string; i: 0 | 1 | 2; big: stri
 const url = (p: string) => cfg.base + p + (lang !== 'en' ? (p.includes('?') ? '&' : '?') + 'lang=' + lang : '');
 export async function copy(text: string, box: HTMLElement) {
   try { await navigator.clipboard.writeText(text); box.replaceChildren(h('p', { class: 'hm-note' }, '✓ ' + t('copied'))); say(t('copied')); return true; }
-  catch { const i = h('input', { value: text, readonly: true, 'aria-label': t('copyFail'), style: 'width:100%;min-height:44px;padding:8px;font-size:16px' }) as HTMLInputElement; box.replaceChildren(note(t('copyFail')), i); i.select(); return false; }
+  catch { const i = h('textarea', { readonly: true, rows: 3, 'aria-label': t('copyFail'), style: 'width:100%;min-height:72px;padding:10px;font:inherit;font-size:16px;border:1.7px solid var(--k);border-radius:12px' }, text) as HTMLTextAreaElement; box.replaceChildren(note(t('copyFail')), i); i.select(); return false; }
 }
 const image = (svg: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
 function wrap(c: CanvasRenderingContext2D, text: string, x: number, y: number, w: number, size: number, lh: number, max = 4) {

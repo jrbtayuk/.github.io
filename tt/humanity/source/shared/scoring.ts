@@ -1,4 +1,5 @@
 import { Area, Scene, SCENE_H, SCENE_W, sceneById } from './content';
+import { rng, median } from './rng'; import { MORE, MORE_BANDS, MORE_TESTS, MoreId, scoreMore } from './more';
 
 export type Choice = { k: 'g'; i: number } | { k: 'p'; x: number; y: number } | { k: 'c'; id: string };
 
@@ -40,21 +41,27 @@ export function toScene(px: number, py: number, box: { left: number; top: number
 
 /* ---- Beat Humanity ---- */
 export const RULES_VERSION = 1;
-export type TestId = 'time' | 'reaction' | 'spatial' | 'sequence' | 'estimate';
+export type CoreId = 'time' | 'reaction' | 'spatial' | 'sequence' | 'estimate';
+export type TestId = CoreId | MoreId;
 /** unit = size of one comparison bucket in raw score units; cap = worst bucketed score. */
 export const TESTS: Record<TestId, { lower: boolean; unit: number; cap: number }> = {
   time: { lower: true, unit: 10, cap: 10000 }, reaction: { lower: true, unit: 5, cap: 2000 },
-  spatial: { lower: true, unit: 0.1, cap: 50 }, sequence: { lower: false, unit: 1, cap: 40 }, estimate: { lower: true, unit: 1, cap: 200 },
+  spatial: { lower: true, unit: 0.1, cap: 50 }, sequence: { lower: false, unit: 1, cap: 40 }, estimate: { lower: true, unit: 1, cap: 200 }, ...MORE_TESTS,
 };
+/** Our own bands, fixed per test. They describe a score, not a person. */
+export const BANDS: Record<TestId, number[]> = { time: [50, 200, 600], reaction: [210, 270, 350], spatial: [1, 2.5, 5], sequence: [9, 7, 5], estimate: [5, 12, 25], ...MORE_BANDS };
+export const band = (id: TestId, v: number) => { const i = BANDS[id].findIndex((b) => (TESTS[id].lower ? v <= b : v >= b)); return i < 0 ? 3 : i; };
+/** Weekly points for the daily mystery test: 100, 75, 50 or 25 by band, plus nothing else. */
+export const points = (id: TestId, v: number) => [100, 75, 50, 25][band(id, v)];
+export const mysteryFor = (day: string): MoreId => MORE[((Math.floor(Date.parse(day + 'T00:00:00Z') / 864e5) % 15) * 7 + 3) % 15];
+/** The Monday that starts a day's week, in UTC. */
+export const weekOf = (day: string) => { const t = Date.parse(day + 'T00:00:00Z'), d = (new Date(t).getUTCDay() + 6) % 7; return new Date(t - d * 864e5).toISOString().slice(0, 10); };
 export const TEST_IDS = Object.keys(TESTS) as TestId[];
 export const DEVICES = ['touch', 'mouse', 'keyboard', 'assist'] as const;
+/** Typing is compared within one language and one kind of keyboard. */
+export const validDevice = (t: TestId, d: unknown) => (t === 'typing' ? /^(touch|keyboard)-(en|es|pt)$/.test(String(d)) : DEVICES.includes(d as any));
 
-export function rng(seed: string) {
-  let h = 2166136261; for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return () => { h = (h + 0x6d2b79f5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
-const median = (a: number[]) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-export { median };
+export { rng, median };
 
 export const reactionDelays = (seed: string) => { const r = rng(seed + ':r'); return Array.from({ length: 15 }, () => Math.round(2000 + r() * 3000)); };
 /** Five irregular polygons. Target = centroid of the filled area. Sizes are fixed per slot, so every set is equally hard. */
@@ -81,6 +88,7 @@ const nums = (a: unknown, n: number, lo: number, hi: number): a is number[] => A
 export function scoreRun(test: TestId, seed: string, d: any): Scored {
   const bad = (why: string): Scored => ({ ok: false, why });
   if (!d || typeof d !== 'object') return bad('shape');
+  if ((MORE as readonly string[]).includes(test)) return scoreMore(test as MoreId, seed, d);
   if (test === 'time') { const t = d.ms; if (!nums([t], 1, 500, 60000)) return bad('range'); return { ok: true, score: Math.round(Math.abs(t - 10000)), minMs: t }; }
   if (test === 'reaction') {
     if (!nums(d.ms, 5, 90, 3000)) return bad('range'); const f = d.false; if (!Number.isInteger(f) || f < 0 || f > 10) return bad('false');

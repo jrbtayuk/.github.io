@@ -44,3 +44,15 @@ GA4 counts only people who accepted analytics. The server counts everyone.
 
 ## Score challenge links (2 January 2027)
 Sharing a Beat Humanity score adds `?beat=<score>` to the link. It holds only the number the player chose to share. It is checked against the test's range and ignored if invalid. "Done today" and the score bands are kept in the browser; the bands are fixed in `web/src/beat.ts` and describe a score, not a person.
+
+## Added in 2.0
+| Table | Holds | Kept |
+|---|---|---|
+| `groups` | Private group or league: random id, hashed invite, rounds, host's random session, closed/revealed flags | 7 days (group) or 12 weeks (league), then purged 30 days later |
+| `members` | Random session, an animal name from a fixed list, sealed picks | With the group. Leaving deletes the row |
+| `week` | Mystery-test points per random session per week | 90 days |
+| `country` | Monthly score totals by opt-in country, test and control. No session, so a count can't be traced back | Kept as totals |
+
+Picks are never returned to anyone, host included, until the host reveals, which needs three finished players. Invites are stored as hashes and are only ever sent back to the host. Countries appear only when two or more have 100 results for that test and control in the month. "Delete my Humanity data" removes groups you host, your seats in others, and weekly points.
+
+Personal history, badges and bests live in the browser only (`hm:bh:log`, `hm:badges`, `hm:bh:pb:*`).

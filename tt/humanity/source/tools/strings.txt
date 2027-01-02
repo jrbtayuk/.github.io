@@ -1,0 +1,196 @@
+t_colour|Odd shade|Tono distinto|Tom diferente
+h_colour|Spot the one that’s off.|Encuentra el que no encaja.|Ache o que não combina.
+p_colour|One tile is a slightly different shade. Tap it. The difference shrinks every level.|Un cuadro tiene un tono algo distinto. Tócalo. La diferencia se reduce en cada nivel.|Um quadro tem um tom um pouco diferente. Toque nele. A diferença diminui a cada nível.
+x_colour|Your score is the number of levels you clear before a slip. Higher is better.|Tu puntuación son los niveles superados antes de fallar. Más es mejor.|Sua pontuação é o número de níveis antes de errar. Mais é melhor.
+unit_colour|{n} levels|{n} niveles|{n} níveis
+t_search|Find the T|Encuentra la T|Ache o T
+h_search|One T. Many Ls.|Una T. Muchas eles.|Um T. Muitos Ls.
+p_search|Find the single T hidden among the Ls and tap it. Five rounds, each more crowded.|Busca la única T escondida entre las eles y tócala. Cinco rondas, cada vez con más letras.|Ache o único T escondido entre os Ls e toque nele. Cinco rodadas, cada vez mais cheias.
+x_search|Your score is your middle time, plus half a second for each wrong tap. Lower is better.|Tu puntuación es el tiempo central más medio segundo por cada error. Menos es mejor.|Sua pontuação é o tempo do meio mais meio segundo por toque errado. Menos é melhor.
+unit_search|{n} ms|{n} ms|{n} ms
+t_track|Keep track|No los pierdas|Não perca de vista
+h_track|Follow the marked dots.|Sigue los puntos marcados.|Siga os pontos marcados.
+p_track|Some dots are marked, then they all look the same and start moving. When they stop, tap the ones that were marked. Four rounds.|Algunos puntos están marcados. Luego todos se ven iguales y se mueven. Cuando paren, toca los que estaban marcados. Cuatro rondas.|Alguns pontos são marcados. Depois todos ficam iguais e se movem. Quando pararem, toque nos que estavam marcados. Quatro rodadas.
+x_track|Your score is how many of the twelve you find. Higher is better.|Tu puntuación es cuántos encuentras de los doce. Más es mejor.|Sua pontuação é quantos dos doze você acha. Mais é melhor.
+unit_track|{n} of 12|{n} de 12|{n} de 12
+t_typing|Typing sprint|Sprint de teclado|Corrida de digitação
+h_typing|Thirty seconds. Type.|Treinta segundos. Escribe.|Trinta segundos. Digite.
+p_typing|Copy the passage as fast and as accurately as you can. The clock starts with your first key and stops after thirty seconds.|Copia el texto tan rápido y tan bien como puedas. El reloj empieza con la primera tecla y se para a los treinta segundos.|Copie o texto o mais rápido e certo que puder. O relógio começa na primeira tecla e para em trinta segundos.
+x_typing|Your score is correct words a minute. Results are compared within one language and one kind of keyboard.|Tu puntuación son palabras correctas por minuto. Solo se compara con el mismo idioma y tipo de teclado.|Sua pontuação é palavras certas por minuto. A comparação é no mesmo idioma e tipo de teclado.
+unit_typing|{n} words a minute|{n} palabras por minuto|{n} palavras por minuto
+t_digits|Number memory|Memoria de números|Memória de números
+h_digits|Hold that number.|Retén ese número.|Guarde esse número.
+p_digits|A number appears, then goes. Type it back. Each round adds a digit.|Aparece un número y desaparece. Escríbelo. Cada ronda añade una cifra.|Um número aparece e some. Digite-o. Cada rodada acrescenta um dígito.
+x_digits|Your score is the longest number you get right. Higher is better.|Tu puntuación es el número más largo que aciertas. Más es mejor.|Sua pontuação é o maior número que você acertar. Mais é melhor.
+unit_digits|{n} digits|{n} cifras|{n} dígitos
+t_edge|Corner of your eye|Con el rabillo del ojo|Canto do olho
+h_edge|Don’t look away from the middle.|No apartes la vista del centro.|Não tire os olhos do centro.
+p_edge|Keep your eyes on the centre. A dot flashes near the edge. Say where it was. Twelve flashes.|Mira al centro. Un punto parpadea cerca del borde. Di dónde estaba. Doce destellos.|Olhe para o centro. Um ponto pisca perto da borda. Diga onde estava. Doze vezes.
+x_edge|Your score is how many you place correctly. Higher is better.|Tu puntuación es cuántos sitúas bien. Más es mejor.|Sua pontuação é quantos você acerta. Mais é melhor.
+unit_edge|{n} of 12|{n} de 12|{n} de 12
+t_trace|Steady line|Pulso firme|Linha firme
+h_trace|Follow the curve.|Sigue la curva.|Siga a curva.
+p_trace|Put your finger or mouse on the left end and trace the curve to the right without lifting.|Pon el dedo o el ratón en el extremo izquierdo y sigue la curva hasta la derecha sin levantarlo.|Coloque o dedo ou o mouse na ponta esquerda e siga a curva até a direita sem soltar.
+x_trace|Your score is how far you strayed on average, as a share of the picture’s height. Lower is better.|Tu puntuación es lo que te desvías de media respecto a la altura de la imagen. Menos es mejor.|Sua pontuação é o desvio médio em relação à altura da imagem. Menos é melhor.
+unit_trace|{n}% off|{n}% de desvío|{n}% de desvio
+t_maths|Quick sums|Cuentas rápidas|Contas rápidas
+h_maths|Forty-five seconds of sums.|Cuarenta y cinco segundos de cuentas.|Quarenta e cinco segundos de contas.
+p_maths|Answer as many as you can before time runs out. They get harder slowly.|Responde todas las que puedas antes de que se acabe el tiempo. Se complican poco a poco.|Responda quantas puder antes do tempo acabar. Elas ficam mais difíceis aos poucos.
+x_maths|Your score is the number you get right. Wrong answers don’t cost anything.|Tu puntuación son los aciertos. Los errores no restan.|Sua pontuação são os acertos. Erros não descontam.
+unit_maths|{n} right|{n} aciertos|{n} acertos
+t_pattern|What’s next?|¿Qué sigue?|O que vem depois?
+h_pattern|Find the rule.|Encuentra la regla.|Ache a regra.
+p_pattern|Each row of numbers follows a rule. Pick the number that comes next. Eight rows, no time limit.|Cada fila de números sigue una regla. Elige el siguiente. Ocho filas, sin límite de tiempo.|Cada linha de números segue uma regra. Escolha o próximo. Oito linhas, sem limite de tempo.
+x_pattern|Your score is how many of the eight you get right.|Tu puntuación es cuántos aciertas de ocho.|Sua pontuação é quantos dos oito você acerta.
+unit_pattern|{n} of 8|{n} de 8|{n} de 8
+t_change|What changed?|¿Qué ha cambiado?|O que mudou?
+h_change|One of these will change.|Uno de estos va a cambiar.|Um destes vai mudar.
+p_change|Look at the tiles. They vanish, then come back with one of them different. Tap the one that changed.|Mira las fichas. Desaparecen y vuelven con una distinta. Toca la que ha cambiado.|Olhe as peças. Elas somem e voltam com uma diferente. Toque na que mudou.
+x_change|Eight rounds, with more tiles each time. Your score is how many you catch.|Ocho rondas, cada vez con más fichas. Tu puntuación es cuántos cambios ves.|Oito rodadas, com mais peças a cada vez. Sua pontuação é quantas mudanças você percebe.
+unit_change|{n} of 8|{n} de 8|{n} de 8
+t_count|Shape count|Cuenta figuras|Conte as formas
+h_count|Only count one shape.|Cuenta solo una figura.|Conte só uma forma.
+p_count|Count the shape we name and ignore the rest. Take as long as you like, but the clock is running. Four rounds.|Cuenta la figura indicada e ignora las demás. Tómate tu tiempo, pero el reloj corre. Cuatro rondas.|Conte a forma indicada e ignore as outras. Sem pressa, mas o relógio está correndo. Quatro rodadas.
+x_count|Your score is your average time, plus one second for each one you’re out by. Lower is better.|Tu puntuación es el tiempo medio más un segundo por cada unidad de error. Menos es mejor.|Sua pontuação é o tempo médio mais um segundo por unidade de erro. Menos é melhor.
+unit_count|{n} ms|{n} ms|{n} ms
+t_lines|Longer line|La línea más larga|A linha mais longa
+h_lines|Which one is longer?|¿Cuál es más larga?|Qual é mais longa?
+p_lines|Two lines. Tap the longer one. The gap gets smaller over twelve rounds.|Dos líneas. Toca la más larga. La diferencia se reduce a lo largo de doce rondas.|Duas linhas. Toque na mais longa. A diferença diminui ao longo de doze rodadas.
+x_lines|Your score is how many of the twelve you get right.|Tu puntuación es cuántas aciertas de doce.|Sua pontuação é quantas das doze você acerta.
+unit_lines|{n} of 12|{n} de 12|{n} de 12
+t_angle|Name the angle|Adivina el ángulo|Adivinhe o ângulo
+h_angle|How many degrees?|¿Cuántos grados?|Quantos graus?
+p_angle|Look at the angle and set the slider to your best guess. Five angles. A square corner is 90.|Mira el ángulo y mueve el control hasta tu mejor estimación. Cinco ángulos. Una esquina recta son 90.|Olhe o ângulo e mova o controle até seu melhor palpite. Cinco ângulos. Um canto reto tem 90.
+x_angle|Your score is your middle miss, in degrees. Lower is better.|Tu puntuación es el error central, en grados. Menos es mejor.|Sua pontuação é o erro do meio, em graus. Menos é melhor.
+unit_angle|{n}° off|{n}° de error|{n}° de erro
+t_rotate|Turned or flipped|Girada o volteada|Girada ou espelhada
+h_rotate|Turn it in your head.|Gírala en tu cabeza.|Gire na sua cabeça.
+p_rotate|Is the second shape the first one turned round, or its mirror image? Ten pairs.|¿La segunda figura es la primera girada o su reflejo? Diez parejas.|A segunda forma é a primeira girada ou o reflexo dela? Dez pares.
+x_rotate|Your score is how many of the ten you get right.|Tu puntuación es cuántas aciertas de diez.|Sua pontuação é quantos dos dez você acerta.
+unit_rotate|{n} of 10|{n} de 10|{n} de 10
+t_focus|Ignore the crowd|Ignora al resto|Ignore os outros
+h_focus|Only the middle arrow counts.|Solo cuenta la flecha del centro.|Só a seta do meio vale.
+p_focus|Five arrows appear. Press the way the middle one points. The others will try to mislead you. Twelve rounds.|Aparecen cinco flechas. Pulsa hacia donde apunta la del centro. Las demás intentarán confundirte. Doce rondas.|Cinco setas aparecem. Aperte o lado da seta do meio. As outras vão tentar confundir você. Doze rodadas.
+x_focus|Your score is your middle time when right, plus 50 ms for each mistake. Lower is better.|Tu puntuación es el tiempo central de los aciertos más 50 ms por error. Menos es mejor.|Sua pontuação é o tempo do meio dos acertos mais 50 ms por erro. Menos é melhor.
+unit_focus|{n} ms|{n} ms|{n} ms
+findT|Tap the T|Toca la T|Toque no T
+missT|Not that one. Keep looking.|Esa no. Sigue buscando.|Não é essa. Continue.
+remember|Remember these|Recuerda estos|Lembre destes
+followD|Follow them|Síguelos|Siga-os
+whichD|Which {n} were marked?|¿Cuáles eran los {n} marcados?|Quais eram os {n} marcados?
+typeH|Type here to start|Escribe aquí para empezar|Digite aqui para começar
+secsLeft|{n} seconds left|Quedan {n} segundos|Faltam {n} segundos
+memorise|Memorise|Memoriza|Memorize
+whatNum|What was the number?|¿Cuál era el número?|Qual era o número?
+eyes|Eyes on the centre|Mira al centro|Olhe para o centro
+whereD|Where was it?|¿Dónde estaba?|Onde estava?
+dirs|Up|Up right|Right|Down right|Down|Down left|Left|Up left
+traceGo|Trace from left to right|Sigue de izquierda a derecha|Siga da esquerda para a direita
+traceBad|Keep going to the right-hand end without lifting.|Llega hasta el extremo derecho sin levantar.|Vá até a ponta direita sem soltar.
+sumL|Your answer|Tu respuesta|Sua resposta
+nextNum|What comes next?|¿Qué número sigue?|Qual número vem depois?
+changed|Which one changed?|¿Cuál ha cambiado?|Qual mudou?
+countC|How many circles?|¿Cuántos círculos?|Quantos círculos?
+countT|How many triangles?|¿Cuántos triángulos?|Quantos triângulos?
+countS|How many squares?|¿Cuántos cuadrados?|Quantos quadrados?
+lineA|Top line|Línea de arriba|Linha de cima
+lineB|Bottom line|Línea de abajo|Linha de baixo
+same_|Turned|Girada|Girada
+mirror|Flipped|Volteada|Espelhada
+left|Left|Izquierda|Esquerda
+right|Right|Derecha|Direita
+tile|Tile {n}|Ficha {n}|Peça {n}
+fifteen|Fifteen more tests|Quince pruebas más|Mais quinze testes
+fifteenP|Each has its own ranking and one ranked go a day. Practise as often as you like.|Cada una tiene su clasificación y un intento oficial al día. Practica cuanto quieras.|Cada um tem seu ranking e uma tentativa oficial por dia. Pratique quanto quiser.
+mystery|Mystery test of the day|Prueba misteriosa del día|Teste misterioso do dia
+mysteryP|The same test for everyone today. Your ranked go earns points for the week: 100, 75, 50 or 25, by result band.|La misma prueba para todos hoy. Tu intento oficial suma puntos para la semana: 100, 75, 50 o 25, según el resultado.|O mesmo teste para todos hoje. Sua tentativa oficial vale pontos na semana: 100, 75, 50 ou 25, conforme o resultado.
+mysteryGo|Play the mystery test|Jugar la prueba misteriosa|Jogar o teste misterioso
+won|+{n} points this week|+{n} puntos esta semana|+{n} pontos esta semana
+weekH|Your week|Tu semana|Sua semana
+weekPts|{n} points from {d} of 7 mystery tests|{n} puntos de {d} de 7 pruebas misteriosas|{n} pontos em {d} de 7 testes misteriosos
+weekPct|Ahead of {n}% of {m} players this week|Por delante del {n}% de {m} jugadores esta semana|À frente de {n}% de {m} jogadores nesta semana
+weekWait|Players so far: {n}. Weekly standings appear at 100. New week every Monday, 00:00 UTC.|Jugadores hasta ahora: {n}. La clasificación semanal aparece con 100. Nueva semana cada lunes a las 00:00 UTC.|Jogadores até agora: {n}. O ranking semanal aparece com 100. Nova semana toda segunda, 00:00 UTC.
+record|Your record|Tu historial|Seu histórico
+recordP|Kept in this browser only. Clearing your browsing data or changing device removes it, and we can’t restore it.|Solo se guarda en este navegador. Si borras los datos o cambias de dispositivo, se pierde y no podemos recuperarlo.|Fica só neste navegador. Se você limpar os dados ou trocar de aparelho, ele some e não dá para recuperar.
+recDays|Days played|Días jugados|Dias jogados
+recStreak|Day streak|Días seguidos|Dias seguidos
+recTests|Tests tried|Pruebas hechas|Testes feitos
+recBest|Best|Mejor marca|Recorde
+recLast|Last five|Últimas cinco|Últimas cinco
+badges|Badges|Insignias|Medalhas
+locked|not earned yet|sin conseguir|ainda não conquistada
+earned|earned|conseguida|conquistada
+b_first|First finish|Primer final|Primeira chegada
+b_five|All five in a day|Las cinco en un día|Os cinco em um dia
+b_uncanny|An Uncanny score|Una marca asombrosa|Uma marca incrível
+b_three|Three-day streak|Tres días seguidos|Três dias seguidos
+b_seven|Seven-day streak|Siete días seguidos|Sete dias seguidos
+b_ten|Ten different tests|Diez pruebas distintas|Dez testes diferentes
+b_twenty|All twenty tests|Las veinte pruebas|Os vinte testes
+b_triple|All three games in a day|Los tres juegos en un día|Os três jogos em um dia
+league|Private league|Liga privada|Liga privada
+leagueP|Compare mystery-test points with two to nine friends each week. Nobody else can see it.|Compara los puntos de la prueba misteriosa con entre dos y nueve amigos cada semana. Nadie más puede verla.|Compare os pontos do teste misterioso com dois a nove amigos toda semana. Ninguém mais vê.
+leagueGo|Start a league|Crear una liga|Criar uma liga
+leagueOpen|Open my league|Abrir mi liga|Abrir minha liga
+leagueH|This week’s league|La liga de esta semana|A liga desta semana
+leagueF|Points come from your ranked go at each day’s mystery test. Level on points means level in the league.|Los puntos salen de tu intento oficial en la prueba misteriosa de cada día. Con los mismos puntos, empate.|Os pontos vêm da sua tentativa oficial no teste misterioso de cada dia. Mesmos pontos, empate.
+pts|{n} points|{n} puntos|{n} pontos
+country|Country comparison|Comparación por países|Comparação por países
+countryP|Optional. Add where you’re playing from and your ranked results count towards that country’s monthly middle score.|Opcional. Di desde dónde juegas y tus resultados oficiales contarán para la marca central mensual de ese país.|Opcional. Diga de onde você joga e seus resultados oficiais contam para a marca do meio mensal daquele país.
+countryNone|Countries appear once at least two have 100 results this month for this test.|Los países aparecen cuando al menos dos tienen 100 resultados este mes en esta prueba.|Os países aparecem quando pelo menos dois têm 100 resultados neste mês neste teste.
+countryRow|middle score {x}, {n} results|marca central {x}, {n} resultados|marca do meio {x}, {n} resultados
+countryNo|These are players who chose to add a country. It says nothing about a nation’s ability.|Son jugadores que eligieron añadir un país. No dice nada sobre la capacidad de una nación.|São jogadores que escolheram informar o país. Não diz nada sobre a capacidade de uma nação.
+countryOff|Don’t add one|No añadir|Não informar
+mFriend|With a friend, online|Con un amigo, en línea|Com um amigo, on-line
+mPhone|On one phone|En un solo móvil|Em um só celular
+mGroup|Group of 3 to 10|Grupo de 3 a 10|Grupo de 3 a 10
+howPlay|How do you want to play?|¿Cómo quieres jugar?|Como você quer jogar?
+five5|5 rounds|5 rondas|5 rodadas
+ten10|10 rounds|10 rondas|10 rodadas
+decks|Pick a deck|Elige una baraja|Escolha um baralho
+decksP|Same rules, different questions. Ten in each.|Las mismas reglas, otras preguntas. Diez en cada una.|As mesmas regras, outras perguntas. Dez em cada um.
+classic|Classic places|Lugares clásicos|Lugares clássicos
+classicD|Seats, squares, beaches and paths.|Asientos, plazas, playas y caminos.|Assentos, praças, praias e caminhos.
+deckD|Choose what you’d really do. You match when you pick the same answer.|Elige lo que harías de verdad. Coincidís si elegís lo mismo.|Escolha o que você faria de verdade. Vocês combinam se escolherem igual.
+closest|Closest: {a}.|Más cerca: {a}.|Mais perto: {a}.
+furthest|Furthest apart: {b}.|Más lejos: {b}.|Mais longe: {b}.
+otherFive|Play the other five|Jugar las otras cinco|Jogar as outras cinco
+rematchG|Same group, new questions|Mismo grupo, otras preguntas|Mesmo grupo, outras perguntas
+aliasH|Pick a name for this group|Elige un nombre para este grupo|Escolha um nome para este grupo
+aliasP|Everyone in the group sees this name. Nobody sees your real one.|Todo el grupo ve este nombre. Nadie ve el tuyo.|Todo o grupo vê este nome. Ninguém vê o seu.
+aliases|Fox,Owl,Bear,Frog,Penguin,Lion,Octopus,Butterfly,Tortoise,Bee,Unicorn,Whale|Zorro,Búho,Oso,Rana,Pingüino,León,Pulpo,Mariposa,Tortuga,Abeja,Unicornio,Ballena|Raposa,Coruja,Urso,Sapo,Pinguim,Leão,Polvo,Borboleta,Tartaruga,Abelha,Unicórnio,Baleia
+groupK|Private group|Grupo privado|Grupo privado
+groupH|Get everyone in|Reúne a todos|Chame todo mundo
+groupP|Send this one link to your group. Up to ten people can join until {date}. Only people in the group can see the names and the result.|Envía este enlace a tu grupo. Pueden entrar hasta diez personas hasta el {date}. Solo el grupo ve los nombres y el resultado.|Envie este link ao seu grupo. Até dez pessoas podem entrar até {date}. Só o grupo vê os nomes e o resultado.
+groupMsg|Group challenge: do we have the same brain? Join here:|Reto de grupo: ¿tenemos el mismo cerebro? Entra aquí:|Desafio em grupo: temos o mesmo cérebro? Entre aqui:
+leagueMsg|Join my private Beat Humanity league:|Únete a mi liga privada de Beat Humanity:|Entre na minha liga privada do Beat Humanity:
+groupJoin|You’re invited to a group|Te han invitado a un grupo|Você foi convidado para um grupo
+groupJoinP|{n} people are in so far. You’ll answer {r} questions. Everyone in the group will see your picks once the host reveals them.|Hay {n} personas hasta ahora. Responderás {r} preguntas. El grupo verá tus elecciones cuando el anfitrión las revele.|Já são {n} pessoas. Você vai responder {r} perguntas. O grupo verá suas escolhas quando o anfitrião revelar.
+leagueJoin|You’re invited to a league|Te han invitado a una liga|Você foi convidado para uma liga
+leagueJoinP|{n} people are in so far. Everyone in the league sees each name and its weekly points.|Hay {n} personas hasta ahora. Todos en la liga ven cada nombre y sus puntos semanales.|Já são {n} pessoas. Todos na liga veem cada nome e seus pontos da semana.
+joinAs|Join as {x}|Entrar como {x}|Entrar como {x}
+createAs|Create as {x}|Crear como {x}|Criar como {x}
+inN|{n} in, {k} finished|{n} dentro, {k} han terminado|{n} entraram, {k} terminaram
+hostT|host|anfitrión|anfitrião
+doneM|finished|ha terminado|terminou
+playing|still choosing|eligiendo|escolhendo
+revealG|Reveal the result|Revelar el resultado|Revelar o resultado
+revealN|You can reveal once three people have finished.|Podrás revelarlo cuando terminen tres personas.|Você pode revelar quando três pessoas terminarem.
+revealW|The host reveals the result when everyone’s ready.|El anfitrión revela el resultado cuando todos estén listos.|O anfitrião revela o resultado quando todos estiverem prontos.
+closeG|Close to new people|Cerrar a más gente|Fechar para novas pessoas
+closedG|Closed to new people.|Cerrado a más gente.|Fechado para novas pessoas.
+leaveG|Leave and delete my picks|Salir y borrar mis elecciones|Sair e apagar minhas escolhas
+delG|Delete this group for everyone|Borrar este grupo para todos|Apagar este grupo para todos
+leftG|Done. That’s deleted.|Hecho. Borrado.|Pronto. Apagado.
+matrixH|Who thinks like whom|Quién piensa como quién|Quem pensa como quem
+matrixP|Each square is how close two people were.|Cada casilla indica lo cerca que estuvieron dos personas.|Cada quadrado mostra quão perto duas pessoas ficaram.
+groupR|{n}% in sync|{n}% en sintonía|{n}% em sintonia
+groupRP|The average of every pair in the group.|La media de todas las parejas del grupo.|A média de todos os pares do grupo.
+youLike|You were closest to {x}: {n}%.|Tu más parecido: {x}, {n}%.|Você ficou mais perto de {x}: {n}%.
+agreeMost|Most agreed on: {q} {x}, {n} of {m}.|Mayor acuerdo: {q} {x}, {n} de {m}.|Maior acordo: {q} {x}, {n} de {m}.
+groupShare|Our group of {m} is {n}% in sync on Same Brain. Could yours beat that?|Nuestro grupo de {m} está {n}% en sintonía en Same Brain. ¿Y el vuestro?|Nosso grupo de {m} está {n}% em sintonia no Same Brain. E o seu?
+e_closed|This group is closed to new people.|Este grupo está cerrado a más gente.|Este grupo está fechado para novas pessoas.
+e_full|This group already has ten people.|Este grupo ya tiene diez personas.|Este grupo já tem dez pessoas.
+e_alias_taken|Someone just took that name. Pick another.|Alguien acaba de coger ese nombre. Elige otro.|Alguém acabou de pegar esse nome. Escolha outro.
+e_too_few|Three people need to finish first.|Antes tienen que terminar tres personas.|Três pessoas precisam terminar antes.
+need20|{n} of 20 votes so far. Come back to see how everyone else chose.|{n} de 20 votos hasta ahora. Vuelve para ver qué eligieron los demás.|{n} de 20 votos até agora. Volte para ver o que os outros escolheram.

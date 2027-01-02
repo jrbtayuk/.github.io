@@ -1,0 +1,238 @@
+@couples
+en|Couples|For two people who share a fridge, or want to.
+es|Parejas|Para dos personas que comparten nevera, o quieren compartirla.
+pt-BR|Casais|Para duas pessoas que dividem a geladeira, ou querem dividir.
+en|You find four holiday cottages. Which one do you book?|Up on the hillside|Right by the sea|Deep in the woods|In the village
+es|Encontráis cuatro casas para las vacaciones. ¿Cuál reserváis?|En la ladera|Junto al mar|En pleno bosque|En el pueblo
+pt-BR|Vocês acham quatro casas de férias. Qual reservam?|No alto da colina|À beira-mar|No meio da mata|No vilarejo
+en|It’s pouring on date night. What’s the plan?|Cinema|Cook together|Board games|A museum
+es|Llueve a cántaros y teníais una cita. ¿Qué hacéis?|Cine|Cocinar juntos|Juegos de mesa|Un museo
+pt-BR|Chove muito na noite do encontro. Qual é o plano?|Cinema|Cozinhar juntos|Jogos de tabuleiro|Um museu
+en|Sunday is completely free. How does it start?|Breakfast out|Staying in bed|A long walk|Coffee and the news
+es|Tenéis el domingo libre. ¿Cómo empieza?|Desayuno fuera|Sin salir de la cama|Un paseo largo|Café y noticias
+pt-BR|O domingo está livre. Como ele começa?|Café da manhã fora|Ficar na cama|Uma caminhada longa|Café e notícias
+en|One job at home is yours forever. Which do you take?|Cooking|Laundry|Tidying up|Choosing the music
+es|Una tarea de casa es tuya para siempre. ¿Cuál eliges?|Cocinar|La colada|Ordenar|Elegir la música
+pt-BR|Uma tarefa da casa é sua para sempre. Qual você escolhe?|Cozinhar|Lavar a roupa|Arrumar|Escolher a música
+en|You win a made-up fortune. What comes first?|A huge trip|A new home|Quitting work|Gifts for everyone
+es|Ganáis una fortuna imaginaria. ¿Qué va primero?|Un gran viaje|Una casa nueva|Dejar el trabajo|Regalos para todos
+pt-BR|Vocês ganham uma fortuna imaginária. O que vem primeiro?|Uma grande viagem|Uma casa nova|Largar o trabalho|Presentes para todos
+en|Pick the evening.|Watching the sunset|Lights of the city|By a fire|First snow outside
+es|Elige la noche.|Ver la puesta de sol|Las luces de la ciudad|Junto al fuego|La primera nevada
+pt-BR|Escolha a noite.|Ver o pôr do sol|As luzes da cidade|Perto do fogo|A primeira neve
+en|Something new joins the home. What is it?|A dog|A cat|Far too many plants|Nothing, it’s perfect
+es|Alguien nuevo llega a casa. ¿Quién?|Un perro|Un gato|Demasiadas plantas|Nadie, está perfecta
+pt-BR|Algo novo chega à casa. O que é?|Um cachorro|Um gato|Plantas demais|Nada, está perfeita
+en|It’s your anniversary. What makes the day?|A theme park|An art class|Time on the water|A quiet dinner
+es|Es vuestro aniversario. ¿Qué lo hace especial?|Un parque de atracciones|Una clase de arte|Un rato en el agua|Una cena tranquila
+pt-BR|É o aniversário de vocês. O que faz o dia?|Um parque de diversões|Uma aula de arte|Um passeio de barco|Um jantar tranquilo
+en|You’ve got good news. How do you tell them?|Ring straight away|Write it down|A voice note|Wait until they’re home
+es|Tienes una buena noticia. ¿Cómo se la cuentas?|Llamas enseguida|Por escrito|Un audio|Esperas a que llegue
+pt-BR|Você tem uma boa notícia. Como conta?|Liga na hora|Por escrito|Um áudio|Espera chegar em casa
+en|You’re lost on a walk. What do you do?|Follow the compass|Check the map|Ask somebody|Trust your luck
+es|Os perdéis paseando. ¿Qué haces?|Seguir la brújula|Mirar el mapa|Preguntar a alguien|Confiar en la suerte
+pt-BR|Vocês se perdem numa caminhada. O que você faz?|Segue a bússola|Olha o mapa|Pergunta a alguém|Confia na sorte
+@friends
+en|Best friends|How well do you really know each other?
+es|Mejores amigos|¿Cuánto os conocéis de verdad?
+pt-BR|Melhores amigos|Quanto vocês se conhecem de verdade?
+en|Friday night, no plans. Where do you end up?|Dancing|Getting pizza|Gaming|At the park
+es|Viernes por la noche y sin planes. ¿Dónde acabáis?|Bailando|Comiendo pizza|Jugando a la consola|En el parque
+pt-BR|Sexta à noite, sem planos. Onde vocês vão parar?|Dançando|Comendo pizza|Jogando videogame|No parque
+en|Road trip. What’s your job in the car?|Driver|Music|Snacks|Directions
+es|Viaje en coche. ¿Cuál es tu trabajo?|Conducir|La música|La comida|El mapa
+pt-BR|Viagem de carro. Qual é a sua função?|Dirigir|A música|Os lanches|O mapa
+en|It’s midnight and you’re both starving. What do you get?|Chips|Dumplings|Tacos|Noodles
+es|Es medianoche y tenéis hambre. ¿Qué pedís?|Patatas fritas|Empanadillas al vapor|Tacos|Fideos
+pt-BR|É meia-noite e a fome bateu. O que vocês pedem?|Batata frita|Guioza|Tacos|Macarrão oriental
+en|You’re meeting at seven. What’s true at seven?|You’re there early|You’re running|You’re in a taxi|You’re still at home
+es|Habéis quedado a las siete. ¿Qué pasa a las siete?|Ya estás allí|Vas corriendo|Vas en taxi|Sigues en casa
+pt-BR|O encontro é às sete. O que acontece às sete?|Você já chegou|Está correndo|Está no táxi|Ainda está em casa
+en|Pick a competition you’d take far too seriously.|Karaoke|Bowling|Darts|A TV quiz
+es|Elige una competición que te tomarías demasiado en serio.|Karaoke|Bolos|Dardos|Un concurso de la tele
+pt-BR|Escolha uma competição que você levaria a sério demais.|Karaokê|Boliche|Dardos|Um quiz da TV
+en|A free week away together. Where?|An island|A big city|Camping|The snow
+es|Una semana gratis juntos. ¿Dónde?|Una isla|Una gran ciudad|De acampada|La nieve
+pt-BR|Uma semana de graça juntos. Onde?|Uma ilha|Uma cidade grande|Acampando|Na neve
+en|You find money in an old coat. What happens to it?|A treat|Dinner for two|Concert tickets|Savings
+es|Encuentras dinero en un abrigo viejo. ¿Qué haces?|Un capricho|Cena para dos|Entradas de concierto|Lo ahorras
+pt-BR|Você acha dinheiro num casaco velho. O que faz?|Um mimo|Jantar para dois|Ingressos de show|Guarda
+en|Your friend does something hilarious. You…|Take a photo|Keep it secret|Tell everyone|Can’t stop laughing
+es|Tu amigo hace algo divertidísimo. Tú…|Haces una foto|Guardas el secreto|Se lo cuentas a todos|No paras de reír
+pt-BR|Seu amigo faz algo hilário. Você…|Tira uma foto|Guarda segredo|Conta para todos|Não para de rir
+en|The picnic is rained off. Plan B?|Bowling|Shops|A café|Go anyway
+es|La lluvia estropea el pícnic. ¿Plan B?|Bolos|De tiendas|Una cafetería|Ir igualmente
+pt-BR|A chuva estraga o piquenique. Plano B?|Boliche|Lojas|Um café|Ir mesmo assim
+en|What are you in the group?|The brave one|The planner|The joker|The protector
+es|¿Qué eres en el grupo?|La persona valiente|Quien planifica|Quien hace reír|Quien cuida
+pt-BR|O que você é no grupo?|A pessoa corajosa|Quem planeja|Quem faz rir|Quem protege
+@firstdate
+en|First dates|Easy questions for two people still finding out.
+es|Primeras citas|Preguntas fáciles para dos personas que se están conociendo.
+pt-BR|Primeiros encontros|Perguntas fáceis para quem ainda está se conhecendo.
+en|Where should a first date be?|A café|A park|A gallery|Somewhere with great food
+es|¿Dónde debería ser una primera cita?|Una cafetería|Un parque|Una galería|Un sitio con buena comida
+pt-BR|Onde deve ser um primeiro encontro?|Um café|Um parque|Uma galeria|Um lugar com boa comida
+en|Which table do you choose?|By the window|The corner sofa|At the bar|Outside
+es|¿Qué mesa eliges?|Junto a la ventana|El sofá del rincón|En la barra|Fuera
+pt-BR|Que mesa você escolhe?|Perto da janela|O sofá do canto|No balcão|Do lado de fora
+en|The date needs an activity. Which?|Bowling|A rowing boat|A funfair|A bookshop
+es|Hace falta un plan. ¿Cuál?|Bolos|Una barca de remos|Una feria|Una librería
+pt-BR|O encontro precisa de uma atividade. Qual?|Boliche|Um barco a remo|Um parque de diversões|Uma livraria
+en|You arrive ten minutes early. What do you do?|Wait at the door|Look at your phone|Walk round the block|Order for both of you
+es|Llegas diez minutos antes. ¿Qué haces?|Esperar en la puerta|Mirar el móvil|Dar una vuelta|Pedir para los dos
+pt-BR|Você chega dez minutos antes. O que faz?|Espera na porta|Olha o celular|Dá uma volta|Pede para os dois
+en|One dish to share. Which?|Pasta|Sushi|Pizza|A giant salad
+es|Un plato para compartir. ¿Cuál?|Pasta|Sushi|Pizza|Una ensalada enorme
+pt-BR|Um prato para dividir. Qual?|Massa|Sushi|Pizza|Uma salada gigante
+en|What would you happily talk about for an hour?|Music|Films|Books|Travel
+es|¿De qué hablarías una hora entera?|Música|Cine|Libros|Viajes
+pt-BR|Sobre o que você falaria por uma hora?|Música|Filmes|Livros|Viagens
+en|It starts raining on the walk. What now?|Run for it|Share an umbrella|Duck into a museum|Find hot chocolate
+es|Empieza a llover durante el paseo. ¿Y ahora?|Correr|Compartir paraguas|Entrar en un museo|Un chocolate caliente
+pt-BR|Começa a chover no passeio. E agora?|Correr|Dividir o guarda-chuva|Entrar num museu|Um chocolate quente
+en|The evening is going well. Where next?|A rooftop|Stargazing|A quiet walk|The last train home
+es|La noche va bien. ¿Dónde seguís?|Una azotea|A ver las estrellas|Un paseo tranquilo|El último tren a casa
+pt-BR|A noite vai bem. Para onde agora?|Um terraço|Ver as estrelas|Uma caminhada tranquila|O último trem para casa
+en|How do you say hello?|A handshake|A wave|A hug|A smile
+es|¿Cómo saludas?|La mano|Un gesto|Un abrazo|Una sonrisa
+pt-BR|Como você cumprimenta?|Aperto de mão|Um aceno|Um abraço|Um sorriso
+en|It went well. When do you arrange the next one?|Before you leave|A message that night|In a few days|Leave it to chance
+es|Ha ido bien. ¿Cuándo quedáis otra vez?|Antes de despediros|Un mensaje esa noche|En unos días|Lo que diga el azar
+pt-BR|Deu certo. Quando vocês marcam o próximo?|Antes de ir embora|Uma mensagem à noite|Em alguns dias|Deixa ao acaso
+@siblings
+en|Siblings|You grew up together. Prove it.
+es|Hermanos|Crecisteis juntos. Demostradlo.
+pt-BR|Irmãos|Vocês cresceram juntos. Provem.
+en|Family car journey. What do you fight over?|The front seat|The window|The music|Nothing, you’re asleep
+es|Viaje familiar en coche. ¿Por qué discutís?|El asiento de delante|La ventanilla|La música|Por nada, duermes
+pt-BR|Viagem de carro em família. Qual é a briga?|O banco da frente|A janela|A música|Nenhuma, você dorme
+en|The last of the food is on the table. What do you grab?|Cake|Chips|Potatoes|The last of the chicken
+es|Queda lo último en la mesa. ¿Qué coges?|Tarta|Patatas fritas|Patatas asadas|El último trozo de pollo
+pt-BR|Resta o fim da comida na mesa. O que você pega?|Bolo|Batata frita|Batata assada|O último pedaço de frango
+en|Rainy afternoon as kids. What were you doing?|Watching TV|Gaming|Inventing a contest|Reading
+es|Tarde de lluvia de pequeños. ¿Qué hacías?|Ver la tele|Videojuegos|Inventar una competición|Leer
+pt-BR|Tarde de chuva na infância. O que você fazia?|Via TV|Jogava videogame|Inventava uma disputa|Lia
+en|Which chore did you always avoid?|Hoovering|Washing up|Walking the dog|Taking out the bins
+es|¿Qué tarea evitabas siempre?|Barrer|Fregar los platos|Pasear al perro|Sacar la basura
+pt-BR|De qual tarefa você sempre fugia?|Varrer|Lavar a louça|Passear com o cachorro|Tirar o lixo
+en|Best childhood day out?|The beach|A campsite|A theme park|Grandma’s house
+es|¿La mejor excursión de la infancia?|La playa|Un camping|Un parque de atracciones|Casa de la abuela
+pt-BR|O melhor passeio da infância?|A praia|Acampamento|Parque de diversões|Casa da avó
+en|You both want the same present. What is it?|The big mystery box|A soft toy|Sweets|Art supplies
+es|Los dos queréis el mismo regalo. ¿Cuál?|La caja misteriosa|Un peluche|Golosinas|Material de dibujo
+pt-BR|Vocês querem o mesmo presente. Qual?|A caixa misteriosa|Um bicho de pelúcia|Doces|Material de desenho
+en|Something got broken. What did you do?|Said nothing|Acted innocent|Told on them|Solved the case
+es|Se rompió algo. ¿Qué hiciste?|No decir nada|Hacerte el inocente|Chivarte|Resolver el caso
+pt-BR|Algo quebrou. O que você fez?|Não falou nada|Se fez de inocente|Entregou o outro|Resolveu o caso
+en|Where was the best hiding place?|Under the bed|Up high|Outside|Behind the sofa
+es|¿Cuál era el mejor escondite?|Debajo de la cama|En lo alto|Fuera|Detrás del sofá
+pt-BR|Qual era o melhor esconderijo?|Embaixo da cama|No alto|Lá fora|Atrás do sofá
+en|Who wins matters most in…|Racing|Jigsaws and games|Singing|Swimming
+es|Ganar importa más en…|Las carreras|Puzles y juegos|Cantar|Nadar
+pt-BR|Ganhar importa mais em…|Corrida|Quebra-cabeças e jogos|Cantar|Nadar
+en|One family thing to keep forever?|The photo album|Home videos|The recipe for the biscuits|The old decorations
+es|¿Qué recuerdo familiar guardarías siempre?|El álbum de fotos|Los vídeos caseros|La receta de las galletas|Los adornos antiguos
+pt-BR|Que lembrança da família guardar para sempre?|O álbum de fotos|Os vídeos caseiros|A receita dos biscoitos|Os enfeites antigos
+@family
+en|Family|All ages. Pass the phone round the table.
+es|Familia|Para todas las edades. Pasad el móvil por la mesa.
+pt-BR|Família|Para todas as idades. Passe o celular pela mesa.
+en|Everyone’s hungry. What’s on the table?|A big stew|Pancakes|Pizza|Sandwiches
+es|Todos tienen hambre. ¿Qué hay en la mesa?|Un buen guiso|Tortitas|Pizza|Bocadillos
+pt-BR|Todo mundo está com fome. O que tem na mesa?|Um ensopado|Panquecas|Pizza|Sanduíches
+en|Pick tonight’s entertainment.|A board game|Cards|A film|A walk
+es|Elige el plan de esta noche.|Un juego de mesa|Cartas|Una película|Un paseo
+pt-BR|Escolha o programa de hoje.|Um jogo de tabuleiro|Baralho|Um filme|Uma caminhada
+en|Where should the next trip be?|The beach|The countryside|A castle|A city
+es|¿Adónde va el próximo viaje?|La playa|El campo|Un castillo|Una ciudad
+pt-BR|Para onde é a próxima viagem?|A praia|O campo|Um castelo|Uma cidade
+en|Best seat in the house?|The old armchair|By the heater|The window|The kitchen table
+es|¿El mejor sitio de la casa?|El sillón de siempre|Junto a la calefacción|La ventana|La mesa de la cocina
+pt-BR|O melhor lugar da casa?|A poltrona antiga|Perto do calor|A janela|A mesa da cozinha
+en|A surprise party. What’s your job?|The cake|Decorations|Cleaning up|The food
+es|Una fiesta sorpresa. ¿De qué te encargas?|La tarta|Los adornos|Limpiar|La comida
+pt-BR|Uma festa surpresa. Qual é a sua parte?|O bolo|A decoração|A limpeza|A comida
+en|How do you all travel?|Train|Car|Ferry|Bikes
+es|¿Cómo viajáis?|Tren|Coche|Ferri|Bicicletas
+pt-BR|Como vocês viajam?|Trem|Carro|Balsa|Bicicletas
+en|You get a small garden. What goes in first?|Seeds to watch grow|Tomatoes|Flowers|A tree
+es|Os regalan un jardincito. ¿Qué plantáis primero?|Semillas para verlas crecer|Tomates|Flores|Un árbol
+pt-BR|Vocês ganham um jardim pequeno. O que plantam primeiro?|Sementes para ver crescer|Tomates|Flores|Uma árvore
+en|Packing for a weekend. What gets forgotten?|A whole suitcase|The favourite toy|The snacks|The books
+es|Hacéis la maleta. ¿Qué se olvida?|Una maleta entera|El juguete favorito|La merienda|Los libros
+pt-BR|Arrumando as malas. O que fica para trás?|Uma mala inteira|O brinquedo favorito|Os lanches|Os livros
+en|What makes bedtime better?|A story|A song|The moon at the window|Warm milk
+es|¿Qué mejora la hora de dormir?|Un cuento|Una canción|La luna en la ventana|Leche caliente
+pt-BR|O que deixa a hora de dormir melhor?|Uma história|Uma música|A lua na janela|Leite morno
+en|The family gets a pet. Which?|Fish|A tortoise|A rabbit|A parrot
+es|La familia adopta una mascota. ¿Cuál?|Peces|Una tortuga|Un conejo|Un loro
+pt-BR|A família ganha um bicho. Qual?|Peixes|Uma tartaruga|Um coelho|Um papagaio
+@colleagues
+en|Colleagues|A two-minute break. No feelings required.
+es|Compañeros de trabajo|Un descanso de dos minutos. Sin ponerse serios.
+pt-BR|Colegas de trabalho|Uma pausa de dois minutos. Sem papo sério.
+en|Which desk do you take?|By the window|Near the door|Beside the plant|Next to the coffee
+es|¿Qué mesa eliges?|Junto a la ventana|Cerca de la puerta|Al lado de la planta|Junto al café
+pt-BR|Que mesa você escolhe?|Perto da janela|Perto da porta|Ao lado da planta|Perto do café
+en|When do you do your best work?|First thing|Around midday|Mid-afternoon|After one more email
+es|¿Cuándo trabajas mejor?|A primera hora|Al mediodía|A media tarde|Después de un correo más
+pt-BR|Quando você trabalha melhor?|Logo cedo|Por volta do meio-dia|No meio da tarde|Depois de mais um e-mail
+en|Lunch. What does it look like?|Brought from home|Something quick|A run instead|A proper sit-down
+es|La comida. ¿Cómo es?|Traída de casa|Algo rápido|Salir a correr|Sentarse con calma
+pt-BR|O almoço. Como é?|Trazido de casa|Algo rápido|Uma corrida|Sentar com calma
+en|How would you explain a new idea?|A short note|Say it out loud|A chart|A drawing
+es|¿Cómo explicarías una idea nueva?|Una nota breve|De palabra|Un gráfico|Un dibujo
+pt-BR|Como você explicaria uma ideia nova?|Uma nota curta|Falando|Um gráfico|Um desenho
+en|Something appears in the kitchen. What do you hope it is?|Doughnuts|Fruit|Chocolate|Nuts
+es|Aparece algo en la cocina. ¿Qué esperas que sea?|Dónuts|Fruta|Chocolate|Frutos secos
+pt-BR|Algo aparece na copa. O que você espera que seja?|Donuts|Frutas|Chocolate|Castanhas
+en|Team afternoon. Your vote?|Bowling|A meal|A puzzle room|A walk outside
+es|Tarde de equipo. ¿Tu voto?|Bolos|Una comida|Una sala de escape|Un paseo
+pt-BR|Tarde da equipe. Seu voto?|Boliche|Uma refeição|Uma sala de enigmas|Uma caminhada
+en|What should the room sound like?|Headphones on|Silence|Quiet radio|A bit of chat
+es|¿Cómo debería sonar la sala?|Auriculares puestos|En silencio|Radio bajita|Algo de charla
+pt-BR|Como deve ser o som da sala?|Fones de ouvido|Silêncio|Rádio baixinho|Um pouco de conversa
+en|Your meeting is four floors up. How do you go?|The lift|The stairs|A slow walk|A minute late
+es|La reunión es cuatro pisos más arriba. ¿Cómo subes?|En ascensor|Por las escaleras|Sin prisa|Un minuto tarde
+pt-BR|A reunião é quatro andares acima. Como você vai?|De elevador|De escada|Sem pressa|Com um minuto de atraso
+en|How do you improve a long meeting?|Move it|Cut it in half|Add coffee|Stand up for it
+es|¿Cómo mejoras una reunión larga?|Cambiarla de día|Acortarla a la mitad|Con café|De pie
+pt-BR|Como melhorar uma reunião longa?|Mudar o dia|Cortar pela metade|Com café|Fazer em pé
+en|What’s always in your bag?|A snack for later|A mystery cable|An extra layer|An umbrella
+es|¿Qué llevas siempre en la bolsa?|Algo para picar|Un cable misterioso|Una prenda más|Un paraguas
+pt-BR|O que sempre está na sua bolsa?|Um lanche|Um cabo misterioso|Um agasalho|Um guarda-chuva
+@distance
+en|Long-distance friends|Different places. Same brain?
+es|Amigos a distancia|Lugares distintos. ¿Mismo cerebro?
+pt-BR|Amigos a distância|Lugares diferentes. Mesmo cérebro?
+en|How do you like to catch up?|A phone call|Video|A long message|Something in the post
+es|¿Cómo te gusta poneros al día?|Una llamada|Vídeo|Un mensaje largo|Algo por correo
+pt-BR|Como você gosta de pôr o papo em dia?|Uma ligação|Vídeo|Uma mensagem longa|Algo pelo correio
+en|Different time zones. Who gives way?|You get up early|You stay up late|Meet in the middle|Only special days
+es|Husos horarios distintos. ¿Quién cede?|Madrugas tú|Trasnochas tú|A medio camino|Solo días especiales
+pt-BR|Fusos diferentes. Quem cede?|Você acorda cedo|Você dorme tarde|No meio do caminho|Só em dias especiais
+en|An evening together, online. What do you do?|Watch the same film|Play something|Cook the same dish|Swap songs
+es|Una noche juntos en línea. ¿Qué hacéis?|Ver la misma película|Jugar a algo|Cocinar lo mismo|Intercambiar canciones
+pt-BR|Uma noite juntos on-line. O que vocês fazem?|Ver o mesmo filme|Jogar algo|Cozinhar o mesmo prato|Trocar músicas
+en|They’re visiting. Where do you meet them?|On the platform|At arrivals|At your front door|At a café nearby
+es|Viene de visita. ¿Dónde os encontráis?|En el andén|En llegadas|En tu puerta|En una cafetería cercana
+pt-BR|Seu amigo vem visitar. Onde vocês se encontram?|Na plataforma|No desembarque|Na sua porta|Num café perto
+en|You send a small parcel. What’s inside?|A letter|A photo|Local sweets|Silly socks
+es|Envías un paquetito. ¿Qué lleva?|Una carta|Una foto|Dulces de tu zona|Calcetines graciosos
+pt-BR|Você manda um pacotinho. O que tem dentro?|Uma carta|Uma foto|Doces da região|Meias engraçadas
+en|Pick somewhere halfway to meet.|Wherever the map says|An island|A city neither knows|The mountains
+es|Elige un punto intermedio para veros.|Donde diga el mapa|Una isla|Una ciudad nueva para ambos|La montaña
+pt-BR|Escolha um ponto no meio do caminho.|Onde o mapa mandar|Uma ilha|Uma cidade nova para os dois|As montanhas
+en|What do you always end up talking about?|The weather|Food|Old jokes|Future plans
+es|¿De qué acabáis hablando siempre?|Del tiempo|De comida|De bromas antiguas|De planes
+pt-BR|Sobre o que vocês sempre acabam falando?|O tempo|Comida|Piadas antigas|Planos
+en|How do you share a great moment?|A photo|A voice note|A message|Save it for when you meet
+es|¿Cómo compartes un gran momento?|Una foto|Un audio|Un mensaje|Lo guardas para cuando os veáis
+pt-BR|Como você divide um momento ótimo?|Uma foto|Um áudio|Uma mensagem|Guarda para quando se encontrarem
+en|First sight to show a visitor?|The bridge|The tallest tower|Somewhere very old|The stadium
+es|¿Qué le enseñas primero a una visita?|El puente|La torre más alta|Un lugar muy antiguo|El estadio
+pt-BR|O que mostrar primeiro a uma visita?|A ponte|A torre mais alta|Um lugar bem antigo|O estádio
+en|Finally in the same place. What first?|A party|Exploring|The sofa, all day|A long hike
+es|Por fin en el mismo sitio. ¿Qué hacéis primero?|Una fiesta|Explorar|Sofá todo el día|Una caminata larga
+pt-BR|Finalmente no mesmo lugar. O que fazer primeiro?|Uma festa|Explorar|Sofá o dia todo|Uma trilha longa

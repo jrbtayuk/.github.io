@@ -1,0 +1,105 @@
+import { angles, changes, colours, crowds, digits, edges, flankers, lines, MoreId, passage, patterns, rotations, searches, sums, tracks, wave } from '../../shared/more';
+import { toScene } from '../../shared/scoring';
+import { alt, cta, h, lang, num, paint, press, say, t } from './core';
+type Dev = 'touch' | 'mouse' | 'keyboard' | 'assist';
+export type R = { test: string; seed: string; ranked: boolean; over: boolean; cleanup: (() => void)[] };
+export type Kit = { watch: (r: any) => void; later: (r: any, ms: number, f: () => void) => void; tag: (r: any, a: number, b: number) => HTMLElement; done: (r: any, data: any, dev: string) => void };
+const svg = (inner: string, vb = '0 0 1000 640', extra = '') => `<svg aria-hidden="true" focusable="false" viewBox="${vb}" stroke="#191920" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" ${extra}>${inner}</svg>`;
+const pic = (inner: string, label = t('seeOnly')) => h('div', { class: 'hm-scene static', role: 'img', 'aria-label': label, html: svg(inner) });
+const devOf = (e: Event): Dev => ((e as PointerEvent).pointerType === 'mouse' ? 'mouse' : (e as MouseEvent).detail === 0 ? 'keyboard' : (e as PointerEvent).pointerType ? 'touch' : 'mouse');
+const typedOn = () => (matchMedia('(hover:hover) and (pointer:fine)').matches ? 'keyboard' : 'touch');
+/** A run of questions answered by pressing one of a few buttons. */
+function quiz(r: R, k: Kit, n: number, show: (i: number, answer: (v: number, e: Event) => void) => (Node | null)[], after?: (i: number, v: number) => boolean) {
+  const p: number[] = []; let dev: Dev = 'mouse', busy = false;
+  const step = () => { busy = false; paint([k.tag(r, p.length + 1, n), ...show(p.length, (v, e) => { if (busy || r.over) return; busy = true; dev = devOf(e); p.push(v); if ((after && !after(p.length - 1, v)) || p.length === n) k.done(r, { p }, dev); else step(); })], p.length > 0); }; step();
+}
+const tileBtn = (label: string, style: string, on: (e: Event) => void, inner = '') => h('button', { type: 'button', class: 'hm-tl', 'aria-label': label, style, onclick: on, html: inner });
+const grid = (cols: number, kids: Node[], w = 400) => h('div', { class: 'hm-tg', role: 'group', style: `grid-template-columns:repeat(${cols},1fr);max-width:${w}px` }, ...kids);
+
+function colour(r: R, k: Kit) { const q = colours(r.seed); quiz(r, k, q.length, (i, a) => { const c = q[i], hsl = (l: number) => `hsl(${c.hue} 62% ${l}%)`; return [h('h2', {}, t('h_colour')), grid(c.side, Array.from({ length: c.side ** 2 }, (_, j) => tileBtn(t('tile', { n: j + 1 }), `aspect-ratio:1;background:${hsl(j === c.odd ? c.light + c.gap : c.light)}`, (e) => a(j, e))), 330)]; }, (i, v) => v === q[i].odd); }
+function search(r: R, k: Kit) {
+  const q = searches(r.seed), ms: number[] = []; let miss = 0, dev: Dev = 'mouse'; k.watch(r);
+  const step = () => { const c = q[ms.length]; let t0 = 0; const note = h('p', { class: 'hm-note', role: 'status' }, ' '), T = 'M-15-16H15M0-16V17', L = 'M-12-16V16H13';
+    paint([k.tag(r, ms.length + 1, 5), h('h2', {}, t('findT')), grid(6, c.turn.map((u, i) => { const b = tileBtn(t('tile', { n: i + 1 }), '', () => {}, svg(`<path d="${i === c.at ? T : L}" fill="none" stroke-width="6" transform="rotate(${i === c.at ? 0 : u * 90})"/>`, '-26 -26 52 52')); press(b, (at, d) => { if (r.over || !t0) return; dev = d; if (i !== c.at) { miss++; note.textContent = t('missT'); if (miss > 40) k.done(r, { ms: [], miss }, dev); return; } const v = Math.round(at - t0); if (v < 150) return; ms.push(Math.min(v, 60000)); t0 = 0; ms.length < 5 ? step() : k.done(r, { ms, miss }, dev); }); return b; }), 360), note], ms.length > 0);
+    requestAnimationFrame(() => { t0 = performance.now(); }); };
+  paint([k.tag(r, 1, 5), h('h2', {}, t('h_search')), cta(t('begin_'), step)]);
+}
+function track(r: R, k: Kit) {
+  const q = tracks(r.seed), p: number[][] = []; let dev: Dev = 'mouse'; k.watch(r);
+  const step = () => { const c = q[p.length], pos = c.dots.map((d) => ({ x: d.x, y: d.y, vx: Math.cos(d.a), vy: Math.sin(d.a) })), h2 = h('h2', {}, t('remember')), box = h('div', { class: 'hm-scene static', role: 'group', 'aria-label': t('seeOnly') }), picks = new Set<number>();
+    const dots = pos.map((_, i) => h('button', { type: 'button', class: 'hm-dotb' + (c.want.includes(i) ? ' on' : ''), disabled: true, 'aria-pressed': 'false', 'aria-label': t('tile', { n: i + 1 }) })), place = () => dots.forEach((d, i) => { d.style.left = pos[i].x / 10 + '%'; d.style.top = pos[i].y / 6.4 + '%'; });
+    const go = cta(t('confirm'), (e) => { if (picks.size !== c.want.length) return say(t('whichD', { n: num(c.want.length) })); dev = devOf(e); p.push([...picks]); p.length < 4 ? step() : k.done(r, { p }, dev); }, { 'aria-disabled': 'true', 'data-go': '', style: 'visibility:hidden' });
+    box.append(...dots); place(); paint([k.tag(r, p.length + 1, 4), h2, box, go]);
+    k.later(r, 1700, () => { h2.textContent = t('followD'); dots.forEach((d) => d.classList.remove('on')); let last = performance.now(); const end = last + 4000, V = 0.2 + p.length * 0.03; const f = (now: number) => { if (r.over) return; const dt = Math.min(40, now - last); last = now; pos.forEach((d) => { d.x += d.vx * V * dt; d.y += d.vy * V * dt; if (d.x < 50 || d.x > 950) { d.vx *= -1; d.x = Math.max(50, Math.min(950, d.x)); } if (d.y < 50 || d.y > 590) { d.vy *= -1; d.y = Math.max(50, Math.min(590, d.y)); } });
+      // Keep dots from hiding behind one another.
+      for (let i = 0; i < pos.length; i++) for (let j = 0; j < i; j++) { const dx = pos[i].x - pos[j].x, dy = pos[i].y - pos[j].y, g = Math.hypot(dx, dy) || 1; if (g < 96) { const s = (96 - g) / 2; pos[i].x += (dx / g) * s; pos[i].y += (dy / g) * s; pos[j].x -= (dx / g) * s; pos[j].y -= (dy / g) * s; [pos[i].vx, pos[j].vx] = [pos[j].vx, pos[i].vx]; [pos[i].vy, pos[j].vy] = [pos[j].vy, pos[i].vy]; } }
+      place(); if (now < end) return void requestAnimationFrame(f); h2.textContent = t('whichD', { n: num(c.want.length) }); say(h2.textContent); go.style.visibility = ''; dots.forEach((d, i) => { (d as HTMLButtonElement).disabled = false; d.onclick = () => { picks.has(i) ? picks.delete(i) : picks.size < c.want.length && picks.add(i); dots.forEach((z, j) => { z.classList.toggle('on', picks.has(j)); z.setAttribute('aria-pressed', String(picks.has(j))); }); go.toggleAttribute('aria-disabled', picks.size !== c.want.length); if (picks.size !== c.want.length) go.setAttribute('aria-disabled', 'true'); }; }); }; requestAnimationFrame(f); }); }; step();
+}
+function typing(r: R, k: Kit) {
+  const L = lang === 'es' ? 'es' : lang === 'pt-BR' ? 'pt' : 'en', text = passage(r.seed, L), dev = `${typedOn()}-${L}`; k.watch(r); let t0 = 0;
+  const show = h('p', { class: 'hm-pass', lang: L }), left = h('p', { class: 'hm-note', role: 'status' }, t('secsLeft', { n: num(30) })), box = h('textarea', { class: 'hm-ta', rows: 4, 'aria-label': t('typeH'), placeholder: t('typeH'), autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' }) as HTMLTextAreaElement;
+  const mark = () => { const n = box.value.length; show.replaceChildren(h('span', { class: 'did' }, text.slice(0, n)), h('span', { class: 'now' }, text[n] || ''), text.slice(n + 1)); const c = show.querySelector<HTMLElement>('.now'); if (c) show.scrollTop = c.offsetTop - show.offsetTop - 34; };
+  ['paste', 'drop'].forEach((x) => box.addEventListener(x, (e) => e.preventDefault()));
+  box.addEventListener('input', () => { if (r.over) return; if (!t0) { t0 = performance.now(); const tick = () => { const s = Math.ceil((30000 - (performance.now() - t0)) / 1000); left.textContent = t('secsLeft', { n: num(Math.max(0, s)) }); if (s > 0) return k.later(r, 250, tick); box.disabled = true; k.done(r, { text: box.value.slice(0, 700), ms: Math.round(performance.now() - t0), lang: L }, dev); }; k.later(r, 250, tick); } mark(); });
+  mark(); paint([k.tag(r, 1, 1), show, box, left]); box.focus({ preventScroll: true });
+}
+const numInput = (label: string) => h('input', { type: 'text', inputmode: 'numeric', pattern: '[0-9]*', autocomplete: 'off', class: 'hm-in1', 'aria-label': label }) as HTMLInputElement;
+function numbers(r: R, k: Kit) {
+  const q = digits(r.seed), a: string[] = []; k.watch(r);
+  const step = () => { const n = q[a.length], show = h('p', { class: 'hm-num', style: 'font-size:clamp(30px,9cqi,58px);letter-spacing:.06em' }, n); paint([k.tag(r, a.length + 1, q.length), h('h2', {}, t('memorise')), show]);
+    k.later(r, 900 + n.length * 430, () => { const i = numInput(t('whatNum')), ok = () => { if (!i.value) return; a.push(i.value.replace(/\D/g, '').slice(0, 24)); a[a.length - 1] === n && a.length < q.length ? step() : k.done(r, { a }, typedOn()); }; i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ok(); } }); paint([k.tag(r, a.length + 1, q.length), h('h2', {}, t('whatNum')), i, cta(t('confirm'), ok, { 'data-go': '' })]); i.focus({ preventScroll: true }); }); }; step();
+}
+function edge(r: R, k: Kit) {
+  const q = edges(r.seed), p: number[] = [], D = t('dirs').split(','); let dev: Dev = 'mouse', live = false; k.watch(r);
+  const h2 = h('h2', {}, t('eyes')), head = h('div', {}), ring = h('div', { class: 'hm-ring', role: 'group', 'aria-label': t('whereD') }, h('span', { class: 'hm-fix', 'aria-hidden': 'true' }, '+')), at = (i: number) => { const a = (i / 8) * 6.2832 - 1.5708; return `left:${50 + 42 * Math.cos(a)}%;top:${50 + 42 * Math.sin(a)}%`; };
+  const bs = D.map((d, i) => h('button', { type: 'button', class: 'hm-eb', 'aria-label': d, style: at(i), html: `<svg aria-hidden="true" viewBox="-12 -12 24 24" stroke="#191920" stroke-width="2.600" fill="none"><path d="M0 8V-7M-6-1 0-7 6-1" transform="rotate(${i * 45})"/></svg>` })), dot = h('span', { class: 'hm-flash', 'aria-hidden': 'true' }); ring.append(...bs, dot);
+  const step = () => { live = false; h2.textContent = t('eyes'); ring.classList.remove('ask'); head.replaceChildren(k.tag(r, p.length + 1, 12)); k.later(r, q[p.length].wait, () => { dot.setAttribute('style', at(q[p.length].dir) + ';opacity:1'); k.later(r, 110, () => { dot.setAttribute('style', 'opacity:0'); k.later(r, 180, () => { live = true; ring.classList.add('ask'); h2.textContent = t('whereD'); }); }); }); };
+  bs.forEach((b, i) => press(b, (_, d) => { if (!live || r.over) return; dev = d; live = false; p.push(i); p.length < 12 ? step() : k.done(r, { p }, dev); })); paint([head, h2, ring]); step();
+}
+function trace(r: R, k: Kit) {
+  const f = wave(r.seed), xs = Array.from({ length: 81 }, (_, i) => 100 + i * 10), d = xs.map((x, i) => `${i ? 'L' : 'M'}${x} ${f(x).toFixed(1)}`).join(''); let pts: [number, number][] = [], down = false, dev: Dev = 'mouse';
+  const msg = h('p', { class: 'hm-note', role: 'status' }, t('traceGo')), box = h('div', { class: 'hm-scene', style: 'touch-action:none', role: 'img', 'aria-label': t('seeOnly'), html: svg(`<path d="${d}" stroke="#beaaff" stroke-width="34" fill="none"/><path d="${d}" stroke-width="5" fill="none" stroke-dasharray="2 14"/><circle cx="100" cy="${f(100)}" r="24" fill="#8ce2bd"/><circle cx="900" cy="${f(900)}" r="24" fill="#ffcb63"/><path class="me" fill="none" stroke-width="9"/>`) }), line = () => box.querySelector('.me')!;
+  const add = (e: PointerEvent) => { const b = box.getBoundingClientRect(); for (const c of (e.getCoalescedEvents?.() || [e]) as PointerEvent[]) { const q = toScene(c.clientX - box.clientLeft, c.clientY - box.clientTop, { left: b.left, top: b.top, width: box.clientWidth, height: box.clientHeight }); if (q) pts.push([q.x, q.y]); } line().setAttribute('d', pts.map((q, i) => (i ? 'L' : 'M') + q[0] + ' ' + q[1]).join('')); };
+  box.addEventListener('pointerdown', (e) => { if (r.over) return; e.preventDefault(); dev = e.pointerType === 'mouse' ? 'mouse' : 'touch'; pts = []; down = true; try { box.setPointerCapture(e.pointerId); } catch { /* fine */ } add(e); });
+  box.addEventListener('pointermove', (e) => { if (down) add(e); });
+  const up = () => { if (!down || r.over) return; down = false; const x = pts.map((q) => q[0]), ok = pts.length >= 20 && Math.min(...x) <= 130 && Math.max(...x) >= 870; if (!ok) { msg.textContent = t('traceBad'); pts = []; line().setAttribute('d', ''); return; } const s = Math.ceil(pts.length / 390); k.done(r, { pts: pts.filter((_, i) => i % s === 0 || i === pts.length - 1) }, dev); };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); paint([k.tag(r, 1, 1), h('h2', {}, t('h_trace')), box, msg]);
+}
+function maths(r: R, k: Kit) {
+  const q = sums(r.seed), a: number[] = []; let t0 = 0; const ask = h('p', { class: 'hm-num', style: 'font-size:clamp(38px,11cqi,64px)' }, ''), i = numInput(t('sumL')), left = h('p', { class: 'hm-note' }, t('secsLeft', { n: num(45) })), next = () => { ask.textContent = q[a.length].q + ' ='; i.value = ''; i.focus({ preventScroll: true }); }, ok = () => { if (r.over || !/^\d{1,4}$/.test(i.value.trim())) return i.focus(); a.push(+i.value.trim()); a.length < q.length && next(); };
+  i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ok(); } });
+  paint([k.tag(r, 1, 1), h('h2', {}, t('h_maths')), cta(t('begin_'), () => { k.watch(r); t0 = performance.now(); paint([ask, i, cta(t('next'), ok, { 'data-go': '' }), left]); next(); const tick = () => { const s = Math.ceil((45000 - (performance.now() - t0)) / 1000); left.textContent = t('secsLeft', { n: num(Math.max(0, s)) }); if (s > 0) return k.later(r, 250, tick); k.done(r, { a, ms: Math.round(performance.now() - t0) }, typedOn()); }; k.later(r, 250, tick); })]);
+}
+function pattern(r: R, k: Kit) { const q = patterns(r.seed); quiz(r, k, 8, (i, a) => [h('p', { class: 'hm-num', style: 'font-size:clamp(26px,7.500cqi,46px);letter-spacing:-.02em' }, q[i].shown.map((x) => num(x)).join('  ') + '  ?'), h('h2', { style: 'font-size:24px' }, t('nextNum')), h('div', { class: 'hm-list two' }, ...q[i].opts.map((o, j) => h('button', { type: 'button', class: 'hm-choice', style: 'justify-content:center', onclick: (e: Event) => a(j, e) }, num(o))))]); }
+const C6 = ['#beaaff', '#d3e86e', '#ffcb63', '#ff9a7a', '#8fd0f5', '#fff'], G6 = ['●', '▲', '■', '◆', '★', '✚'];
+function change(r: R, k: Kit) {
+  const q = changes(r.seed), p: number[] = []; let dev: Dev = 'mouse'; k.watch(r);
+  const draw = (c: (typeof q)[0], after: boolean, hide: boolean, on?: (i: number, e: Event) => void) => grid(4, Array.from({ length: 16 }, (_, cell) => { const i = c.cells.indexOf(cell); if (i < 0 || hide) return h('span', { class: 'hm-tl no' }); const v = after && i === c.at ? c.to : c.col[i]; return on ? tileBtn(t('tile', { n: i + 1 }), `aspect-ratio:1;background:${C6[v]}`, (e) => on(i, e), G6[v]) : h('span', { class: 'hm-tl', style: `aspect-ratio:1;background:${C6[v]}` }, G6[v]); }), 300);
+  const step = () => { const c = q[p.length], tag = () => k.tag(r, p.length + 1, 8); paint([tag(), h('h2', {}, t('memorise')), draw(c, false, false)]); k.later(r, 900 + c.cells.length * 180, () => { paint([tag(), h('h2', {}, t('memorise')), draw(c, false, true)], false); k.later(r, 550, () => paint([tag(), h('h2', {}, t('changed')), draw(c, true, false, (i, e) => { if (r.over) return; dev = devOf(e); p.push(i); p.length < 8 ? step() : k.done(r, { p }, dev); })], false)); }); }; step();
+}
+function count(r: R, k: Kit) {
+  const q = crowds(r.seed), ms: number[] = [], a: number[] = []; k.watch(r); const S = ['<circle r="25"/>', '<path d="M0-28 27 21H-27Z"/>', '<rect x="-23" y="-23" width="46" height="46" rx="4"/>'];
+  const step = () => { const c = q[a.length]; let t0 = 0; const cols = 8, rows = Math.ceil(c.n / cols), art = c.kinds.map((z, i) => `<g transform="translate(${80 + (i % cols) * 120 + c.off[i][0]} ${(640 / rows) * (Math.floor(i / cols) + 0.5) + c.off[i][1]}) rotate(${z === 0 ? 0 : c.turn[i]})" fill="${C6[(i * 7 + z) % 5]}">${S[z]}</g>`).join(''), i = numInput(t(['countC', 'countT', 'countS'][c.want])), ok = () => { if (!/^\d{1,2}$/.test(i.value.trim())) return i.focus(); ms.push(Math.max(500, Math.min(180000, Math.round(performance.now() - t0)))); a.push(+i.value.trim()); a.length < 4 ? step() : k.done(r, { ms, a }, typedOn()); };
+    i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ok(); } }); paint([k.tag(r, a.length + 1, 4), h('h2', {}, t(['countC', 'countT', 'countS'][c.want])), pic(art), i, cta(t('confirm'), ok, { 'data-go': '' })]); if (typedOn() === 'keyboard') i.focus({ preventScroll: true }); requestAnimationFrame(() => { t0 = performance.now(); }); };
+  paint([k.tag(r, 1, 4), h('h2', {}, t('h_count')), cta(t('begin_'), step)]);
+}
+function longer(r: R, k: Kit) { const q = lines(r.seed); quiz(r, k, 12, (i, a) => [h('h2', {}, t('h_lines')), ...[0, 1].map((j) => h('button', { type: 'button', class: 'hm-lnb', 'aria-label': t(j ? 'lineB' : 'lineA'), onclick: (e: Event) => a(j, e), html: svg(`<path d="M${-q[i].L[j] / 2} 0H${q[i].L[j] / 2}" stroke-width="11" transform="translate(${350 + q[i].dx[j]} 75) rotate(${q[i].tilt[j]})"/>`, '0 0 700 150') }))]); }
+function angle(r: R, k: Kit) {
+  const q = angles(r.seed), g: number[] = []; let dev: Dev = 'mouse';
+  const step = () => { const c = q[g.length], ray = (d: number) => { const a = (d * Math.PI) / 180; return `M500 320L${500 + 270 * Math.cos(a)} ${320 - 270 * Math.sin(a)}`; }, out = h('output', { class: 'hm-num', style: 'font-size:44px' }, '90°'), i = h('input', { type: 'range', min: 0, max: 180, step: 1, value: 90, 'aria-label': t('h_angle') }) as HTMLInputElement, up = () => { out.textContent = i.value + '°'; }, by = (n: number) => () => { i.value = String(+i.value + n); up(); }, arc = (c.deg * Math.PI) / 180, t1 = (c.turn * Math.PI) / 180;
+    i.addEventListener('input', up); i.addEventListener('pointerdown', (e) => { dev = e.pointerType === 'mouse' ? 'mouse' : 'touch'; }); i.addEventListener('keydown', () => { dev = 'keyboard'; });
+    paint([k.tag(r, g.length + 1, 5), h('h2', {}, t('h_angle')), pic(`<path d="${ray(c.turn)}${ray(c.turn + c.deg)}" stroke-width="12" fill="none"/><path d="M${500 + 80 * Math.cos(t1)} ${320 - 80 * Math.sin(t1)}A80 80 0 0 0 ${500 + 80 * Math.cos(t1 + arc)} ${320 - 80 * Math.sin(t1 + arc)}" fill="none" stroke="#6a4fd0" stroke-width="8"/>`), out, h('div', { class: 'hm-field' }, alt('−', by(-1), { 'aria-label': '−1' }), i, alt('+', by(1), { 'aria-label': '+1' })), cta(t('confirm'), () => { g.push(+i.value); g.length < 5 ? step() : k.done(r, { g }, dev); }, { 'data-go': '' })]); }; step();
+}
+function rotate(r: R, k: Kit) {
+  const q = rotations(r.seed), draw = (s: number[][], turn: number, mir: boolean) => { const mx = Math.max(...s.map((c) => c[0])), my = Math.max(...s.map((c) => c[1])); return svg(`<g transform="rotate(${turn}) scale(${mir ? -1 : 1} 1) translate(${-(mx + 1) * 20} ${-(my + 1) * 20})" fill="#8ce2bd" stroke-width="3">${s.map((c) => `<rect x="${c[0] * 40}" y="${c[1] * 40}" width="40" height="40"/>`).join('')}</g>`, '-115 -115 230 230'); };
+  quiz(r, k, 10, (i, a) => [h('h2', {}, t('h_rotate')), h('div', { class: 'hm-pair', role: 'img', 'aria-label': t('seeOnly') }, h('div', { html: draw(q[i].shape, 0, false) }), h('div', { html: draw(q[i].shape, q[i].turn, !!q[i].mirror) })), h('div', { class: 'hm-list two' }, ...['same_', 'mirror'].map((x, j) => h('button', { type: 'button', class: 'hm-choice', style: 'justify-content:center', onclick: (e: Event) => a(j, e) }, t(x))))]);
+}
+function focus(r: R, k: Kit) {
+  const q = flankers(r.seed), ms: number[] = [], p: number[] = []; let t0 = 0, dev: Dev = 'mouse'; k.watch(r);
+  const head = h('div', {}), row = h('p', { class: 'hm-num hm-arrows', role: 'img', 'aria-label': t('seeOnly') }, ''), hit = (v: number, at: number, d: Dev) => { if (!t0 || r.over) return; const m = Math.round(at - t0); if (m < 90) return; t0 = 0; dev = d; ms.push(Math.min(m, 5000)); p.push(v); row.textContent = ''; ms.length < 12 ? step() : k.done(r, { ms, p }, dev); };
+  const bs = ['left', 'right'].map((x, i) => { const b = h('button', { type: 'button', class: 'hm-choice', style: 'justify-content:center;min-height:84px;font-size:34px', 'aria-label': t(x) }, i ? '→' : '←'); press(b, (at, d) => hit(i, at, d)); return b; }), key = (e: KeyboardEvent) => { const v = e.key === 'ArrowLeft' ? 0 : e.key === 'ArrowRight' ? 1 : -1; if (v >= 0) { e.preventDefault(); if (!e.repeat) hit(v, e.timeStamp, 'keyboard'); } };
+  addEventListener('keydown', key); r.cleanup.push(() => removeEventListener('keydown', key));
+  const step = () => { const c = q[ms.length]; head.replaceChildren(k.tag(r, ms.length + 1, 12)); k.later(r, c.wait, () => { const m = c.dir ? '→' : '←', s = c.side ? '→' : '←'; row.textContent = s + s + m + s + s; requestAnimationFrame(() => { t0 = performance.now(); }); }); };
+  paint([head, h('h2', {}, t('h_focus')), row, h('div', { class: 'hm-list two', style: 'direction:ltr' }, ...bs)]); step();
+}
+export const MOREUI: Record<MoreId, (r: R, k: Kit) => void> = { colour, search, track, typing, digits: numbers, edge, trace, maths, pattern, change, count, lines: longer, angle, rotate, focus };

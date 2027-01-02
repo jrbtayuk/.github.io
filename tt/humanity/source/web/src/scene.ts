@@ -2,6 +2,10 @@ import { Area, Scene, SCENE_W, SCENE_H, seatLabel, sceneById } from '../../share
 import { Choice, inArea, toScene } from '../../shared/scoring';
 import { h, num, s, say, t } from './core';
 import { sceneSvg } from './art';
+import { DECKS, deckOf, icons } from '../../shared/decks';
+/** Words for a round. Classic places have their own entries; deck rounds keep theirs in one line: question, then four answers. */
+export function sceneText(id: string, part: string) { const d = deckOf(id); if (!d) return s(`scene.${id}.${part === 'about' ? 'd' : part}`); if (part === 'k') return s(`deck.${d.deck}.n`); if (part === 'about') return t('deckD'); if (part === 'h') return s(`deck.${d.deck}.d`); return s(`deck.${d.deck}.q.${d.n}`).split('|')[part === 'q' ? 0 : 'abcd'.indexOf(part) + 1] || ''; }
+const face = (id: string, i: number) => h('span', { class: 'hm-em', 'aria-hidden': 'true' }, icons(DECKS[deckOf(id)!.deck][deckOf(id)!.n])[i]);
 type Grid = { rows: number; cols: number; gapAfter?: number; labels: string };
 export const seatName = (g: Grid, i: number, look = '') => {
   const c = i % g.cols, base = seatLabel(g, i); if (look === 'lift') return liftName(i);
@@ -18,7 +22,8 @@ export function seats(g: Grid, o: { look: string; on?: number; pick?: (i: number
     if (o.pick) b.addEventListener('click', () => { all.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); o.pick!(i); }); return b;
   });
   if (o.pick) box.addEventListener('keydown', (e) => { const i = all.indexOf(document.activeElement as HTMLElement), d = ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -g.cols, ArrowDown: g.cols } as any)[e.key]; if (i >= 0 && d && all[i + d]) { if (Math.abs(d) === 1 && Math.floor((i + d) / g.cols) !== Math.floor(i / g.cols)) return; e.preventDefault(); all[i + d].focus(); } });
-  box.append(...all); return box;
+  box.append(...all); if (!g.gapAfter || o.look === 'lift') return box;
+  return h('div', { class: 'hm-full' }, h('div', { class: 'hm-wa', 'aria-hidden': 'true' }, h('span', {}, t('window')), h('span', {}, t('aisle')), h('span', {}, t('window'))), box);
 }
 export const areaSvg = (a: Area) => a.shape === 'rect' ? `<rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" rx="14" fill="none" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>` : `<ellipse cx="${a.cx}" cy="${a.cy}" rx="${a.rx}" ry="${a.ry}" fill="none" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>`;
 export const pin = (x: number, y: number, f = '#191920', label = '', dash = false) => `<g transform="translate(${x} ${y})"><circle r="27" fill="#fff"/><circle r="27" fill="${f}" ${dash ? 'stroke-dasharray="9 7"' : ''} stroke-width="5"/>${label ? `<text y="10" text-anchor="middle" font-size="29" font-weight="700" stroke="none" font-family="HM Sans,sans-serif" fill="${f === '#191920' ? '#fff' : '#191920'}">${label}</text>` : `<path d="M-13 0H13M0 -13V13" stroke="#fff" stroke-width="5" fill="none"/>`}</g>`;
@@ -39,7 +44,8 @@ const rect = (e: HTMLElement) => { const r = e.getBoundingClientRect(); return {
 /** Picture choices: the whole illustration is live. The forest is four upright panels, so the panel you touch is the path you take. */
 export const optionAt = (c: Extract<Scene, { kind: 'choice' }>, x: number, y: number) => c.id === 'forest' ? c.options[Math.min(3, Math.floor(x / 250))] : [...c.options].sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0];
 export function pickScene(c: Scene, on: (x: Choice) => void, now?: Choice): Node {
-  const q = s(`scene.${c.id}.q`);
+  const q = sceneText(c.id, 'q');
+  if (c.kind === 'choice' && deckOf(c.id)) { const bs = c.options.map((o, i) => h('button', { type: 'button', class: 'hm-dk', 'aria-pressed': String(now?.k === 'c' && now.id === o.id), onclick: () => { bs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); on({ k: 'c', id: o.id }); } }, face(c.id, i), h('span', {}, sceneText(c.id, o.id)))); return h('div', { class: 'hm-dks', role: 'group', 'aria-label': q }, ...bs); }
   if (c.kind === 'grid') return h('div', { class: 'hm-full' }, c.id === 'cinema' ? h('div', { class: 'hm-screen hm-lab', style: 'font-size:12px' }, t('screen')) : null, seats(c, { look: c.id, label: q, on: now?.k === 'g' ? now.i : undefined, pick: (i) => on({ k: 'g', i }) }));
   if (c.kind === 'choice') {
     const set = (id: string) => { bs.forEach((b, i) => b.setAttribute('aria-pressed', String(c.options[i].id === id))); mark(id); on({ k: 'c', id }); };
@@ -51,10 +57,11 @@ export function pickScene(c: Scene, on: (x: Choice) => void, now?: Choice): Node
   }
   return pointPicker({ svg: sceneSvg(c.id), area: c.area, label: q, spots: c.spots.map((p) => ({ ...p, name: s(`scene.${c.id}.${p.id}`) })), name: (x, y) => nearest(c.id, x, y), on: now?.k === 'p' ? now : undefined, pick: (x, y) => on({ k: 'p', x, y }) });
 }
-export function choiceName(c: Scene, x: Choice) { return x.k === 'g' ? seatName(c as any, x.i, c.id) : x.k === 'c' ? s(`scene.${c.id}.${x.id}`) : nearest(c.id, x.x, x.y); }
+export function choiceName(c: Scene, x: Choice) { return x.k === 'g' ? seatName(c as any, x.i, c.id) : x.k === 'c' ? sceneText(c.id, x.id) : nearest(c.id, x.x, x.y); }
 export function compareScene(c: Scene, a: Choice, b: Choice): Node {
   const Y = t('you'), F = t('friend'), B = t('both'), i1 = [...Y][0].toUpperCase(), i2 = [...F][0].toUpperCase();
   if (c.kind === 'grid') return h('div', { class: 'hm-full', 'aria-hidden': 'true' }, seats(c, { look: c.id, label: '', cell: (i, n) => { const m = (a as any).i === i, f = (b as any).i === i; if (m || f) n.classList.add(m && f ? 'bo' : m ? 'me' : 'fr'); n.append(seatLabel(c, i)); if (m || f) n.append(h('small', {}, m && f ? B : m ? Y : F)); } }));
+  if (c.kind === 'choice' && deckOf(c.id)) return h('div', { class: 'hm-dks', 'aria-hidden': 'true' }, ...c.options.map((o, i) => { const m = (a as any).id === o.id, f = (b as any).id === o.id; return h('div', { class: 'hm-dk ' + (m && f ? 'bo' : m ? 'me' : f ? 'fr' : '') }, face(c.id, i), h('span', {}, sceneText(c.id, o.id)), m || f ? h('small', {}, m && f ? B : m ? Y : F) : null); }));
   if (c.kind === 'choice') return h('div', { class: 'hm-scene static', 'aria-hidden': 'true', html: sceneSvg(c.id) }, ...c.options.map((o) => { const m = (a as any).id === o.id, f = (b as any).id === o.id; return h('span', { class: 'hm-opt ' + (m ? 'me' : f ? 'fr' : ''), style: `left:${o.x / 10}%;top:${o.y / 6.4}%;cursor:default` }, s(`scene.${c.id}.${o.id}`) + (m || f ? ' · ' + (m && f ? B : m ? Y : F) : '')); }));
   const p = a as any, q = b as any, near = Math.hypot(p.x - q.x, p.y - q.y) < 8;
   return h('div', { class: 'hm-scene static', 'aria-hidden': 'true', html: sceneSvg(c.id, `<path d="M${p.x} ${p.y}L${q.x} ${q.y}" stroke="#fff" stroke-width="12"/><path d="M${p.x} ${p.y}L${q.x} ${q.y}" stroke-width="5" stroke-dasharray="14 9"/>${near ? pin(p.x, p.y, '#191920', '=') : pin(q.x, q.y, '#FFF8EC', i2 === i1 ? '2' : i2, true) + pin(p.x, p.y, '#191920', i2 === i1 ? '1' : i1)}`) });

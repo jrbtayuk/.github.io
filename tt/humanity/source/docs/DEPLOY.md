@@ -24,6 +24,9 @@ Titles, descriptions and social images for every path are in `dist/squarespace/p
 ## Updating
 Files are cached for about 10 minutes. For breaking changes copy `tt/humanity/1` to `2`, change `V` in `build.mjs`, rebuild and replace the code blocks. Old pages keep working on `1`.
 
+## Release 2.0 (2 January 2027)
+Schema v2 (from `-- v2` in `worker/schema.sql`) went in before the Worker, and the Worker before the front end. Restore point before the change: D1 bookmark `00000012-00000000-00005154-bc46aceaa27c702102e3e4db832de987`. Previous Worker version: `2f66d099`. The v2 tables are additive, so rolling back the Worker or the front end alone is safe.
+
 ## Rollback
 - **Hide it now:** disable the four pages in Squarespace. Nothing else on the site depends on them.
 - **Front end:** `git revert` the merge commit, or put back the previous version folder.

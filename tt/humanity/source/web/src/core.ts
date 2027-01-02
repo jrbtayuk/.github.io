@@ -72,13 +72,12 @@ export async function initLang() {
 /* ---- what the screen really has free ---- */
 /** Height covered at the top and bottom by things we don't control: the site header, the ad bar, a consent banner. We measure them and never touch them. */
 export const inset = { top: 0, bottom: 0 };
-const cover = (y: number, side: 'top' | 'bottom') => {
-  let m = 0; for (const fx of [0.5, 0.12, 0.88]) for (const e of document.elementsFromPoint(innerWidth * fx, y)) { if (root.contains(e)) break; let p: Element | null = e, hit: Element | null = null; while (p && p !== document.body) { const c = getComputedStyle(p).position; if (c === 'fixed' || c === 'sticky') hit = p; p = p.parentElement; }
-    if (hit) { const r = hit.getBoundingClientRect(), q = e.getBoundingClientRect(), v = side === 'top' ? Math.max(r.bottom < innerHeight * 0.5 ? r.bottom : 0, q.bottom < innerHeight * 0.5 ? q.bottom : 0) : innerHeight - Math.min(r.top > innerHeight * 0.5 ? r.top : innerHeight, q.top > innerHeight * 0.5 ? q.top : innerHeight); m = Math.max(m, v); } } return Math.min(Math.round(m), Math.round(innerHeight * 0.4));
-};
+/** True when the thing you'd hit at this point is pinned to the screen and isn't ours. Ad containers can be far taller than the ad, so size alone proves nothing. */
+const pinned = (x: number, y: number) => { let e = document.elementFromPoint(x, y); if (!e || root.contains(e)) return false; for (; e && e !== document.body; e = e.parentElement) { const c = getComputedStyle(e).position; if (c === 'fixed' || c === 'sticky') return true; } return false; };
+const cover = (side: 'top' | 'bottom') => { let m = 0; for (const fx of [0.5, 0.12, 0.88]) { const x = innerWidth * fx, at = (d: number) => (side === 'top' ? d : innerHeight - 1 - d); let d = 2; if (!pinned(x, at(d))) continue; while (d < innerHeight * 0.5 && pinned(x, at(d + 12))) d += 12; while (pinned(x, at(d + 2)) && d < innerHeight * 0.5) d += 2; m = Math.max(m, d + 2); } return m; };
 let lastScroll = 0, ours = 0;
 export function measure() {
-  const a = cover(2, 'top'), b = cover(innerHeight - 3, 'bottom'); if (Math.abs(a - inset.top) < 3 && Math.abs(b - inset.bottom) < 3) return false; const grew = b > inset.bottom + 2; inset.top = a; inset.bottom = b;
+  const a = cover('top'), b = cover('bottom'); if (Math.abs(a - inset.top) < 3 && Math.abs(b - inset.bottom) < 3) return false; const grew = b > inset.bottom + 2; inset.top = a; inset.bottom = b;
   root.style.setProperty('--ht', a + 'px'); root.style.setProperty('--hb', b + 'px'); const d = document.documentElement.style; d.scrollPaddingTop = a + 12 + 'px'; d.scrollPaddingBottom = b + 12 + 'px'; return grew;
 }
 /** Brings the question and its button into the free part of the screen, moving as little as possible. */
@@ -94,7 +93,7 @@ export function watchInsets() {
     if (measure()) due = Date.now(); if (!due || cfg.page === 'hub') return; if (lastScroll > due + 300) { due = 0; return; } if (document.body.classList.contains('hm-playing') || Date.now() - lastScroll < 1200) return;
     due = 0; const r = board().getBoundingClientRect(); if (painted && r.top < innerHeight * 0.7 && r.bottom > 0) frame();
   }); };
-  tick(); addEventListener('resize', tick); addEventListener('orientationchange', tick); addEventListener('scroll', tick, { passive: true }); new MutationObserver(tick).observe(document.body, { childList: true }); setInterval(() => { if (!document.hidden) tick(); }, 1500);
+  let gate = 0; tick(); addEventListener('resize', tick); addEventListener('orientationchange', tick); addEventListener('scroll', () => { if (Date.now() - gate > 250) { gate = Date.now(); tick(); } }, { passive: true }); new MutationObserver(tick).observe(document.body, { childList: true }); setInterval(() => { if (!document.hidden) tick(); }, 1500);
 }
 
 /* ---- api ---- */

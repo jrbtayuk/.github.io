@@ -34,3 +34,23 @@ Still unverified: phones, consent declined, and dashboard impressions. With ad h
 For each page and size: clean browser, accept advertising consent, scroll slowly once to the end. Record date, URL, size, wrapper count, ad request, creative or no-fill, rendered size, any overlap and a screenshot. Repeat with consent declined. Don't click ads and don't reload repeatedly.
 
 If no in-content ad appears but the bottom ad does: confirm `document.querySelectorAll('.blog-item-content .sqs-html-content').length` is 1, wait 24 hours for Journey to crawl the page, then ask Journey support to recrawl the URL. If nothing appears at all, check page-level exclusions in the Journey dashboard.
+
+## Recheck: 2 January 2027, 08:30-08:50 UK time, release 2.0
+James's own desktop Chrome, signed out of Mediavine, consent already given. One load of each page. Nothing was clicked.
+
+| Route | In article | Bottom bar | In the game | Creative |
+|---|---|---|---|---|
+| `/humanity` | 1 x 300x250 (checked 06:00, release 1.3) | 728x90 | None | House |
+| `/humanity/same-brain` | 2 x 300x250 | 728x90 | None | House |
+| `/humanity/beat-humanity` | 2 x 300x250 | 728x90 | None | House |
+| `/humanity/experiments` | 1 x 300x250 | 728x90 | None | House |
+| `/` (comparison) | Not reached | 728x90 | n/a | House |
+
+One wrapper tag per page. The homepage shows the same house creative, so the cause is not specific to Humanity. Phones: unverified. Revenue: the Mediavine dashboard was signed out.
+
+### Questions for Journey support (drafted, not sent)
+1. Since which date has taylortailored.co.uk been served mainly fallback or house creatives, and on what share of impressions?
+2. Is the site fully approved by the exchanges, or are any sellers or domains still pending? Does your ads.txt check pass today?
+3. Are valid consent strings reaching bidders from UK visitors? The site uses Squarespace's cookie banner. Does the wrapper need your own consent tool for personalised demand?
+4. Is anything on the account limiting demand, such as a policy flag, invalid-traffic filter or category block?
+5. Are `/humanity`, `/humanity/same-brain`, `/humanity/beat-humanity` and `/humanity/experiments` recognised as content pages, and can you see fill by page for 2 January onwards?

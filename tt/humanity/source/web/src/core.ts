@@ -29,19 +29,72 @@ export const loc = () => (lang === 'en' ? 'en-GB' : lang);
 export const num = (n: number, d = 0) => new Intl.NumberFormat(loc(), { maximumFractionDigits: d }).format(n);
 export const date = (x: number | string, o: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long' }) => new Intl.DateTimeFormat(loc(), o).format(new Date(x));
 export const time = (x: number) => date(x, { hour: '2-digit', minute: '2-digit' });
+/** The screen being shown, as something that can be drawn again. Used when the language changes, so nothing is lost. */
+let view: (() => void) | null = null, redrawing = false;
+export const setView = (f: () => void) => { if (!redrawing) view = f; };
+const ALL: Record<string, string> = { ...LAUNCH, ...PREPARED };
+const find = (x: string | null | undefined, m: Record<string, string>) => x ? Object.keys(m).find((k) => k.toLowerCase() === x.toLowerCase()) || Object.keys(m).find((k) => k.split('-')[0] === x.split('-')[0].toLowerCase()) : undefined;
+/** Three tries with a short wait, because one dropped connection shouldn't cost anyone their language. */
+async function loadDict(l: string): Promise<any> {
+  if (l === 'en') return en;
+  for (let i = 0; ; i++) { try { const r = await fetch(`${cfg.assets}i18n/${l}.json`, i ? { cache: 'reload' } : {}); if (!r.ok) throw 0; return await r.json(); } catch (e) { if (i >= 2) throw e; await new Promise((z) => setTimeout(z, 400 * 3 ** i)); } }
+}
+/** Editorial paragraphs are swapped one by one, in place, so anything the ad wrapper has added between them stays put. */
+let readEn: string[] | null = null;
+function editorial() {
+  const box = root.querySelector<HTMLElement>('.hm-read'); if (!box || cfg.exp) return; const own = [...box.querySelectorAll<HTMLElement>('.sqs-html-content>h2:not([class]),.sqs-html-content>p:not([class])')].filter((e) => e.dataset.r != null || !readEn);
+  if (!readEn) { readEn = own.map((e) => e.innerHTML); own.forEach((e, i) => { e.dataset.r = String(i); }); }
+  const tr: string[] | undefined = lang === 'en' ? readEn : dict.read?.[cfg.page], use = tr && tr.length === readEn.length ? tr : readEn; own.forEach((e) => { e.innerHTML = use[+e.dataset.r!]; });
+  box.lang = use === readEn ? 'en-GB' : loc(); box.dir = use === readEn ? 'ltr' : root.dir || 'ltr';
+}
+function applyLang() {
+  root.dir = lang === 'ar' ? 'rtl' : 'ltr'; root.lang = loc(); editorial();
+  root.querySelectorAll<HTMLElement>('.hm-ui [data-t]').forEach((e) => { e.textContent = t(e.dataset.t!); });
+  const put = (q: string, k: string) => { const e = root.querySelector(q); if (e) e.textContent = t(k); }; put('.hm-skip', 'skip'); put('.hm-foot a[href="/games"]', 'fGames'); put('.hm-foot a[href="/privacy-policy"]', 'fPrivacy');
+  if (!cfg.exp) document.title = t('m_' + cfg.page); if (cfg.page !== 'hub') board().setAttribute('aria-label', t(cfg.page));
+  const st = document.querySelector('#hm-stamp'); if (st) t('free').split('|').forEach((x, i) => { const e = st.children[i]; if (e) { e.textContent = x.toUpperCase(); x.length > 9 ? e.setAttribute('font-size', '12') : e.removeAttribute('font-size'); } });
+}
 export async function initLang() {
-  const q = new URLSearchParams(location.search).get('lang'), all: Record<string, string> = { ...LAUNCH, ...PREPARED };
-  const find = (x: string | null | undefined, m: Record<string, string>) => x ? Object.keys(m).find((k) => k.toLowerCase() === x.toLowerCase()) || Object.keys(m).find((k) => k.split('-')[0] === x.split('-')[0].toLowerCase()) : undefined;
-  lang = find(q, all) || find(store.get('lang', ''), all) || (navigator.languages || []).map((l) => find(l, LAUNCH)).find(Boolean) || 'en';
-  if (q) store.set('lang', lang);
-  if (lang !== 'en') { try { const r = await fetch(`${cfg.assets}i18n/${lang}.json`); if (!r.ok) throw 0; dict = await r.json(); } catch { lang = 'en'; } }
-  const ui = root.querySelectorAll<HTMLElement>('.hm-ui'); root.dir = lang === 'ar' ? 'rtl' : 'ltr'; root.lang = loc();
-  (root.querySelector('.hm-read') as HTMLElement)?.setAttribute('dir', 'ltr');
-  ui.forEach((u) => u.querySelectorAll<HTMLElement>('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t!); }));
-  const st = document.querySelector('#hm-stamp'); if (st) t('free').split('|').forEach((x, i) => { const e = st.children[i]; if (e) { e.textContent = x.toUpperCase(); if (x.length > 9) e.setAttribute('font-size', '12'); } });
+  const q = new URLSearchParams(location.search).get('lang');
+  let want = find(q, ALL) || find(store.get('lang', ''), ALL) || (navigator.languages || []).map((l) => find(l, LAUNCH)).find(Boolean) || 'en';
+  if (q) store.set('lang', want);
+  try { dict = await loadDict(want); lang = want; } catch { lang = 'en'; } applyLang();
   const sel = $('hm-lang') as HTMLSelectElement; const opts = PREPARED[lang] ? { ...LAUNCH, [lang]: PREPARED[lang] } : LAUNCH;
   sel.replaceChildren(...Object.entries(opts).map(([k, v]) => h('option', { value: k, lang: k }, v))); sel.value = lang;
-  sel.addEventListener('change', () => { store.set('lang', sel.value); const u = new URL(location.href); u.searchParams.delete('lang'); location.replace(u.pathname + u.search + u.hash); setTimeout(() => location.reload(), 30); });
+  const warn = (x: string) => { root.querySelector('.hm-langerr')?.remove(); if (x) root.querySelector('.hm-top')!.after(h('p', { class: 'hm-err hm-langerr', role: 'alert' }, x)); };
+  sel.addEventListener('change', async () => {
+    want = sel.value; const was = want; sel.setAttribute('aria-busy', 'true');
+    try { const d = await loadDict(want); if (want !== was) return; dict = d; lang = was; store.set('lang', lang); warn(''); const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(null, '', u); } applyLang(); redrawing = true; try { view?.(); } finally { redrawing = false; } say(t('lang') + ': ' + ALL[lang]); }
+    catch { if (want === was) { sel.value = lang; warn(t('langFail')); } } finally { sel.removeAttribute('aria-busy'); }
+  });
+}
+
+/* ---- what the screen really has free ---- */
+/** Height covered at the top and bottom by things we don't control: the site header, the ad bar, a consent banner. We measure them and never touch them. */
+export const inset = { top: 0, bottom: 0 };
+const cover = (y: number, side: 'top' | 'bottom') => {
+  let m = 0; for (const fx of [0.5, 0.12, 0.88]) for (const e of document.elementsFromPoint(innerWidth * fx, y)) { if (root.contains(e)) break; let p: Element | null = e, hit: Element | null = null; while (p && p !== document.body) { const c = getComputedStyle(p).position; if (c === 'fixed' || c === 'sticky') hit = p; p = p.parentElement; }
+    if (hit) { const r = hit.getBoundingClientRect(), q = e.getBoundingClientRect(), v = side === 'top' ? Math.max(r.bottom < innerHeight * 0.5 ? r.bottom : 0, q.bottom < innerHeight * 0.5 ? q.bottom : 0) : innerHeight - Math.min(r.top > innerHeight * 0.5 ? r.top : innerHeight, q.top > innerHeight * 0.5 ? q.top : innerHeight); m = Math.max(m, v); } } return Math.min(Math.round(m), Math.round(innerHeight * 0.4));
+};
+let lastScroll = 0, ours = 0;
+export function measure() {
+  const a = cover(2, 'top'), b = cover(innerHeight - 3, 'bottom'); if (Math.abs(a - inset.top) < 3 && Math.abs(b - inset.bottom) < 3) return false; const grew = b > inset.bottom + 2; inset.top = a; inset.bottom = b;
+  root.style.setProperty('--ht', a + 'px'); root.style.setProperty('--hb', b + 'px'); const d = document.documentElement.style; d.scrollPaddingTop = a + 12 + 'px'; d.scrollPaddingBottom = b + 12 + 'px'; return grew;
+}
+/** Brings the question and its button into the free part of the screen, moving as little as possible. */
+export function frame(smooth = true) {
+  const b = board(), go = b.querySelector<HTMLElement>('[data-go]') || b, hd = b.querySelector<HTMLElement>('.hm-lab,h2') || b; const lo = inset.top + 10, hi = innerHeight - inset.bottom - 14, r0 = hd.getBoundingClientRect().top, r1 = (go === b ? b.querySelector<HTMLElement>('.hm-cta') || b : go).getBoundingClientRect().bottom;
+  let by = 0; if (r1 - r0 > hi - lo || r0 < lo) by = r0 - lo; else if (r1 > hi) by = Math.min(r1 - hi, r0 - lo); if (Math.abs(by) < 4) return;
+  ours = Date.now(); scrollBy({ top: by, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+}
+export function watchInsets() {
+  addEventListener('scroll', () => { if (Date.now() - ours > 900) lastScroll = Date.now(); }, { passive: true });
+  // A bar that grows over the button gets one correction, once the player has stopped scrolling. If they scroll after it grows, we leave them to it.
+  let q = 0, due = 0; const tick = () => { cancelAnimationFrame(q); q = requestAnimationFrame(() => {
+    if (measure()) due = Date.now(); if (!due || cfg.page === 'hub') return; if (lastScroll > due + 300) { due = 0; return; } if (document.body.classList.contains('hm-playing') || Date.now() - lastScroll < 1200) return;
+    due = 0; const r = board().getBoundingClientRect(); if (painted && r.top < innerHeight * 0.7 && r.bottom > 0) frame();
+  }); };
+  tick(); addEventListener('resize', tick); addEventListener('orientationchange', tick); addEventListener('scroll', tick, { passive: true }); new MutationObserver(tick).observe(document.body, { childList: true }); setInterval(() => { if (!document.hidden) tick(); }, 1500);
 }
 
 /* ---- api ---- */
@@ -74,7 +127,7 @@ let painted = false;
 export function paint(kids: (Node | null | false)[], focus = true) {
   const b = board(); b.replaceChildren(...(kids.filter(Boolean) as Node[])); b.removeAttribute('aria-busy');
   const f = b.querySelector<HTMLElement>('h2,[data-focus]');
-  if (painted && focus && f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); const r = b.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.6) b.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  if (painted && focus && f) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); measure(); requestAnimationFrame(() => frame()); }
   painted = true;
 }
 import { arrow } from './art';

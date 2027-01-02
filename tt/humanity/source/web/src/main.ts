@@ -1,4 +1,4 @@
-import { $, call, cfg, date, doneToday, dayCard, err, errText, h, hasSession, initLang, link, loadToday, num, root, s, say, store, t, time, today, track, alt } from './core';
+import { $, call, cfg, date, doneToday, dayCard, err, errText, h, hasSession, initLang, link, loadToday, num, root, s, say, store, t, time, today, track, alt, setView, watchInsets } from './core';
 import { EXPERIMENTS, experimentFor, firstRun } from '../../shared/content';
 import * as same from './same'; import * as beat from './beat'; import * as exp from './exp';
 import { shareBox } from './share'; import { TEST_IDS } from '../../shared/scoring';
@@ -29,13 +29,13 @@ function hub() {
     kids.push(h('div', { class: 'hm-feature' }, h('div', {}, h('span', { class: 'hm-lab' }, t('today', { n: num(today?.edition || 1), date: date(d + 'T12:00Z') })), h('h2', { style: 'font-size:22px;margin:6px 0' }, q), h('p', { class: 'hm-note' }, line)), h('a', { class: 'hm-alt', href: '/humanity/experiments' }, dn.includes('exp') ? t('table') : EXPERIMENTS.some((e) => firstRun(e) < d) ? t('sameExp') : t('expGo'))));
     if (dn.length) kids.unshift(dayPanel(d, dn.length));
     $('hm-more').replaceChildren(...kids);
-  }; fill(); return fill;
+  }; fill(); setView(() => { fill(); yesterday(); }); return fill;
 }
 function privacy() {
   const b = $('hm-del'), box = $('hm-del-box'); b.addEventListener('click', () => { box.replaceChildren(h('span', {}, t('privacyAsk') + ' '), alt(t('privacyYes'), async () => { try { if (hasSession()) await call('DELETE', '/me'); store.clear(); box.textContent = t('privacyDone'); say(t('privacyDone')); } catch (e) { box.replaceChildren(err(errText(e))); } }), link(t('cancel'), () => box.replaceChildren())); });
 }
 async function go() {
-  if (!root || root.dataset.hmReady) return; root.dataset.hmReady = '1'; await initLang(); privacy();
+  if (!root || root.dataset.hmReady) return; root.dataset.hmReady = '1'; await initLang(); watchInsets(); privacy();
   root.querySelectorAll<HTMLElement>('[data-card]').forEach((c) => c.addEventListener('click', () => track('card_select', { hm_to: c.dataset.card! })));
   track('view');
   if (cfg.page === 'hub') { const f = hub(); await loadToday(); f(); yesterday(); return; }

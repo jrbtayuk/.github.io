@@ -1,6 +1,6 @@
 import { sceneById, SETS } from '../../shared/content';
 import { Choice, matchScore } from '../../shared/scoring';
-import { alt, ApiError, board, busy, call, cta, date, err, errText, h, hasSession, lab, link, note, num, once, paint, s, say, side, store, streak, t, track } from './core';
+import { alt, ApiError, board, busy, call, cta, date, err, errText, h, hasSession, lab, link, markDone, nextSide, note, num, once, paint, s, say, side, store, streak, t, track } from './core';
 import { choiceName, compareScene, pickScene } from './scene';
 import { copy, shareBox } from './share';
 type Draft = { set: string; mode: 'remote' | 'local' | 'guest'; picks: Choice[]; cid: string; id?: string; first?: Choice[]; rounds?: string[]; at: number };
@@ -61,14 +61,14 @@ function poll(m: any, status: HTMLElement, n: number, now = false) {
   }; if (now) run(); else timer = window.setTimeout(run, Math.min(60000, 12000 * 1.25 ** n));
 }
 function result(m: any, set: string, id?: string) {
-  const r = m.result, k = r.total, L = m.rounds.length; streak(); once('reveal' + (id || ''), 'reveal', { hm_score_band: Math.floor(k / 10) * 10 });
+  const r = m.result, k = r.total, L = m.rounds.length; streak(); markDone('same'); once('reveal' + (id || ''), 'reveal', { hm_score_band: Math.floor(k / 10) * 10 });
   const rows = m.rounds.map((x: string, i: number) => { const c = sceneById(x)!; return h('li', { style: 'display:grid;gap:10px;justify-items:center;width:100%' }, h('h3', {}, s(`scene.${x}.k`)), compareScene(c, m.mine[i], m.theirs[i]), note(t('roundRes', { s: num(r.rounds[i].score), a: choiceName(c, m.mine[i]), b: choiceName(c, m.theirs[i]) }))); });
   const other = set === 'b' ? 'a' : 'b', out = h('div', { class: 'hm-full' });
   paint([lab(t('resK')), h('h2', { class: 'hm-big' }, t('resH', { n: num(k) })), h('p', {}, h('strong', {}, t(k === 100 ? 'resAll' : k >= 70 ? 'resHigh' : k >= 40 ? 'resMid' : 'resLow')), ' ' + t('exact', { n: num(r.exact), m: num(L) })),
-    shareBox({ kind: 'same-brain', text: t('sameShare', { n: num(k), m: num(r.exact) }), path: HOME, i: 0, big: num(k) + '%', line: t('exact', { n: num(r.exact), m: num(L) }) }),
+    shareBox({ kind: 'same-brain', text: t('sameShare', { n: num(k), m: num(r.exact) }), path: HOME, i: 0, grid: r.rounds.map((q: any) => (q.exact ? '🟪' : q.score >= 70 ? '🟦' : q.score >= 40 ? '🟨' : '⬜')).join(''), big: num(k) + '%', line: t('exact', { n: num(r.exact), m: num(L) }) }),
     h('div', { class: 'hm-acts' }, cta(set === 'full' ? t('newFriend') : t('rematch'), () => { store.del('sb:match'); track('replay'); play(fresh(set === 'full' ? 'a' : other, id ? 'remote' : 'local')); }), set === 'full' ? null : alt(t('newFriend'), () => { store.del('sb:match'); play(fresh()); })),
     h('details', { open: true }, h('summary', {}, t('breakdown')), h('ul', { style: 'list-style:none;display:grid;gap:26px;padding-top:8px' }, ...rows)), note(t('sameDisc')), id ? link(t('del'), () => remove(id, out)) : null, out]);
-  side(t('sameK'), t('nextUp'), [t('beatD')], h('a', { class: 'hm-cta', href: '/humanity/beat-humanity', onclick: () => track('next_experience', { hm_to: 'beat' }) }, t('beatGo')));
+  nextSide('same');
 }
 function invited(token: string) {
   const join = async (accept: boolean) => {

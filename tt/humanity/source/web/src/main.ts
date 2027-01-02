@@ -1,4 +1,4 @@
-import { $, call, cfg, date, err, errText, h, hasSession, initLang, link, loadToday, num, root, s, say, store, t, time, today, track, alt } from './core';
+import { $, call, cfg, date, doneToday, err, errText, h, hasSession, initLang, link, loadToday, num, root, s, say, store, t, time, today, track, alt } from './core';
 import { EXPERIMENTS, experimentFor, firstRun } from '../../shared/content';
 import * as same from './same'; import * as beat from './beat'; import * as exp from './exp';
 function hub() {
@@ -7,7 +7,8 @@ function hub() {
     document.querySelector('[data-card=exp] p')!.textContent = t('expDToday', { q });
     const m = store.get<any>('sb:match', null), dr = store.get<any>('sb:draft', null), inv = store.get('sb:invite', '');
     if (m || inv || dr?.picks?.length) kids.push(h('div', { class: 'hm-feature' }, h('div', {}, h('h2', { style: 'font-size:22px' }, t('resume'))), h('a', { class: 'hm-cta', href: '/humanity/same-brain' }, t('resumeGo'))));
-    const line = [today ? t('resets', { time: time(today.resets) }) : '', today?.votesToday ? t('votesToday', { n: num(today.votesToday) }) : '', st.n > 1 && Date.parse(d) - Date.parse(st.d) <= 864e5 ? '★ ' + t('streak', { n: num(st.n) }) : ''].filter(Boolean).join(' · ');
+    const dn = doneToday(); dn.forEach((k) => { const e = document.querySelector(`[data-card=${k}] .hm-pill`); if (e) { e.textContent = '✓ ' + t('doneT'); e.classList.add('ok'); } });
+    const line = [dn.length ? t(dn.length >= 3 ? 'progAll' : 'prog', { n: num(dn.length) }) : '', today ? t('resets', { time: time(today.resets) }) : '', today?.votesToday ? t('votesToday', { n: num(today.votesToday) }) : '', st.n > 1 && Date.parse(d) - Date.parse(st.d) <= 864e5 ? '★ ' + t('streak', { n: num(st.n) }) : ''].filter(Boolean).join(' · ');
     kids.push(h('div', { class: 'hm-feature' }, h('div', {}, h('span', { class: 'hm-lab' }, t('today', { n: num(today?.edition || 1), date: date(d + 'T12:00Z') })), h('h2', { style: 'font-size:22px;margin:6px 0' }, q), h('p', { class: 'hm-note' }, line)), h('a', { class: 'hm-alt', href: '/humanity/experiments' }, EXPERIMENTS.some((e) => firstRun(e) < d) ? t('sameExp') : t('expGo'))));
     $('hm-more').replaceChildren(...kids);
   }; fill(); return fill;

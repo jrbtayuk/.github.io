@@ -247,7 +247,23 @@
   "r2": "Back",
   "c0": "left",
   "c1": "centre",
-  "c2": "right"
+  "c2": "right",
+  "target": "A friend got {s}. Can you beat it?",
+  "tWin": "You beat your friend’s {s}",
+  "tLose": "Your friend’s {s} still stands",
+  "tTie": "A dead heat with your friend",
+  "v0": "Uncanny",
+  "v1": "Sharp",
+  "v2": "Respectable",
+  "v3": "Only human",
+  "doneT": "Done today",
+  "prog": "{n} of 3 done today",
+  "progAll": "All three done today",
+  "early20": "Early votes",
+  "earlyP": "Votes so far: {n}. Percentages start at 20.",
+  "nextIn": "Next question in {h} h {m} min",
+  "prev": "Previous question: {q}",
+  "challenge": "Challenge a friend"
  },
  "scene": {
   "cinema": {

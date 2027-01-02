@@ -1,4 +1,5 @@
 import en from '../i18n/en.json';
+import { experimentFor } from '../../shared/content';
 export type Attrs = Record<string, any>;
 /** Text children always go in as text nodes. Raw markup is only ever our own constants, through `html`. */
 export function h(tag: string, a: Attrs = {}, ...kids: (Node | string | null | undefined | false)[]): HTMLElement {
@@ -103,6 +104,15 @@ export function track(name: string, p: Record<string, string | number> = {}) {
   try { const g = (window as any).gtag; if (typeof g === 'function') g('event', 'hm_' + name, { hm_experience: cfg.page, hm_lang: lang, ...p, page_location: cfg.base + location.pathname, page_referrer: '' }); } catch { /* never block play */ }
 }
 export const once = (k: string, name: string, p?: Record<string, string | number>) => { if (!sent.has(k)) { sent.add(k); track(name, p); } };
+type Exp = 'same' | 'beat' | 'exp';
+/** Which of the three experiences this browser has finished today. Local only. */
+export const doneToday = (): Exp[] => { const v = store.get<{ d: string; k: Exp[] }>('done', { d: '', k: [] }); return v.d === day() ? v.k : []; };
+export const markDone = (k: Exp) => { const v = doneToday(); if (!v.includes(k)) store.set('done', { d: day(), k: [...v, k] }); };
+/** Side panel after a result: the next experience not yet done today. */
+export function nextSide(cur: Exp) {
+  const order: Exp[] = ['same', 'beat', 'exp'], rest = [...order.slice(order.indexOf(cur) + 1), ...order.slice(0, order.indexOf(cur))], n = doneToday(), to = rest.find((k) => !n.includes(k)) || rest[0];
+  side(n.length >= 3 ? t('progAll') : t('prog', { n: num(n.length) }), t(to), [to === 'exp' ? t('expDToday', { q: s(`exp.${experimentFor(Date.parse(day() + 'T12:00Z')).id}.q`) }) : t(to + 'D')], h('a', { class: 'hm-cta', href: '/humanity/' + { same: 'same-brain', beat: 'beat-humanity', exp: 'experiments' }[to], onclick: () => track('next_experience', { hm_to: to }) }, h('span', {}, t(to + 'Go')), h('span', { html: arrow, style: 'display:contents' })));
+}
 export function streak() {
   const d = day(), s0 = store.get<{ d: string; n: number }>('streak', { d: '', n: 0 }); if (s0.d === d) return s0.n;
   const y = new Date(Date.parse(d) - 86400000).toISOString().slice(0, 10), n = s0.d === y ? s0.n + 1 : 1; store.set('streak', { d, n }); if (n > 1) track('return', { hm_streak: Math.min(n, 30) }); return n;

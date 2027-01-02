@@ -1,6 +1,6 @@
 import { alt, cfg, h, lang, note, say, t, track } from './core';
 import { COLORS, mascot } from './art';
-type Share = { kind: string; text: string; path: string; i: 0 | 1 | 2; big: string; line: string };
+type Share = { kind: string; text: string; path: string; i: 0 | 1 | 2; big: string; line: string; grid?: string };
 const url = (p: string) => cfg.base + p + (lang !== 'en' ? (p.includes('?') ? '&' : '?') + 'lang=' + lang : '');
 export async function copy(text: string, box: HTMLElement) {
   try { await navigator.clipboard.writeText(text); box.replaceChildren(h('p', { class: 'hm-note' }, '✓ ' + t('copied'))); say(t('copied')); return true; }
@@ -31,13 +31,13 @@ export async function drawCard(s: Share, story: boolean): Promise<Blob> {
   return new Promise((ok, no) => cv.toBlob((b) => (b ? ok(b) : no(new Error('canvas'))), 'image/png'));
 }
 export function shareBox(s: Share): HTMLElement {
-  const out = h('div', { class: 'hm-full', 'aria-live': 'polite' }), full = s.text + ' ' + url(s.path); let file: File | null = null;
+  const out = h('div', { class: 'hm-full', 'aria-live': 'polite' }), msg = s.text + (s.grid ? '\n' + s.grid : ''), full = msg + '\n' + url(s.path); let file: File | null = null;
   const save = async (story: boolean) => { try { const b = await drawCard(s, story), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `humanity-${s.kind}-${story ? 'story' : 'wide'}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); out.replaceChildren(note('✓ ' + t('saved'))); track('share_intent', { hm_method: story ? 'story_image' : 'wide_image' }); } catch { out.replaceChildren(note(t('unavailable'))); } };
   const kids: HTMLElement[] = [];
   if (typeof navigator.share === 'function') {
     setTimeout(() => drawCard(s, true).then((b) => { file = new File([b], 'humanity.png', { type: 'image/png' }); }).catch(() => {}), 400);
-    kids.push(alt(t('share'), async () => { track('share_intent', { hm_method: 'native' }); const d: ShareData = { text: s.text, url: url(s.path) }; if (file && navigator.canShare?.({ files: [file] })) d.files = [file]; try { await navigator.share(d); } catch (e) { if ((e as Error).name !== 'AbortError') copy(full, out); } }));
+    kids.push(alt(t('share'), async () => { track('share_intent', { hm_method: 'native' }); const d: ShareData = { text: msg, url: url(s.path) }; if (file && navigator.canShare?.({ files: [file] })) d.files = [file]; try { await navigator.share(d); } catch (e) { if ((e as Error).name !== 'AbortError') copy(full, out); } }));
   }
   kids.push(alt(t('copy'), async () => { if (await copy(full, out)) track('copy_confirmed', { hm_kind: s.kind }); }), h('a', { class: 'hm-alt', href: 'https://wa.me/?text=' + encodeURIComponent(full), target: '_blank', rel: 'noopener noreferrer', onclick: () => track('share_intent', { hm_method: 'whatsapp' }) }, t('whatsapp')), alt(t('story'), () => save(true)), alt(t('card'), () => save(false)));
-  return h('div', { class: 'hm-full' }, h('div', { class: 'hm-acts', role: 'group', 'aria-label': t('shareRes') }, ...kids), out);
+  return h('div', { class: 'hm-full' }, s.grid ? h('p', { class: 'hm-sq', 'aria-hidden': 'true' }, s.grid.split(' ')[0]) : null, h('div', { class: 'hm-acts hm-share', role: 'group', 'aria-label': t('shareRes') }, ...kids), out);
 }

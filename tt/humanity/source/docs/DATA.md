@@ -41,3 +41,6 @@ Never sent: picks, answers, tokens, match ids, private URLs.
 | Next-day and 7-day return | GA4 cohort on `hm_start` |
 | Revenue | Journey dashboard by URL, against GA4 sessions on the same path |
 GA4 counts only people who accepted analytics. The server counts everyone.
+
+## Score challenge links (2 January 2027)
+Sharing a Beat Humanity score adds `?beat=<score>` to the link. It holds only the number the player chose to share. It is checked against the test's range and ignored if invalid. "Done today" and the score bands are kept in the browser; the bands are fixed in `web/src/beat.ts` and describe a score, not a person.

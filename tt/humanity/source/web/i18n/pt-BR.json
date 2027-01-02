@@ -247,7 +247,23 @@
   "r2": "Fundo",
   "c0": "esquerda",
   "c1": "centro",
-  "c2": "direita"
+  "c2": "direita",
+  "target": "Um amigo fez {s}. Você consegue superar?",
+  "tWin": "Você superou o {s} do seu amigo",
+  "tLose": "O {s} do seu amigo continua de pé",
+  "tTie": "Empate com seu amigo",
+  "v0": "Impressionante",
+  "v1": "Afiado",
+  "v2": "Nada mau",
+  "v3": "Apenas humano",
+  "doneT": "Feito hoje",
+  "prog": "{n} de 3 feitos hoje",
+  "progAll": "Os três feitos hoje",
+  "early20": "Primeiros votos",
+  "earlyP": "Votos até agora: {n}. As porcentagens começam com 20.",
+  "nextIn": "Próxima pergunta em {h} h {m} min",
+  "prev": "Pergunta anterior: {q}",
+  "challenge": "Desafiar um amigo"
  },
  "scene": {
   "cinema": {

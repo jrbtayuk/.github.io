@@ -247,7 +247,23 @@
   "r2": "Detrás",
   "c0": "izquierda",
   "c1": "centro",
-  "c2": "derecha"
+  "c2": "derecha",
+  "target": "Un amigo consiguió {s}. ¿Puedes superarlo?",
+  "tWin": "Has superado el {s} de tu amigo",
+  "tLose": "El {s} de tu amigo sigue en pie",
+  "tTie": "Empate con tu amigo",
+  "v0": "Asombroso",
+  "v1": "Muy fino",
+  "v2": "Nada mal",
+  "v3": "Simplemente humano",
+  "doneT": "Hecho hoy",
+  "prog": "{n} de 3 hechos hoy",
+  "progAll": "Los tres hechos hoy",
+  "early20": "Primeros votos",
+  "earlyP": "Votos hasta ahora: {n}. Los porcentajes empiezan con 20.",
+  "nextIn": "Próxima pregunta en {h} h {m} min",
+  "prev": "Pregunta anterior: {q}",
+  "challenge": "Retar a un amigo"
  },
  "scene": {
   "cinema": {

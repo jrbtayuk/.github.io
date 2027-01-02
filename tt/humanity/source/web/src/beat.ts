@@ -1,11 +1,16 @@
 import { dotCounts, reactionDelays, scoreRun, sequence, shapes, TestId, TEST_IDS, TESTS } from '../../shared/scoring';
-import { $, alt, ApiError, busy, call, cta, date, day, err, h, hasSession, lab, link, loc, note, num, paint, press, say, side, store, streak, t, time, track } from './core';
+import { $, alt, ApiError, busy, call, cta, date, day, err, h, hasSession, lab, link, loc, markDone, nextSide, note, num, paint, press, say, side, store, streak, t, time, track } from './core';
 import { dotsSvg } from './art';
 import { pointPicker } from './scene';
 import { shareBox } from './share';
 type Dev = 'touch' | 'mouse' | 'keyboard' | 'assist';
 type Run = { test: TestId; seed: string; ranked: boolean; id?: string; issue?: Promise<any>; over: boolean; cleanup: (() => void)[] };
 const HOME = '/humanity/beat-humanity', two = (n: number) => new Intl.NumberFormat(loc(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+/** Our own bands, fixed per test. They describe a score, not a person. */
+const BANDS: Record<TestId, number[]> = { time: [50, 200, 600], reaction: [210, 270, 350], spatial: [1, 2.5, 5], sequence: [9, 7, 5], estimate: [5, 12, 25] };
+const band = (id: TestId, v: number) => { const i = BANDS[id].findIndex((b) => (TESTS[id].lower ? v <= b : v >= b)); return i < 0 ? 3 : i; };
+let target: { test: TestId; score: number } | null = null;
+const versus = (id: TestId, v: number) => { if (!target || target.test !== id) return null; const d = TESTS[id].lower ? target.score - v : v - target.score; return h('p', { class: 'hm-vs' }, h('strong', {}, t(d > 0 ? 'tWin' : d < 0 ? 'tLose' : 'tTie', { s: S(id, target.score) }))); };
 let cur: TestId = 'time', run: Run | null = null, assist = store.get('bh:assist', false);
 const S = (id: TestId, v: number) => t('unit_' + id, { n: num(v, 1) });
 const rnd = () => 'p' + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
@@ -33,7 +38,7 @@ function info() {
 }
 function tabs() { $('hm-more').replaceChildren(h('h2', {}, t('five')), h('ul', { class: 'hm-tiles' }, ...TEST_IDS.map((id) => h('li', {}, h('button', { type: 'button', class: 'hm-tile', 'aria-current': String(id === cur), onclick: () => { select(id); track('card_select', { hm_test: id }); } }, h('b', {}, t('t_' + id)), h('span', {}, best(id) != null ? t('pb', { x: S(id, best(id)!) }) : t('h_' + id))))))); }
 export function select(id: TestId) {
-  if (run) end(run); cur = id; const u = new URL(location.href); id === 'time' ? u.searchParams.delete('t') : u.searchParams.set('t', id); history.replaceState(null, '', u); info(); tabs();
+  if (run) end(run); cur = id; const u = new URL(location.href); id === 'time' ? u.searchParams.delete('t') : u.searchParams.set('t', id); if (target && target.test !== id) { target = null; u.searchParams.delete('beat'); } history.replaceState(null, '', u); info(); tabs();
   const done = store.get<any>('bh:done:' + id, null);
   if (done?.edition === day()) return finished(id, done.score, done, true);
   intro(); if (hasSession()) call('POST', '/attempts/state', { test: id }).then((x) => { if (cur !== id || run) return; if (x.done) { store.set('bh:done:' + id, x); finished(id, x.score, x, true); } }).catch(() => {});
@@ -42,7 +47,7 @@ function intro(msg?: string) {
   const visual = cur === 'time' ? dial(two(10), t('seconds')) : h('p', { style: 'max-width:38ch' }, t('p_' + cur));
   const go = cta(t(cur === 'time' ? 'start' : 'begin'), () => {}); cur === 'time' ? timePress(go, true) : go.addEventListener('click', () => begin(true));
   const pr = link(t('practise'), () => { cur === 'time' ? practiceTime() : begin(false); });
-  paint([K(), cur === 'time' ? null : h('h2', {}, t('h_' + cur)), visual, msg ? err(msg) : null, go, h('div', { class: 'hm-acts', style: 'align-items:center' }, pr), note(t('ranked'))]);
+  paint([K(), cur === 'time' ? null : h('h2', {}, t('h_' + cur)), visual, msg ? err(msg) : null, target ? h('p', { class: 'hm-vs' }, h('strong', {}, t('target', { s: S(cur, target.score) }))) : null, go, h('div', { class: 'hm-acts', style: 'align-items:center' }, pr), note(t('ranked'))]);
 }
 const practiceTime = () => { const go = cta(t('start'), () => {}); timePress(go, false); paint([K(), lab(t('practiceTag')), dial(two(10), t('seconds')), go]); };
 /** One button starts and stops. It never moves, and the attempt is registered while the clock is already running. */
@@ -98,7 +103,7 @@ function estimate(r: Run) {
 }
 async function complete(r: Run, data: any, dev: Dev, raw?: number) {
   if (r.over) return; end(r); const sc = scoreRun(r.test, r.seed, data), id = r.test; if (!sc.ok) return intro(t('interrupted'));
-  const old = best(id), better = old == null || (TESTS[id].lower ? sc.score < old : sc.score > old); if (better) store.set('bh:pb:' + id, sc.score); track(r.ranked ? 'finish' : 'practice_finish', { hm_test: id }); streak(); tabs();
+  const old = best(id), better = old == null || (TESTS[id].lower ? sc.score < old : sc.score > old); if (better) store.set('bh:pb:' + id, sc.score); track(r.ranked ? 'finish' : 'practice_finish', { hm_test: id }); streak(); if (r.ranked) markDone('beat'); tabs();
   const base: any = { score: sc.score, device: dev, raw, edition: day(), better: better && old != null };
   if (!r.ranked) return finished(id, sc.score, { ...base, practice: true });
   finished(id, sc.score, { ...base, pending: true });
@@ -118,10 +123,11 @@ function finished(id: TestId, score: number, x: any, returning = false) {
   if (x.pending) stand = h('div', { class: 'hm-stat' }, t('loading') + '…'); else if (x.failed) stand = h('div', { class: 'hm-stat' }, t('notSent'));
   else if (!x.practice && x.n != null) stand = x.pct == null ? h('div', { class: 'hm-stat' }, h('strong', {}, t('building')), t('buildingP', { n: num(x.n) })) : h('div', { class: 'hm-stat' }, h('strong', {}, t('beats', { n: num(x.pct) })), t('sample', { n: num(x.n), d: t('d_' + x.device), t: time(x.at) }));
   const text = x.pct != null ? t('beatShareP', { t: t('t_' + id), s: title, p: num(x.pct) }) : t('beatShare', { t: t('t_' + id), s: title });
-  paint([K(x.practice ? t('practiceTag') : returning ? t('doneToday') : ''), h('h2', { class: 'hm-big' }, big), id === 'time' && raw != null ? lab(t('seconds')) : null, what ? h('p', {}, h('strong', {}, what)) : null, x.better ? h('p', {}, h('strong', {}, '★ ' + t('pbNew'))) : best(id) != null ? note(t('pb', { x: S(id, best(id)!) })) : null, stand,
+  paint([K(x.practice ? t('practiceTag') : returning ? t('doneToday') : ''), h('h2', { class: 'hm-big' }, big), id === 'time' && raw != null ? lab(t('seconds')) : null, h('p', { class: 'hm-band' }, t('v' + band(id, score))), what ? h('p', {}, h('strong', {}, what)) : null, versus(id, score), x.better ? h('p', {}, h('strong', {}, '★ ' + t('pbNew'))) : best(id) != null ? note(t('pb', { x: S(id, best(id)!) })) : null, stand,
     x.hist?.length ? chart(id, x.hist, score, x.n) : null, h('div', { class: 'hm-acts' }, x.practice && store.get<any>('bh:done:' + id, null)?.edition !== day() ? cta(t(id === 'time' ? 'again' : 'begin'), () => (id === 'time' ? intro() : begin(true))) : cta(t('nextTest', { x: t('t_' + nx) }), () => { track('replay'); select(nx); }), alt(t('practiseAgain'), () => begin(false))),
-    x.pending ? null : shareBox({ kind: 'beat-' + id, text, path: HOME + (id === 'time' ? '' : '?t=' + id), i: 1, big: title, line: t('t_' + id) + (x.pct != null ? '. ' + t('beats', { n: num(x.pct) }) : '') }),
+    x.pending ? null : shareBox({ kind: 'beat-' + id, text, path: HOME + '?' + (id === 'time' ? '' : 't=' + id + '&') + 'beat=' + score, i: 1, grid: '🟩'.repeat(4 - band(id, score)) + '⬜'.repeat(band(id, score)) + ' ' + t('v' + band(id, score)), big: title, line: t('t_' + id) + '. ' + t('v' + band(id, score)) + (x.pct != null ? '. ' + t('beats', { n: num(x.pct) }) : '') }),
     x.history?.length > 1 ? h('details', {}, h('summary', {}, t('history')), h('table', {}, h('tbody', {}, ...x.history.map((d: any) => h('tr', {}, h('th', { scope: 'row' }, date(d.day + 'T12:00Z')), h('td', { class: 'n' }, S(id, d.median))))))) : null, x.pct != null ? note(t('tieNote')) : null, note(t('recr'))], !x.pending || !returning);
+  if (!x.pending) nextSide('beat');
   if (!x.pending && !returning) say([title, what, x.pct != null ? t('beats', { n: num(x.pct) }) : x.practice ? t('practiceTag') : t('building')].filter(Boolean).join('. '));
 }
-export function start() { const q = new URLSearchParams(location.search).get('t') as TestId; select(TEST_IDS.includes(q) ? q : 'time'); }
+export function start() { const q = new URLSearchParams(location.search).get('t') as TestId, id = TEST_IDS.includes(q) ? q : 'time', b = Number(new URLSearchParams(location.search).get('beat') ?? NaN); if (Number.isFinite(b) && b >= 0 && b <= TESTS[id].cap) target = { test: id, score: Math.round(b * 10) / 10 }; select(id); }

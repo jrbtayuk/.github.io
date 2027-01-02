@@ -14,14 +14,18 @@ function wrap(c: CanvasRenderingContext2D, text: string, x: number, y: number, w
   lines.forEach((q, i) => c.fillText(q, x, y + i * lh)); return y + lines.length * lh;
 }
 /** Draws the card from public facts only: a score, a title and the domain. No picks, tokens or ids. */
-export async function drawCard(s: Share, story: boolean): Promise<Blob> {
-  const W = story ? 1080 : 1200, H = story ? 1920 : 630, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d')!;
+export type Size = 'story' | 'feed' | 'wide';
+export async function drawCard(s: Share, size: Size): Promise<Blob> {
+  const story = size !== 'wide', F = size === 'feed', W = story ? 1080 : 1200, H = F ? 1350 : story ? 1920 : 630, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d')!;
   try { await document.fonts.load('700 60px "HM Sans"'); } catch { /* system font */ }
   const art = await image(mascot(s.i, 'width="930" height="480"')); c.direction = lang === 'ar' ? 'rtl' : 'ltr';
   c.fillStyle = '#FAF8F2'; c.fillRect(0, 0, W, H); c.fillStyle = COLORS[s.i]; c.strokeStyle = '#191920'; c.lineWidth = 5;
-  c.beginPath(); const m = story ? 60 : 32; c.roundRect(m, story ? 210 : m, W - 2 * m, story ? 1350 : H - 2 * m - 62, story ? 60 : 40); c.fill(); c.stroke();
+  c.beginPath(); const m = story ? 60 : 32; c.roundRect(m, F ? 150 : story ? 210 : m, W - 2 * m, F ? 1060 : story ? 1350 : H - 2 * m - 62, story ? 60 : 40); c.fill(); c.stroke();
   c.fillStyle = '#191920'; c.textBaseline = 'alphabetic'; const title = s.title || t(['same', 'beat', 'exp'][s.i]), inv = s.inv || t('inv_' + ['same', 'beat', 'exp'][s.i]);
-  if (story) {
+  if (F) {
+    c.textAlign = 'center'; wrap(c, 'Humanity', W / 2, 108, 800, 66, 70, 1); c.drawImage(art, 230, 185, 620, 320); wrap(c, title, W / 2, 580, 840, 52, 60, 1);
+    const y = wrap(c, s.big, W / 2, 755, 860, s.big.length > 14 ? 88 : 150, s.big.length > 14 ? 94 : 154, 2); wrap(c, inv, W / 2, wrap(c, s.line, W / 2, Math.max(y + 10, 880), 820, 44, 56, 3) + 24, 820, 44, 56, 2); wrap(c, 'taylortailored.co.uk/humanity', W / 2, 1292, 960, 48, 56, 1);
+  } else if (story) {
     c.textAlign = 'center'; wrap(c, 'Humanity', W / 2, 140, 800, 76, 80, 1); c.drawImage(art, 130, 290, 820, 423); wrap(c, title, W / 2, 830, 840, 62, 70, 1);
     const y = wrap(c, s.big, W / 2, 1030, 860, s.big.length > 14 ? 104 : 170, s.big.length > 14 ? 112 : 176, 2); wrap(c, inv, W / 2, wrap(c, s.line, W / 2, Math.max(y + 20, 1180), 820, 50, 64, 4) + 30, 820, 50, 64, 2); wrap(c, 'taylortailored.co.uk/humanity', W / 2, 1700, 960, 52, 60, 1);
   } else {
@@ -32,12 +36,12 @@ export async function drawCard(s: Share, story: boolean): Promise<Blob> {
 }
 export function shareBox(s: Share): HTMLElement {
   const out = h('div', { class: 'hm-full', 'aria-live': 'polite' }), msg = s.text + (s.grid ? '\n' + s.grid : ''), full = msg + '\n' + url(s.path); let file: File | null = null;
-  const save = async (story: boolean) => { try { const b = await drawCard(s, story), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `humanity-${s.kind}-${story ? 'story' : 'wide'}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); out.replaceChildren(note('✓ ' + t('saved'))); track('share_intent', { hm_method: story ? 'story_image' : 'wide_image' }); } catch { out.replaceChildren(note(t('unavailable'))); } };
+  const save = async (size: Size) => { try { const b = await drawCard(s, size), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `humanity-${s.kind}-${size}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); out.replaceChildren(note('✓ ' + t('saved'))); track('share_intent', { hm_method: size + '_image' }); } catch { out.replaceChildren(note(t('unavailable'))); } };
   const kids: HTMLElement[] = [];
   if (typeof navigator.share === 'function') {
-    setTimeout(() => drawCard(s, true).then((b) => { file = new File([b], 'humanity.png', { type: 'image/png' }); }).catch(() => {}), 400);
+    setTimeout(() => drawCard(s, 'story').then((b) => { file = new File([b], 'humanity.png', { type: 'image/png' }); }).catch(() => {}), 400);
     kids.push(alt(t('share'), async () => { track('share_intent', { hm_method: 'native' }); const d: ShareData = { text: msg, url: url(s.path) }; if (file && navigator.canShare?.({ files: [file] })) d.files = [file]; try { await navigator.share(d); } catch (e) { if ((e as Error).name !== 'AbortError') copy(full, out); } }));
   }
-  kids.push(alt(t('copy'), async () => { if (await copy(full, out)) track('copy_confirmed', { hm_kind: s.kind }); }), h('a', { class: 'hm-alt', href: 'https://wa.me/?text=' + encodeURIComponent(full), target: '_blank', rel: 'noopener noreferrer', onclick: () => track('share_intent', { hm_method: 'whatsapp' }) }, t('whatsapp')), alt(t('story'), () => save(true)), alt(t('card'), () => save(false)));
+  kids.push(alt(t('copy'), async () => { if (await copy(full, out)) track('copy_confirmed', { hm_kind: s.kind }); }), h('a', { class: 'hm-alt', href: 'https://wa.me/?text=' + encodeURIComponent(full), target: '_blank', rel: 'noopener noreferrer', onclick: () => track('share_intent', { hm_method: 'whatsapp' }) }, t('whatsapp')), alt(t('story'), () => save('story')), alt(t('feed'), () => save('feed')), alt(t('card'), () => save('wide')));
   return h('div', { class: 'hm-full' }, s.grid && s.kind !== 'day' ? h('p', { class: 'hm-sq', 'aria-hidden': 'true' }, s.grid.split(' ')[0]) : null, h('div', { class: 'hm-acts hm-share', role: 'group', 'aria-label': t('shareRes') }, ...kids), out);
 }

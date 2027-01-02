@@ -22,3 +22,13 @@ Scenes follow the same rule: geometry is fixed once published. New matches pick 
 | Prepared, off the menu, 82 key strings only, unreviewed. Open with `?lang=` | Hindi, Indonesian, French, German, Arabic (right to left), Japanese, Turkish |
 
 Untranslated text falls back to English. To launch one: finish its JSON, have it reviewed, move it from `PREPARED` to `LAUNCH` in `web/src/core.ts`, and add it to the full-coverage test. The long editorial under each game is English only.
+
+## Decks
+Seven decks of ten live in `shared/decks.ts` (pictures) and under `deck` in each language file (words: `question|a|b|c|d`). Never edit or reorder a published deck. Add a new one.
+
+## Fifteen further tests
+Generators, scoring and bands are in `shared/more.ts`; the screens are in `web/src/more.ts`. The server rebuilds each puzzle from its seed and scores the raw answers. Changing a generator changes scoring: raise `RULES_VERSION`.
+The mystery test is `mysteryFor(day)`. Weekly points are 100, 75, 50 or 25 by result band.
+
+## Editorial drafts
+`node tools/editorial.mjs <experiment-id>` writes a draft from real totals to `dist/drafts/`. It refuses below 20 votes and publishes nothing.

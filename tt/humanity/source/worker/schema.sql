@@ -16,3 +16,13 @@ CREATE TRIGGER IF NOT EXISTS attempt_done AFTER UPDATE OF done ON attempts WHEN 
 CREATE TRIGGER IF NOT EXISTS match_in AFTER INSERT ON matches BEGIN INSERT INTO metrics VALUES (strftime('%Y-%m-%d', NEW.created / 1000, 'unixepoch'), 'invite_created', 1) ON CONFLICT DO UPDATE SET n = n + 1; END;
 CREATE TRIGGER IF NOT EXISTS match_join AFTER UPDATE OF guest ON matches WHEN OLD.guest IS NULL AND NEW.guest IS NOT NULL BEGIN INSERT INTO metrics VALUES (strftime('%Y-%m-%d', 'now'), 'invite_joined', 1) ON CONFLICT DO UPDATE SET n = n + 1; END;
 CREATE TRIGGER IF NOT EXISTS match_end AFTER UPDATE OF finished ON matches WHEN OLD.finished IS NULL AND NEW.finished IS NOT NULL BEGIN INSERT INTO metrics VALUES (strftime('%Y-%m-%d', 'now'), 'pair_finished', 1) ON CONFLICT DO UPDATE SET n = n + 1; END;
+-- v2, additive: private groups and leagues, weekly points, optional country totals.
+CREATE TABLE IF NOT EXISTS groups (id TEXT PRIMARY KEY, cid TEXT NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('brain','league')), rounds TEXT NOT NULL, owner TEXT NOT NULL, invite TEXT NOT NULL UNIQUE, closed INTEGER NOT NULL DEFAULT 0, revealed INTEGER, created INTEGER NOT NULL, expires INTEGER NOT NULL, UNIQUE(owner, cid));
+CREATE INDEX IF NOT EXISTS groups_expires ON groups(expires);
+CREATE TABLE IF NOT EXISTS members (gid TEXT NOT NULL REFERENCES groups(id) ON DELETE CASCADE, session TEXT NOT NULL, alias INTEGER NOT NULL, choices TEXT, joined INTEGER NOT NULL, done INTEGER, PRIMARY KEY(gid, session), UNIQUE(gid, alias)) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS members_session ON members(session);
+CREATE TABLE IF NOT EXISTS week (week TEXT NOT NULL, session TEXT NOT NULL, pts INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(week, session)) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS week_pts ON week(week, pts);
+CREATE TABLE IF NOT EXISTS country (month TEXT NOT NULL, test TEXT NOT NULL, device TEXT NOT NULL, region TEXT NOT NULL, bucket INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(month, test, device, region, bucket)) WITHOUT ROWID;
+CREATE TRIGGER IF NOT EXISTS group_in AFTER INSERT ON groups BEGIN INSERT INTO metrics VALUES (strftime('%Y-%m-%d', NEW.created / 1000, 'unixepoch'), NEW.kind || '_group', 1) ON CONFLICT DO UPDATE SET n = n + 1; END;
+CREATE TRIGGER IF NOT EXISTS member_in AFTER INSERT ON members BEGIN INSERT INTO metrics VALUES (strftime('%Y-%m-%d', NEW.joined / 1000, 'unixepoch'), 'group_member', 1) ON CONFLICT DO UPDATE SET n = n + 1; END;

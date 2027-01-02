@@ -1,5 +1,6 @@
+import { DECKS, deckOf, deckScene } from './decks';
 /** Versioned content. Never edit a published scene's geometry or an experiment's option ids: add a new id instead. */
-export const CONTENT_VERSION = 1;
+export const CONTENT_VERSION = 2;
 export const SCENE_W = 1000, SCENE_H = 640;
 /** First edition day (UTC). Earlier dates show edition 1. */
 export const START_DAY = '2027-01-02';
@@ -23,11 +24,13 @@ export const SCENES: Scene[] = [
   { id: 'park', v: 1, kind: 'point', area: { shape: 'rect', x: 40, y: 160, w: 920, h: 440 }, spots: [{ id: 'oak', x: 230, y: 330 }, { id: 'pond', x: 740, y: 400 }, { id: 'hilltop', x: 560, y: 210 }, { id: 'open', x: 470, y: 480 }, { id: 'path', x: 860, y: 560 }] },
   { id: 'gallery', v: 1, kind: 'point', area: { shape: 'rect', x: 40, y: 60, w: 920, h: 520 }, spots: [{ id: 'portrait', x: 200, y: 220 }, { id: 'circle', x: 500, y: 230 }, { id: 'tiny', x: 730, y: 200 }, { id: 'sculpture', x: 840, y: 440 }, { id: 'cat', x: 330, y: 500 }] },
 ];
-export const sceneById = (id: string) => SCENES.find((s) => s.id === id);
+const A4 = ['a', 'b', 'c', 'd'].map((id) => ({ id, x: 0, y: 0 }));
+export const sceneById = (id: string): Scene | undefined => SCENES.find((s) => s.id === id) || (deckOf(id) ? { id, v: 1, kind: 'choice', options: A4 } : undefined);
 export const SETS: Record<string, string[]> = {
   a: ['cinema', 'restaurant', 'square', 'beach', 'forest'],
   b: ['train', 'island', 'cafe', 'park', 'gallery'],
   full: SCENES.map((s) => s.id),
+  ...Object.fromEntries(Object.keys(DECKS).flatMap((d) => { const all = Array.from({ length: 10 }, (_, n) => deckScene(d, n)); return [[d, all.filter((_, n) => n % 2 === 0)], [d + '-b', all.filter((_, n) => n % 2)], [d + '-full', all]]; })),
 };
 
 export type ExpType =
@@ -92,6 +95,8 @@ export function seatLabel(g: { cols: number; labels: string }, i: number) {
 }
 
 const DAY = 86400000;
+/** Groups: this many people, and this many before anything can be revealed. */
+export const GROUP_MAX = 10, GROUP_MIN = 3, ALIASES = 12;
 export const dayKey = (t: number) => new Date(t).toISOString().slice(0, 10);
 export const editionNo = (t: number) => Math.max(1, Math.floor((Math.floor(t / DAY) * DAY - Date.parse(START_DAY + 'T00:00:00Z')) / DAY) + 1);
 export function experimentFor(t: number): Experiment { const live = EXPERIMENTS; let i = (editionNo(t) - 1) % live.length; for (let k = 0; k < live.length; k++) { const x = live[(i + k) % live.length]; if (x.status === 'live') return x; } return live[0]; }
